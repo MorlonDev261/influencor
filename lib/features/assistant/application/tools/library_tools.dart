@@ -190,14 +190,15 @@ List<AgentTool> libraryTools() => [
           if (await _type(dir) != FileSystemEntityType.directory) {
             throw ToolError("Ce n'est pas un dossier : ${a.optStr('path')}");
           }
-          // An index folder shows every note / image of the folder it sits
-          // in, sub-folders included: list that, as the app does.
+          // An index folder shows every .md note / image / video of the
+          // folder it sits in, sub-folders included: list that, as the app
+          // does.
           final index = indexKindOfFolderName(p.basename(dir));
           var entries = index != null
               ? [
                   for (final e in await ctx.repo
                       .listAllUnder(p.dirname(dir), includeAttachments: true))
-                    if (e.kind == index) e,
+                    if (isIndexedAs(e, index)) e,
                 ]
               : a.flag('recursive')
                   ? await ctx.repo.listAllUnder(dir)

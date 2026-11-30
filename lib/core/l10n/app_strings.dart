@@ -373,7 +373,7 @@ class AppStrings {
       _t('Choisir le dossier de destination', 'Choose the destination folder',
           mg: 'Misafidiana ny lahatahiry');
 
-  // Deganeo — library flow (one image at a time)
+  // Deganeo — library flow (one file, or a whole selection at once)
   String get deganeoReplaceOriginal => _t(
         "Remplacer l'original",
         'Replace original',
@@ -381,12 +381,30 @@ class AppStrings {
       );
   String get deganeoKeepCopy =>
       _t('Garder une copie', 'Keep a copy', mg: 'Tehirizo kopia');
+  String get deganeoReplaceOriginals => _t(
+        'Remplacer les originaux',
+        'Replace originals',
+        mg: 'Soloina ny tany am-boalohany rehetra',
+      );
+  String get deganeoKeepCopies =>
+      _t('Garder des copies', 'Keep copies', mg: 'Tehirizo kopia');
   String get deganeoSkip => _t('Ignorer', 'Skip', mg: 'Avelao');
   String deganeoProgress(int i, int n) => _t(
-        'Image $i sur $n',
-        'Image $i of $n',
-        mg: "Sary $i amin'ny $n",
+        'Nettoyage $i sur $n…',
+        'Cleaning $i of $n…',
+        mg: "Fanadiovana $i amin'ny $n…",
       );
+  String deganeoBatchReady(int ok, int n) => _t(
+        '$ok fichier(s) sur $n prêt(s). Choisissez pour tous :',
+        '$ok of $n file(s) ready. Choose for all:',
+        mg: "Rakitra $ok amin'ny $n vonona. Safidio ho an'ny rehetra:",
+      );
+  String deganeoSaving(int i, int n) => _t(
+        'Enregistrement $i sur $n…',
+        'Saving $i of $n…',
+        mg: "Fitahirizana $i amin'ny $n…",
+      );
+  String get deganeoWaiting => _t('En attente', 'Waiting', mg: 'Miandry');
   String deganeoSummary(int replaced, int copied) => _t(
         '$replaced remplacée(s), $copied copie(s) créée(s)',
         '$replaced replaced, $copied copy(ies) created',
@@ -982,6 +1000,8 @@ class AppStrings {
   String get newNote => _t('Nouvelle note', 'New note', mg: 'Naoty vaovao');
   String get importFiles =>
       _t('Importer des fichiers', 'Import files', mg: 'Hampiditra rakitra');
+  String get photosAndVideos =>
+      _t('Photos et vidéos', 'Photos and videos', mg: 'Sary sy horonantsary');
   String get moveFilesIn =>
       _t('Déplacer des fichiers', 'Move files in', mg: 'Hamindra rakitra');
   String get newTable =>
@@ -1367,11 +1387,13 @@ class AppStrings {
       _t('Aucun favori', 'No favorites yet', mg: 'Tsy mbola misy tiana');
   String get inFolder => _t('dans', 'in', mg: 'ao');
 
-  // Hidden index folders (index.note / index.img)
+  // Hidden index folders (index.note / index.img / index.video)
   String get indexAllNotes =>
       _t('Toutes les notes', 'All notes', mg: 'Naoty rehetra');
   String get indexAllImages =>
       _t('Toutes les images', 'All images', mg: 'Sary rehetra');
+  String get indexAllVideos =>
+      _t('Toutes les vidéos', 'All videos', mg: 'Horonantsary rehetra');
   String get indexEmpty => _t(
         'Rien ici, ni dans les sous-dossiers.',
         'Nothing here, nor in the sub-folders.',

@@ -13,16 +13,19 @@ import '../application/browse_filtering.dart';
 import '../application/library_providers.dart';
 import '../domain/library_entry.dart';
 
-/// What an `index.note` / `index.img` folder opens: every note (or image) of
-/// [dir] and of all its sub-folders, however deep, in one flat list.
+/// What an `index.note` / `index.img` / `index.video` folder opens: every
+/// `.md` note (or image, or video) of [dir] and of all its sub-folders,
+/// however deep, in one flat list.
 class IndexScreen extends ConsumerStatefulWidget {
-  const IndexScreen({required this.dir, required this.images, super.key});
+  const IndexScreen({required this.dir, required this.kind, super.key});
 
   /// The folder the index folder sits in (the scope of the listing).
   final String dir;
 
-  /// true for `index.img` (image grid), false for `index.note` (note list).
-  final bool images;
+  /// What is gathered: [EntryKind.note] (`index.note`, note list),
+  /// [EntryKind.image] (`index.img`, image grid) or [EntryKind.video]
+  /// (`index.video`, video grid).
+  final EntryKind kind;
 
   @override
   ConsumerState<IndexScreen> createState() => _IndexScreenState();
@@ -30,7 +33,7 @@ class IndexScreen extends ConsumerStatefulWidget {
 
 class _IndexScreenState extends ConsumerState<IndexScreen> {
   String get dir => widget.dir;
-  bool get images => widget.images;
+  EntryKind get kind => widget.kind;
 
   @override
   void initState() {
@@ -61,7 +64,11 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
     final strings = ref.watch(appStringsProvider);
     final sort = ref.watch(browseSortProvider);
     final listing = ref.watch(dirRecursiveProvider(dir));
-    final kind = images ? EntryKind.image : EntryKind.note;
+    final title = switch (kind) {
+      EntryKind.image => strings.indexAllImages,
+      EntryKind.video => strings.indexAllVideos,
+      _ => strings.indexAllNotes,
+    };
 
     return Scaffold(
       appBar: AppBar(
@@ -69,7 +76,7 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(images ? strings.indexAllImages : strings.indexAllNotes),
+            Text(title),
             Text(
               p.basename(dir),
               style: Theme.of(context).textTheme.labelMedium,
@@ -98,12 +105,12 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
                   child: SizedBox(
                     height: constraints.maxHeight,
                     child: EmptyState(
-                      icon: images
-                          ? Icons.image_outlined
-                          : Icons.description_outlined,
-                      title: images
-                          ? strings.indexAllImages
-                          : strings.indexAllNotes,
+                      icon: switch (kind) {
+                        EntryKind.image => Icons.image_outlined,
+                        EntryKind.video => Icons.videocam_outlined,
+                        _ => Icons.description_outlined,
+                      },
+                      title: title,
                       message: strings.indexEmpty,
                     ),
                   ),
@@ -113,10 +120,13 @@ class _IndexScreenState extends ConsumerState<IndexScreen> {
           }
           return RefreshIndicator(
             onRefresh: _refresh,
-            child: images
-                ? _ImageGrid(items: items, location: _location)
-                : _NoteList(
-                    items: items, location: _location, strings: strings),
+            child: kind == EntryKind.note
+                ? _NoteList(items: items, location: _location, strings: strings)
+                : _MediaGrid(
+                    items: items,
+                    location: _location,
+                    videos: kind == EntryKind.video,
+                  ),
           );
         },
       ),
@@ -163,11 +173,18 @@ class _NoteList extends StatelessWidget {
   }
 }
 
-class _ImageGrid extends StatelessWidget {
-  const _ImageGrid({required this.items, required this.location});
+/// The grid of `index.img` (thumbnails) and `index.video` (a play tile with
+/// the file name: the app has no video thumbnails).
+class _MediaGrid extends StatelessWidget {
+  const _MediaGrid({
+    required this.items,
+    required this.location,
+    required this.videos,
+  });
 
   final List<LibraryEntry> items;
   final String Function(LibraryEntry) location;
+  final bool videos;
 
   @override
   Widget build(BuildContext context) {
@@ -190,29 +207,65 @@ class _ImageGrid extends StatelessWidget {
           message: where.isEmpty ? e.name : '$where / ${e.name}',
           child: InkWell(
             borderRadius: BorderRadius.circular(10),
-            // Swipe through every image of the index, not just the folder's.
+            // Swipe through every item of the index, not just the folder's.
             onTap: () => context.push(previewRoute(e.path), extra: paths),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: canRenderThumbnail(e.name)
-                  ? Image.file(
-                      File(e.path),
-                      fit: BoxFit.cover,
-                      gaplessPlayback: true,
-                      cacheWidth: 300,
-                      errorBuilder: (_, __, ___) => ColoredBox(
-                        color: scheme.surfaceContainerHighest,
-                        child: const Icon(Icons.broken_image_outlined),
-                      ),
-                    )
-                  : ColoredBox(
-                      color: scheme.surfaceContainerHighest,
-                      child: Icon(Icons.image_outlined, color: scheme.primary),
-                    ),
+              child: videos
+                  ? _VideoTile(entry: e)
+                  : canRenderThumbnail(e.name)
+                      ? Image.file(
+                          File(e.path),
+                          fit: BoxFit.cover,
+                          gaplessPlayback: true,
+                          cacheWidth: 300,
+                          errorBuilder: (_, __, ___) => ColoredBox(
+                            color: scheme.surfaceContainerHighest,
+                            child: const Icon(Icons.broken_image_outlined),
+                          ),
+                        )
+                      : ColoredBox(
+                          color: scheme.surfaceContainerHighest,
+                          child:
+                              Icon(Icons.image_outlined, color: scheme.primary),
+                        ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _VideoTile extends StatelessWidget {
+  const _VideoTile({required this.entry});
+
+  final LibraryEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return ColoredBox(
+      color: scheme.surfaceContainerHighest,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: Icon(Icons.play_circle_outline,
+                    color: scheme.primary, size: 36),
+              ),
+            ),
+            Text(
+              entry.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

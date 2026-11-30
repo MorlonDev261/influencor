@@ -55,10 +55,10 @@ class LibraryEntry {
   int get hashCode => path.hashCode;
 }
 
-/// Hidden "index" folders: a folder named `index.note` or `index.img` (any
-/// case) shows as a coloured Pro folder that lists every note / image of the
-/// folder it sits in, sub-folders included at any depth. Returns the kind it
-/// gathers, or null for an ordinary entry.
+/// Hidden "index" folders: a folder named `index.note`, `index.img` or
+/// `index.video` (any case) shows as a coloured Pro folder that lists every
+/// `.md` note / image / video of the folder it sits in, sub-folders included
+/// at any depth. Returns the kind it gathers, or null for an ordinary entry.
 EntryKind? indexKindOf(LibraryEntry entry) =>
     entry.isFolder ? indexKindOfFolderName(entry.name) : null;
 
@@ -67,7 +67,33 @@ EntryKind? indexKindOfFolderName(String name) =>
     switch (name.trim().toLowerCase()) {
       'index.note' => EntryKind.note,
       'index.img' => EntryKind.image,
+      'index.video' => EntryKind.video,
       _ => null,
+    };
+
+/// Whether [entry] belongs in the view of an index folder gathering [kind]:
+/// `index.note` keeps only `.md` notes, `index.img` images, `index.video`
+/// videos.
+bool isIndexedAs(LibraryEntry entry, EntryKind kind) {
+  if (entry.kind != kind) return false;
+  if (kind == EntryKind.note) {
+    return p.extension(entry.name).toLowerCase() == '.md';
+  }
+  return true;
+}
+
+/// The `kind` query value of the `/index` route for an index [kind].
+String indexRouteKind(EntryKind kind) => switch (kind) {
+      EntryKind.image => 'image',
+      EntryKind.video => 'video',
+      _ => 'note',
+    };
+
+/// The index kind an `/index` route's `kind` query value names.
+EntryKind indexKindOfRoute(String? value) => switch (value) {
+      'image' => EntryKind.image,
+      'video' => EntryKind.video,
+      _ => EntryKind.note,
     };
 
 /// File extensions recognised as images and videos.

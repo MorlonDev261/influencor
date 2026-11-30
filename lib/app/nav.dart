@@ -14,8 +14,8 @@ String newNoteRoute(String dir) =>
     Uri(path: '/note', queryParameters: {'dir': dir}).toString();
 
 /// Route a folder entry opens: its listing, or for an `index.note` /
-/// `index.img` folder the flat list of every note / image of its parent folder
-/// and sub-folders.
+/// `index.img` / `index.video` folder the flat list of every note / image /
+/// video of its parent folder and sub-folders.
 String folderRoute(LibraryEntry folder) => directoryRoute(folder.path);
 
 /// [folderRoute] for a folder known by its path only (the assistant's links).
@@ -25,7 +25,7 @@ String directoryRoute(String path) {
   if (index == null) return browseRoute(path);
   return Uri(path: '/index', queryParameters: {
     'dir': p.dirname(dir),
-    'kind': index == EntryKind.image ? 'image' : 'note',
+    'kind': indexRouteKind(index),
   }).toString();
 }
 

@@ -49,13 +49,14 @@ propre navigateur, limité à ce dossier.
 
 ## Dossiers index (Pro)
 
-Un dossier nommé `index.note` affiche **Toutes les notes** : chaque note du
-dossier où il se trouve et de tous ses sous-dossiers, quelle que soit leur
+Un dossier nommé `index.note` affiche **Toutes les notes** : chaque note `.md`
+du dossier où il se trouve et de tous ses sous-dossiers, quelle que soit leur
 profondeur. `index.img` fait de même avec les images (grille, on fait défiler
-toutes les images de l'index). Ils apparaissent comme des dossiers colorés.
+toutes les images de l'index) et `index.video` avec les vidéos. Ils
+apparaissent comme des dossiers colorés.
 
 1. Dans le dossier voulu, **Ajouter** → **Nouveau dossier**.
-2. Nommez-le `index.note` (ou `index.img`).
+2. Nommez-le `index.note`, `index.img` ou `index.video`.
 3. Ouvrez-le : la liste se met à jour (tirez vers le bas ou bouton
    actualiser pour relire le disque).
 

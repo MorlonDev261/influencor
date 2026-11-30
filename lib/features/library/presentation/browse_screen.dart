@@ -108,25 +108,32 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
         entries.map((e) => e.path).toSet();
   }
 
-  /// The selected entries that are images (the only ones Deganeo cleans here).
-  List<String> get _selectedImagePaths {
+  /// The selected entries of the given kinds, in selection order.
+  List<String> _selectedPathsOf(Set<EntryKind> kinds) {
     final visibleByPath = {for (final entry in _visible) entry.path: entry};
     return [
       for (final path in _selected)
-        if ((visibleByPath[path]?.kind ?? kindForFile(p.basename(path))) ==
-            EntryKind.image)
+        if (kinds.contains(
+            visibleByPath[path]?.kind ?? kindForFile(p.basename(path))))
           path,
     ];
   }
+
+  List<String> get _selectedImagePaths => _selectedPathsOf({EntryKind.image});
+
+  /// The selected photos and videos (what Deganeo cleans here).
+  List<String> get _selectedMediaPaths =>
+      _selectedPathsOf({EntryKind.image, EntryKind.video});
 
   bool get _selectedOnlyImages {
     if (_selected.isEmpty) return false;
     return _selectedImagePaths.length == _selected.length;
   }
 
-  /// Deganeo over the selected images, one at a time, then leaves selection.
-  Future<void> _cleanSelectedImages() async {
-    final paths = _selectedImagePaths;
+  /// Deganeo over the selected photos and videos, all at once, then leaves
+  /// selection.
+  Future<void> _cleanSelectedMedia() async {
+    final paths = _selectedMediaPaths;
     if (paths.isEmpty) return;
     await _runDeganeo(context, ref, paths, _dir);
     _clearSelection();
@@ -207,11 +214,11 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
           tooltip: strings.selectAll,
           onPressed: allSelected ? _clearSelection : () => _selectAll(_visible),
         ),
-        if (_selectedImagePaths.isNotEmpty)
+        if (_selectedMediaPaths.isNotEmpty)
           IconButton(
             icon: const DeganeoIcon(size: 24),
             tooltip: 'Deganeo',
-            onPressed: _cleanSelectedImages,
+            onPressed: _cleanSelectedMedia,
           ),
         if (_selectedOnlyImages)
           IconButton(
@@ -465,6 +472,15 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(strings.photosAndVideos),
+              onTap: () {
+                Navigator.pop(sheetContext);
+
+                _pickPhotosAndImport();
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.upload_file_outlined),
               title: Text(strings.importFiles),
               onTap: () {
@@ -532,6 +548,20 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
       if (mounted) unawaited(context.push(tableRoute(path)));
     } catch (_) {
       if (mounted) _snack(strings.genericError);
+    }
+  }
+
+  /// Opens the phone's gallery (several photos / videos at once) and copies
+  /// the chosen ones into the current folder.
+  Future<void> _pickPhotosAndImport() async {
+    final strings = ref.read(appStringsProvider);
+
+    final paths =
+        await AppFilePicker.pickPhotosAndVideos(title: strings.photosAndVideos);
+
+    if (paths.isNotEmpty) {
+      await _import(paths);
+      await AppFilePicker.releaseTemporaryFiles();
     }
   }
 
@@ -856,6 +886,7 @@ class _EntryView extends ConsumerWidget {
   String _title(LibraryEntry e, AppStrings strings) => switch (indexKindOf(e)) {
         EntryKind.note => strings.indexAllNotes,
         EntryKind.image => strings.indexAllImages,
+        EntryKind.video => strings.indexAllVideos,
         _ => e.displayName,
       };
 
@@ -1092,8 +1123,7 @@ class _EntryThumb extends StatelessWidget {
 
     final index = indexKindOf(entry);
     if (index != null) {
-      return _IndexFolderThumb(
-          images: index == EntryKind.image, size: size, fill: fill);
+      return _IndexFolderThumb(kind: index, size: size, fill: fill);
     }
 
     if (entry.isImage && canRenderThumbnail(entry.name)) {
@@ -1127,26 +1157,38 @@ class _EntryThumb extends StatelessWidget {
   }
 }
 
-/// The coloured "Pro" look of an `index.note` / `index.img` folder.
+/// The coloured "Pro" look of an `index.note` / `index.img` / `index.video`
+/// folder.
 class _IndexFolderThumb extends StatelessWidget {
-  const _IndexFolderThumb({required this.images, this.size, this.fill = false});
+  const _IndexFolderThumb({required this.kind, this.size, this.fill = false});
 
-  final bool images;
+  final EntryKind kind;
   final double? size;
   final bool fill;
 
   @override
   Widget build(BuildContext context) {
-    final colors = images
-        ? const [Color(0xFFEC4899), Color(0xFF8B5CF6)] // pink -> violet
-        : const [Color(0xFFF59E0B), Color(0xFFEA580C)]; // amber -> orange
+    final colors = switch (kind) {
+      EntryKind.image => const [
+          Color(0xFFEC4899),
+          Color(0xFF8B5CF6)
+        ], // pink -> violet
+      EntryKind.video => const [
+          Color(0xFF06B6D4),
+          Color(0xFF2563EB)
+        ], // cyan -> blue
+      _ => const [Color(0xFFF59E0B), Color(0xFFEA580C)], // amber -> orange
+    };
     final gradient = LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: colors,
     );
-    final icon =
-        images ? Icons.photo_library_rounded : Icons.collections_bookmark;
+    final icon = switch (kind) {
+      EntryKind.image => Icons.photo_library_rounded,
+      EntryKind.video => Icons.video_library_rounded,
+      _ => Icons.collections_bookmark,
+    };
 
     if (!fill) {
       final side = size ?? 24;
@@ -1230,7 +1272,8 @@ class _SelectableEntryThumb extends StatelessWidget {
   }
 }
 
-/// Runs the one-at-a-time Deganeo flow and reports what was saved.
+/// Runs the Deganeo flow (one file, or several all at once) and reports what
+/// was saved.
 Future<void> _runDeganeo(
   BuildContext context,
   WidgetRef ref,
@@ -1284,7 +1327,7 @@ class _EntryTrailingActions extends ConsumerWidget {
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
-        if (entry.kind == EntryKind.image)
+        if (entry.isMedia)
           SizedBox.square(
             dimension: menuSize,
             child: IconButton(

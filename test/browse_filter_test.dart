@@ -174,10 +174,12 @@ void main() {
     });
   });
 
-  group('index folders (index.note / index.img)', () {
+  group('index folders (index.note / index.img / index.video)', () {
     test('only folders with the exact name (any case) are index folders', () {
       expect(indexKindOf(_folder(at(['index.note']))), EntryKind.note);
       expect(indexKindOf(_folder(at(['INDEX.IMG']))), EntryKind.image);
+      expect(indexKindOf(_folder(at(['Index.Video']))), EntryKind.video);
+      expect(indexKindOf(_folder(at(['index.videos']))), isNull);
       expect(indexKindOf(_folder(at(['index.notes']))), isNull);
       expect(indexKindOf(_folder(at(['Mes notes']))), isNull);
       // A note titled "index.note" is a file, not the Pro folder.
@@ -194,12 +196,17 @@ void main() {
         _file(at(['A', 'B', 'C', 'deep.md'])),
         _file(at(['A', 'photo.png'])),
         _file(at(['A', 'B', 'mid.md'])),
+        _file(at(['A', 'clip.MOV'])),
+        _file(at(['A', 'B', 'brut.txt'])), // a note, but not .md
+        _file(at(['A', 'vieux.markdown'])), // a note, but not .md
+        _file(at(['A', 'MAJ.MD'])),
       ];
       expect(
           _paths(indexedEntries(recursive, EntryKind.note, SortOption.nameAsc)),
           [
             at(['a.md']),
             at(['A', 'B', 'C', 'deep.md']),
+            at(['A', 'MAJ.MD']),
             at(['A', 'B', 'mid.md']),
           ]);
       expect(
@@ -207,6 +214,12 @@ void main() {
               indexedEntries(recursive, EntryKind.image, SortOption.nameAsc)),
           [
             at(['A', 'photo.png'])
+          ]);
+      expect(
+          _paths(
+              indexedEntries(recursive, EntryKind.video, SortOption.nameAsc)),
+          [
+            at(['A', 'clip.MOV'])
           ]);
     });
   });

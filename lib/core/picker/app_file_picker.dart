@@ -87,9 +87,26 @@ abstract final class AppFilePicker {
     }
   }
 
+  /// Photos and videos straight from the phone's gallery, several at once,
+  /// like messaging and social apps: the Android photo picker / iOS photo
+  /// library, no storage permission needed. On a computer (or the web), the
+  /// file dialog restricted to images and videos.
+  static Future<List<String>> pickPhotosAndVideos({String? title}) {
+    if (_isMobile) return _gallery(PickMode.mediaFiles, true);
+    if (kIsWeb) return _files(native.FileType.media, null, true, title);
+    // One filter with every photo AND video extension the library knows
+    // (HEIC included): the plugin's own "media" type splits them into two
+    // filters on Windows, so both could not be chosen together.
+    final extensions = [...imageExtensions, ...videoExtensions]
+        .map((ext) => ext.replaceFirst('.', ''))
+        .toList();
+    return _files(native.FileType.custom, extensions, true, title);
+  }
+
   /// Files or a whole folder to import into the library, through the system
   /// pickers. Always a copy: the system hands over copies on phones, and the
-  /// originals outside the app are never touched.
+  /// originals outside the app are never touched. Photos and videos from the
+  /// gallery have their own entry, [pickPhotosAndVideos].
   static Future<List<String>> pickForImport(
     BuildContext context, {
     String? title,
@@ -97,8 +114,7 @@ abstract final class AppFilePicker {
     if (kIsWeb) {
       return _files(native.FileType.any, null, true, title);
     }
-    final source = await _askSource(context, title, [
-      if (_isMobile) _Source.gallery,
+    final source = await _askSource(context, title, const [
       _Source.files,
       _Source.folder,
     ]);

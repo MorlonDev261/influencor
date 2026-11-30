@@ -12,6 +12,7 @@ import '../features/tasks/presentation/tasks_screen.dart';
 import '../features/assistant/presentation/assistant_screen.dart';
 import '../features/favorites/presentation/favorites_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/library/domain/library_entry.dart';
 import '../features/library/presentation/browse_screen.dart';
 import '../features/library/presentation/index_screen.dart';
 import '../features/library/presentation/note_screen.dart';
@@ -76,7 +77,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               final q = state.uri.queryParameters;
               final dir = q['dir'];
               if (dir == null) return const HomeScreen();
-              return IndexScreen(dir: dir, images: q['kind'] == 'image');
+              return IndexScreen(dir: dir, kind: indexKindOfRoute(q['kind']));
             },
           ),
           GoRoute(

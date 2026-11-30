@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:influencor/app/nav.dart';
 import 'package:influencor/core/providers/workspace_providers.dart';
+import 'package:influencor/features/library/domain/library_entry.dart';
 import 'package:influencor/features/library/presentation/browse_screen.dart';
 import 'package:influencor/features/library/presentation/index_screen.dart';
 import 'package:path/path.dart' as p;
@@ -41,7 +42,7 @@ void main() {
           path: '/index',
           builder: (_, state) => IndexScreen(
             dir: state.uri.queryParameters['dir']!,
-            images: state.uri.queryParameters['kind'] == 'image',
+            kind: indexKindOfRoute(state.uri.queryParameters['kind']),
           ),
         ),
       ],
@@ -72,6 +73,11 @@ void main() {
     expect(route.path, '/index');
     expect(route.queryParameters['kind'], 'image');
     expect(p.equals(route.queryParameters['dir']!, tmp.path), isTrue);
+    expect(
+        Uri.parse(directoryRoute(p.join(tmp.path, 'index.video')))
+            .queryParameters['kind'],
+        'video');
+    expect(indexKindOfRoute('video'), EntryKind.video);
     expect(
         Uri.parse(directoryRoute(p.join(tmp.path, 'Clients'))).path, '/browse');
   });
