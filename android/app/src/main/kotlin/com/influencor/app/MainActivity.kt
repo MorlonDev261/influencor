@@ -1,8 +1,6 @@
 package com.influencor.app
 
 import android.Manifest
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaScannerConnection
@@ -19,32 +17,11 @@ class MainActivity : FlutterActivity() {
     private val channelName = "com.influencor.app/storage_permissions"
     private val manageStorageRequest = 4610
     private val legacyStorageRequest = 4611
-    private val pushChannelId = "poma-notifications"
     private var pendingPermissionResult: MethodChannel.Result? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        ensureNotificationChannel()
-    }
-
-    /**
-     * Same channel id as the server (`channelId` in push-provider.ts of the
-     * poma-original project) and as the manifest default: a push received while
-     * the app is closed lands in a high-importance channel (heads-up, sound)
-     * instead of Android's fallback "Miscellaneous" one.
-     */
-    private fun ensureNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val manager = getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(pushChannelId) != null) return
-        val channel = NotificationChannel(
-            pushChannelId,
-            "Notifications Influencor",
-            NotificationManager.IMPORTANCE_HIGH
-        )
-        channel.description = "Commandes, gains et actualités du programme revendeur"
-        channel.enableVibration(true)
-        manager.createNotificationChannel(channel)
+        NotificationChannels.create(this)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -70,6 +47,24 @@ class MainActivity : FlutterActivity() {
                 }
                 else -> result.notImplemented()
             }
+        }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "com.influencor.app/notifications"
+        ).setMethodCallHandler { call, result ->
+            if (call.method != "show") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            NotificationChannels.show(
+                this,
+                id = call.argument<String>("channel"),
+                tag = call.argument<String>("tag"),
+                title = call.argument<String>("title") ?: "Influencor",
+                body = call.argument<String>("body"),
+                link = call.argument<String>("link")
+            )
+            result.success(null)
         }
     }
 

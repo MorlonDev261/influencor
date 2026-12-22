@@ -9,6 +9,7 @@ import 'package:influencor/features/library/data/library_repository.dart';
 import 'package:influencor/features/library/data/metadata_store.dart';
 import 'package:influencor/features/library/data/trash_store.dart';
 import 'package:influencor/features/reseller/data/reseller_config.dart';
+import 'package:influencor/features/reseller/domain/share_content.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
@@ -231,19 +232,22 @@ void main() {
     });
   });
 
-  group('reseller web view hardening', () {
-    test('the session probe carries a per-controller nonce', () {
-      final js = ResellerConfig.sessionProbe('abc123');
-      expect(js, contains("n: 'abc123'"));
-      expect(js, contains('/api/auth/session'));
-    });
-
+  group('links leaving the app', () {
     test('dangerous schemes are never handed to the system', () {
       for (final s in ['intent', 'file', 'javascript', 'data', 'content']) {
         expect(ResellerConfig.externalSchemes.contains(s), isFalse, reason: s);
       }
       expect(ResellerConfig.externalSchemes,
           containsAll(['https', 'mailto', 'tel']));
+    });
+
+    test('every share button uses an allowed scheme', () {
+      final content = ShareContent.promoCode('CODE', 'https://a.mg');
+      for (final channel in ShareChannel.values) {
+        expect(ResellerConfig.externalSchemes,
+            contains(channel.uriFor(content).scheme),
+            reason: channel.label);
+      }
     });
   });
 }

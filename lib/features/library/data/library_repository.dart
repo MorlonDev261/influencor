@@ -407,8 +407,7 @@ class LibraryRepository {
               failed.add(src);
             }
           case FileSystemEntityType.file:
-            final copied = await _copyFileInto(destDir, src);
-            if (copied) {
+            if (await _copyAcceptedFileInto(destDir, src) != null) {
               if (move) await File(src).delete();
             } else {
               failed.add(src);
@@ -424,12 +423,23 @@ class LibraryRepository {
     return failed;
   }
 
-  Future<bool> _copyFileInto(String destDir, String srcPath) async {
-    return _copyAcceptedFileInto(destDir, srcPath);
+  /// Copies accepted files into [destDir] and returns the copies' paths (files
+  /// that are not accepted or cannot be read are left out).
+  Future<List<String>> importFiles(
+      String destDir, List<String> sourcePaths) async {
+    final copies = <String>[];
+    for (final src in sourcePaths) {
+      try {
+        final copy = await _copyAcceptedFileInto(destDir, src);
+        if (copy != null) copies.add(copy);
+      } catch (_) {/* left out */}
+    }
+    return copies;
   }
 
-  Future<bool> _copyAcceptedFileInto(String destDir, String srcPath) async {
-    if (!await isAcceptedImportFile(srcPath)) return false;
+  /// Returns the copy's path, or null when the file type is not accepted.
+  Future<String?> _copyAcceptedFileInto(String destDir, String srcPath) async {
+    if (!await isAcceptedImportFile(srcPath)) return null;
     await Directory(destDir).create(recursive: true);
     final ext = p.extension(srcPath).toLowerCase();
     final sourceName = p.basename(srcPath);
@@ -450,7 +460,7 @@ class LibraryRepository {
       await _dropClaim(target);
       rethrow;
     }
-    return true;
+    return target;
   }
 
   Future<bool> _copyDirectory(String srcDir, String destDir) async {
@@ -462,7 +472,7 @@ class LibraryRepository {
         final copied = await _copyDirectory(ent.path, p.join(target, name));
         copiedAny = copiedAny || copied;
       } else if (ent is File) {
-        if (await _copyAcceptedFileInto(target, ent.path)) {
+        if (await _copyAcceptedFileInto(target, ent.path) != null) {
           copiedAny = true;
         }
       }

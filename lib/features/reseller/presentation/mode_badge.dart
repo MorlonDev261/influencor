@@ -97,8 +97,12 @@ class _ModeBadgeState extends ConsumerState<ModeBadge> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(_label(mode),
-                            style: style.copyWith(color: scheme.primary)),
+                        Flexible(
+                          child: Text(_label(mode),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: style.copyWith(color: scheme.primary)),
+                        ),
                         Icon(Icons.chevron_right,
                             size: 14, color: scheme.onSurfaceVariant),
                       ],

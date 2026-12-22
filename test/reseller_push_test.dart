@@ -1,5 +1,7 @@
-import 'package:influencor/features/reseller/data/reseller_config.dart';
+import 'dart:io';
+
 import 'package:influencor/features/reseller/data/reseller_push.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -36,24 +38,63 @@ void main() {
     });
   });
 
-  group('ResellerConfig.pushRequest (injected script)', () {
-    test('targets the native-push endpoint with the session cookie', () {
-      final js =
-          ResellerConfig.pushRequest('nonce1', 'POST', 'tok-123', 'android');
-      expect(js, contains("fetch('/api/push/native'"));
-      expect(js, contains("credentials: 'include'"));
-      expect(js, contains("method: 'POST'"));
-      expect(js, contains("platform: 'android'"));
-      expect(js, contains("n: 'nonce1'"));
-      expect(js, contains('"tok-123"'));
+  group('notification sounds', () {
+    const channels = {
+      'influencor_commande',
+      'influencor_validee',
+      'influencor_retrait',
+      'influencor_attention',
+      'influencor_info',
+    };
+
+    test('every channel has its sound file, and only those', () {
+      final files = Directory('android/app/src/main/res/raw')
+          .listSync()
+          .map((f) => f.uri.pathSegments.last.replaceAll('.ogg', ''));
+      expect(files.toSet(), channels);
+      final kotlin = File('android/app/src/main/kotlin/com/influencor/app/'
+              'NotificationChannels.kt')
+          .readAsStringSync();
+      for (final id in channels) {
+        expect(kotlin, contains('Event("$id", R.string.'), reason: id);
+        expect(kotlin, contains('R.raw.$id)'), reason: id);
+      }
     });
 
-    test('a hostile token cannot break out of the script string', () {
-      const hostile = '"});alert(1);//\\';
-      final js = ResellerConfig.pushRequest('n', 'DELETE', hostile, 'android');
-      // JSON-encoded: the quote and backslash are escaped, never raw.
-      expect(js, contains(r'"\"});alert(1);//\\"'));
-      expect(js, isNot(contains('token: "});alert(1)')));
+    testWidgets('a push received while the app is open is shown with its sound',
+        (tester) async {
+      const channel = MethodChannel('com.influencor.app/notifications');
+      final calls = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel,
+          (call) async {
+        calls.add(call.arguments);
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null));
+
+      await ResellerPush.showNotification(
+          title: 'Retrait validé',
+          body: 'b',
+          data: {
+            'channel': 'influencor_retrait',
+            'notificationId': 'withdrawal-approved:w1',
+            'actionUrl': 'https://reseller.poma-original.com/withdrawals/w1',
+          });
+      await ResellerPush.showNotification(title: 't', body: null, data: {
+        'actionUrl': 'https://evil.example/',
+      });
+      await ResellerPush.showNotification(title: null, body: 'b', data: {});
+
+      expect(calls, hasLength(2));
+      expect(calls.first, {
+        'title': 'Retrait validé',
+        'body': 'b',
+        'channel': 'influencor_retrait',
+        'tag': 'withdrawal-approved:w1',
+        'link': 'https://reseller.poma-original.com/withdrawals/w1',
+      });
+      expect((calls.last! as Map)['link'], isNull);
     });
   });
 }

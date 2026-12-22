@@ -24,6 +24,7 @@ avec GoRouter.
 | `/task` | TasksScreen |
 | `/task/edit?id=<id>[&edit=1]` | TaskEditorScreen (`edit=1`: ouverte en modification) |
 | `/settings` | SettingsScreen |
+| `/pro`, `/pro/*`, `/space`, `/space/*` | [Espace revendeur](./reseller-native.md), hors `AppShell`, absent de la version Google Play |
 
 ## Helpers de navigation
 

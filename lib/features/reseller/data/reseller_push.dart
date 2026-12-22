@@ -3,18 +3,20 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import 'reseller_config.dart';
 
-/// Sends a token registration / removal through the reseller WebView (so the
-/// request carries the user's own Auth.js session). Implemented by
-/// `ResellerWebController.pushRequest`.
+/// Sends a token registration / removal with the reseller's own session.
+/// Implemented by `SessionController.pushRequest`.
 typedef PushTokenRequest = Future<bool> Function(
     String method, String token, String platform);
 
 /// Native push (FCM) for the reseller space. Uses the same Firebase project and
 /// the same server endpoint as the poma-original app: the device token is
 /// registered on `POST /api/push/native` and the server sends to it by user.
+/// Each event has its own Android channel, hence its own sound (see
+/// NotificationChannels.kt).
 ///
 /// Everything degrades to a no-op when Firebase is not configured
 /// (`google-services.json` absent) or on a platform without FCM.
@@ -25,6 +27,7 @@ class ResellerPush {
   Future<bool>? _starting;
   StreamSubscription<String>? _refreshSub;
   StreamSubscription<RemoteMessage>? _openedSub;
+  StreamSubscription<RemoteMessage>? _foregroundSub;
   bool _tapsListening = false;
   String? _registered;
 
@@ -83,11 +86,45 @@ class ResellerPush {
       if (settings.authorizationStatus == AuthorizationStatus.denied) return;
       final token = await FirebaseMessaging.instance.getToken();
       if (token != null) await _send(request, token);
+      _foregroundSub ??= FirebaseMessaging.onMessage.listen(_showInForeground);
       await _refreshSub?.cancel();
       _refreshSub = FirebaseMessaging.instance.onTokenRefresh
           .listen((t) => unawaited(_send(request, t)), onError: (_) {});
     } catch (e) {
       debugPrint('Push registration failed: $e');
+    }
+  }
+
+  static const _notifications =
+      MethodChannel('com.influencor.app/notifications');
+
+  /// While the app is open Android displays nothing by itself.
+  void _showInForeground(RemoteMessage message) {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    unawaited(showNotification(
+      title: message.notification?.title,
+      body: message.notification?.body,
+      data: message.data,
+    ));
+  }
+
+  @visibleForTesting
+  static Future<void> showNotification({
+    required String? title,
+    required String? body,
+    required Map<String, dynamic> data,
+  }) async {
+    if (title == null || title.isEmpty) return;
+    try {
+      await _notifications.invokeMethod<void>('show', {
+        'title': title,
+        'body': body,
+        'channel': data['channel'],
+        'tag': data['notificationId'],
+        'link': linkFromData(data)?.toString(),
+      });
+    } on PlatformException catch (e) {
+      debugPrint('Notification not shown: $e');
     }
   }
 
@@ -103,6 +140,8 @@ class ResellerPush {
   Future<void> unregister(PushTokenRequest request) async {
     await _refreshSub?.cancel();
     _refreshSub = null;
+    await _foregroundSub?.cancel();
+    _foregroundSub = null;
     if (_ready != true) return;
     try {
       final token = _registered ?? await FirebaseMessaging.instance.getToken();
@@ -117,6 +156,7 @@ class ResellerPush {
   Future<void> dispose() async {
     await _refreshSub?.cancel();
     await _openedSub?.cancel();
+    await _foregroundSub?.cancel();
   }
 
   /// The reseller-space URL in a notification payload, or `null`. Relative

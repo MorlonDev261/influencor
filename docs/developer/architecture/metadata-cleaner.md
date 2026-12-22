@@ -7,8 +7,8 @@ handlers, detector, pipeline), `application/` (isolate-backed service),
 survive a clean).
 
 **Scope:** the Deganeo page takes files from anywhere through the system
-pickers (`AppFilePicker.pickFromDevice`: gallery or files on a phone, the file
-dialog on desktop) or drag & drop. The result is **always saved into the
+pickers (on a phone, one button for the gallery, `pickPhotosAndVideos`, and one
+for files, `pickMediaFiles`; the file dialog on desktop) or drag & drop. The result is **always saved into the
 workspace**, with the usual two choices:
 
 | Source | Keep a copy / Download | Replace |

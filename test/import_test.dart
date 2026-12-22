@@ -107,6 +107,22 @@ void main() {
     expect(await srcDir.exists(), isFalse);
   });
 
+  test('importFiles returns the copies and leaves out what it cannot take',
+      () async {
+    final photo = File(p.join(outside.path, 'photo.jpg'))
+      ..writeAsBytesSync([1, 2]);
+    final dest = p.join(workspace.path, 'Degany');
+
+    final first = await repo
+        .importFiles(dest, [photo.path, p.join(outside.path, 'missing.jpg')]);
+    final second = await repo.importFiles(dest, [photo.path]);
+
+    expect(first, [p.join(dest, 'photo.jpg')]);
+    expect(second.single, isNot(first.single), reason: 'nothing overwritten');
+    expect(await File(second.single).readAsBytes(), [1, 2]);
+    expect(await photo.exists(), isTrue);
+  });
+
   test('importPaths imports several files in one call, skipping failures',
       () async {
     final ok1 = File(p.join(outside.path, 'one.txt'))..writeAsStringSync('1');

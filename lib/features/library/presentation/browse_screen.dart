@@ -4,7 +4,9 @@ import 'dart:io';
 
 import 'package:desktop_drop/desktop_drop.dart';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -477,7 +479,8 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
               onTap: () {
                 Navigator.pop(sheetContext);
 
-                _pickPhotosAndImport();
+                _pickAndImport(() => AppFilePicker.pickPhotosAndVideos(
+                    title: strings.photosAndVideos));
               },
             ),
             ListTile(
@@ -486,9 +489,21 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
               onTap: () {
                 Navigator.pop(sheetContext);
 
-                _pickAndImport();
+                _pickAndImport(
+                    () => AppFilePicker.pickFiles(title: strings.importFiles));
               },
             ),
+            if (!kIsWeb)
+              ListTile(
+                leading: const Icon(Icons.drive_folder_upload_outlined),
+                title: Text(strings.importFolder),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+
+                  _pickAndImport(() =>
+                      AppFilePicker.pickFolder(title: strings.importFolder));
+                },
+              ),
           ],
         ),
       ),
@@ -551,33 +566,21 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
     }
   }
 
-  /// Opens the phone's gallery (several photos / videos at once) and copies
-  /// the chosen ones into the current folder.
-  Future<void> _pickPhotosAndImport() async {
+  /// Opens a picker of the system ([pick]) and copies what was chosen into the
+  /// current folder.
+  Future<void> _pickAndImport(Future<List<String>> Function() pick) async {
     final strings = ref.read(appStringsProvider);
-
-    final paths =
-        await AppFilePicker.pickPhotosAndVideos(title: strings.photosAndVideos);
-
-    if (paths.isNotEmpty) {
-      await _import(paths);
-      await AppFilePicker.releaseTemporaryFiles();
+    final List<String> paths;
+    try {
+      paths = await pick();
+    } on PlatformException {
+      if (mounted) _snack(strings.genericError);
+      return;
     }
-  }
-
-  Future<void> _pickAndImport() async {
-    final strings = ref.read(appStringsProvider);
-
-    final paths = await AppFilePicker.pickForImport(
-      context,
-      title: strings.importFiles,
-    );
-
-    if (paths.isNotEmpty) {
-      await _import(paths);
-      // The phone's pickers hand over temporary copies: drop them once copied.
-      await AppFilePicker.releaseTemporaryFiles();
-    }
+    if (paths.isEmpty) return;
+    if (mounted) await _import(paths);
+    // The phone's pickers hand over temporary copies: drop them once copied.
+    await AppFilePicker.releaseTemporaryFiles();
   }
 
   /// Copies [paths] into the current folder (the originals are not touched).

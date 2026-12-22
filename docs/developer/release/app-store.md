@@ -158,7 +158,7 @@ aussi sur iOS, ajouter son appID **après** celui d'Influencor.
    **TestFlight**.
 
 C'est ce premier build qui valide la compilation iOS des plugins natifs
-(media_kit, super_clipboard, WebView, Firebase) : il n'a jamais été fait.
+(media_kit, super_clipboard, Firebase) : il n'a jamais été fait.
 
 ## J. Tester avec TestFlight
 
@@ -193,7 +193,7 @@ App Store Connect → l'app → onglet **Distribution**.
 - Catégorie principale : **Productivité** ; secondaire : **Photo et vidéo**.
 - Droits sur le contenu : l'app n'affiche pas de contenu tiers.
 - **Classification par âge** : répondre « Aucun » partout. « Accès Web non
-  restreint » : **Non** (le WebView est limité aux sites Pôma Original ; Degany
+  restreint » : **Non** (aucune page web n’est affichée dans l’app ; Degany
   ne fait que lire le texte des pages demandées).
 
 ### K2. Tarifs et disponibilité
@@ -205,7 +205,7 @@ Gratuit, pays : Madagascar + autres pays visés.
 
 | Type | Lié à l'identité | Pistage | Finalité | Pourquoi |
 |---|---|---|---|---|
-| Coordonnées → Nom, Adresse e-mail, Numéro de téléphone | Oui | Non | Fonctionnalité de l'app | Compte revendeur (WebView) |
+| Coordonnées → Nom, Adresse e-mail, Numéro de téléphone | Oui | Non | Fonctionnalité de l'app | Compte revendeur |
 | Identifiants → ID d'appareil | Oui | Non | Fonctionnalité de l'app | Jeton de notification |
 
 Degany envoie les demandes au fournisseur d'IA de l'utilisateur, avec sa propre

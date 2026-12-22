@@ -1,4 +1,4 @@
-import 'package:influencor/app/app.dart';
+import 'package:influencor/app/constants/app_constants.dart';
 import 'package:influencor/core/providers/settings_providers.dart';
 import 'package:influencor/core/providers/workspace_providers.dart';
 import 'package:influencor/core/services/settings_service.dart';
@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+import 'support/reseller_harness.dart';
 
 /// In-memory settings (the real service reads a file through path_provider).
 class _FakeSettings extends SettingsService {
@@ -71,7 +73,7 @@ void main() {
   });
 
   group('ResellerConfig', () {
-    test('only poma-original https hosts are shown inside the app', () {
+    test('only poma-original https hosts are trusted', () {
       bool t(String u) => ResellerConfig.isTrusted(Uri.parse(u));
       expect(t('https://reseller.poma-original.com/login'), isTrue);
       expect(t('https://poma-original.com/login?callbackUrl=x'), isTrue);
@@ -87,25 +89,6 @@ void main() {
       expect(l('https://reseller.poma-original.com/orders/1'), isTrue);
       expect(l('https://poma-original.com/'), isFalse);
       expect(l('http://reseller.poma-original.com/'), isFalse);
-    });
-
-    test('the login entry point is the reseller /login', () {
-      expect(ResellerConfig.loginUri.toString(),
-          'https://reseller.poma-original.com/login');
-    });
-
-    test('professional access opens the reseller program /about', () {
-      expect(ResellerConfig.aboutUri.toString(),
-          'https://reseller.poma-original.com/about');
-      expect(ResellerConfig.isTrusted(ResellerConfig.aboutUri), isTrue);
-    });
-
-    test('the theme is pushed to the site as light/dark only', () {
-      final script = ResellerConfig.themePush('dark');
-      expect(script, contains("window.__influencorTheme = 'dark'"));
-      expect(script, contains("new CustomEvent('influencor:theme'"));
-      expect(() => ResellerConfig.themePush('blue'),
-          throwsA(isA<AssertionError>()));
     });
   });
 
@@ -155,7 +138,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('reseller'), findsOneWidget);
     });
-  });
+  }, skip: !AppConstants.resellerEnabled);
 
   group('about page', () {
     testWidgets('is complete and ends with the professional access button',
@@ -166,6 +149,7 @@ void main() {
           _FakeSettings(const AppSettings(languageCode: 'en')),
           const AboutScreen()));
       await tester.pumpAndSettle();
+      const pro = AppConstants.resellerEnabled;
       for (final t in [
         'What is Influencor?',
         'What you can do',
@@ -174,11 +158,15 @@ void main() {
         'Formats cleaned by Deganeo',
         'The limits, honestly',
         'Languages',
-        'Professional space',
-        'Professional access',
+        if (pro) 'Professional space',
+        if (pro) 'Professional access',
         'Powered by Morlon Rnd',
       ]) {
         expect(find.text(t), findsOneWidget, reason: t);
+      }
+      if (!pro) {
+        expect(find.byKey(const ValueKey('access-pro')), findsNothing);
+        return;
       }
       await tester.tap(find.byKey(const ValueKey('access-pro')));
       await tester.pumpAndSettle();
@@ -188,7 +176,6 @@ void main() {
 
   integrationTests();
   signOutTests();
-  narrowScreenTests();
 
   group('settings', () {
     testWidgets('the ? icon next to Influencor opens /about', (tester) async {
@@ -206,99 +193,48 @@ void main() {
 }
 
 void integrationTests() {
-  group('app shell in reseller mode', () {
-    testWidgets(
-        'the home tab is the reseller space, full screen, with the badge',
-        (tester) async {
-      await tester.binding.setSurfaceSize(const Size(420, 900));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      final settings = _FakeSettings(const AppSettings(
-          languageCode: 'en', reseller: true, appMode: AppMode.reseller));
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          settingsServiceProvider.overrideWithValue(settings),
-          workspaceControllerProvider.overrideWith(_FakeWorkspace.new),
-        ],
-        child: const ClipboardApp(),
-      ));
-      await tester.pumpAndSettle();
-      // No bottom navigation: the reseller space owns the whole screen.
-      expect(find.byIcon(Icons.settings_outlined), findsNothing);
-      // Header + badge are still there, and so is the way back.
-      expect(find.text('Influencor'), findsOneWidget);
-      expect(find.text('reseller'), findsOneWidget);
-      // On this (desktop test) platform the WebView plugin does not exist, so
-      // the fallback offers the system browser.
-      expect(find.text('Open in browser'), findsOneWidget);
-    });
-  });
+  testWidgets('the reseller space is full screen and starts with the sign-in',
+      (tester) async {
+    final space = await pumpSpace(tester, session: null, language: 'en');
+    expect(space.location, '/space');
+    // No navigation of the clipboard: the space owns the whole screen.
+    expect(find.byIcon(Icons.assistant_outlined), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
+
+    // There is always a way back.
+    await tester.tap(find.byTooltip('Back to the clipboard'));
+    await settle(tester);
+    expect(space.settings.value.appMode, AppMode.clipboard);
+    expect(space.location, '/');
+    await close(tester);
+  }, skip: !AppConstants.resellerEnabled);
 }
 
 void signOutTests() {
-  group('reseller sign-out', () {
-    testWidgets('confirms, then drops the flag and returns to clipboard',
-        (tester) async {
-      await tester.binding.setSurfaceSize(const Size(420, 900));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      final settings = _FakeSettings(const AppSettings(
-          languageCode: 'en', reseller: true, appMode: AppMode.reseller));
-      await tester.pumpWidget(ProviderScope(
-        overrides: [
-          settingsServiceProvider.overrideWithValue(settings),
-          workspaceControllerProvider.overrideWith(_FakeWorkspace.new),
-        ],
-        child: const ClipboardApp(),
-      ));
-      await tester.pumpAndSettle();
-
+  testWidgets('signing out asks first, and cancelling changes nothing',
+      (tester) async {
+    final space = await pumpSpace(tester, language: 'en');
+    Future<void> ask() async {
+      await tester.tap(find.byKey(const ValueKey('space-menu')));
+      await settle(tester);
       await tester.tap(find.byKey(const ValueKey('reseller-sign-out')));
-      await tester.pumpAndSettle();
-      expect(find.text('Leave the reseller space?'), findsOneWidget);
-
-      // Cancel: nothing changes.
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-      expect(settings.value.reseller, isTrue);
-      expect(settings.value.appMode, AppMode.reseller);
-
-      // Confirm: flag cleared AND mode back to clipboard, in one state.
-      await tester.tap(find.byKey(const ValueKey('reseller-sign-out')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('reseller-sign-out-confirm')));
-      // The clipboard home that follows keeps a loading spinner running (the
-      // fake workspace has no real folder): pump a few frames, not "settle".
-      for (var i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(settings.value.reseller, isFalse);
-      expect(settings.value.appMode, AppMode.clipboard);
-    });
-  });
-}
-
-void narrowScreenTests() {
-  group('reseller header on a narrow phone', () {
-    for (final width in [320.0, 360.0]) {
-      testWidgets(
-          'no overflow at ${width.toInt()} dp (logo, title, badge, 2 icons)',
-          (tester) async {
-        await tester.binding.setSurfaceSize(Size(width, 800));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
-        await tester.pumpWidget(ProviderScope(
-          overrides: [
-            settingsServiceProvider.overrideWithValue(_FakeSettings(
-                const AppSettings(
-                    languageCode: 'fr',
-                    reseller: true,
-                    appMode: AppMode.reseller))),
-            workspaceControllerProvider.overrideWith(_FakeWorkspace.new),
-          ],
-          child: const ClipboardApp(),
-        ));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        expect(find.byKey(const ValueKey('reseller-sign-out')), findsOneWidget);
-      });
+      await settle(tester);
     }
-  });
+
+    await ask();
+    expect(find.text('Leave the reseller space?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await settle(tester);
+    expect(space.settings.value.reseller, isTrue);
+    expect(space.store.session, isNotNull);
+
+    // Confirm: flag cleared AND mode back to clipboard, in one state.
+    await ask();
+    await tester.tap(find.byKey(const ValueKey('reseller-sign-out-confirm')));
+    await settle(tester);
+    expect(space.settings.value.reseller, isFalse);
+    expect(space.settings.value.appMode, AppMode.clipboard);
+    expect(space.store.session, isNull);
+    await close(tester);
+  }, skip: !AppConstants.resellerEnabled);
 }

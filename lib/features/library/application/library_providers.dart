@@ -261,6 +261,16 @@ class LibraryController {
     return failed;
   }
 
+  /// Copies files into [destDir] and returns the copies' paths.
+  Future<List<String>> importFiles(
+      String destDir, List<String> sourcePaths) async {
+    final copies = await _repo.importFiles(destDir, sourcePaths);
+    _ref.invalidate(directoryProvider(destDir));
+    _ref.invalidate(directoryProvider(p.dirname(destDir)));
+    _touchIndex();
+    return copies;
+  }
+
   Future<void> move(String path, String destDir, {String? parentDir}) async {
     await _repo.move(path, destDir);
     if (parentDir != null) _ref.invalidate(directoryProvider(parentDir));

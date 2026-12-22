@@ -107,7 +107,7 @@ fiche, revue, mises à jour) : **[Publier sur l'App Store — de A à Z](../rele
 ### Déjà prêt dans le dépôt
 
 - `ios/Runner/Info.plist` : textes d'autorisation (appareil photo et micro
-  pour les envois depuis le WebView revendeur, ajout à Photos depuis la feuille
+  prévus pour l'ancien WebView revendeur, ajout à Photos depuis la feuille
   de partage, photothèque et musique exigés par les API que file_picker
   embarque), `ITSAppUsesNonExemptEncryption = false` (HTTPS seulement : pas
   de question sur le chiffrement à chaque envoi), dossier de travail visible
@@ -125,10 +125,8 @@ fiche, revue, mises à jour) : **[Publier sur l'App Store — de A à Z](../rele
 
 ### Choix de fichiers sur iPhone
 
-Le navigateur de fichiers intégré ne voit que le conteneur de l'app. Sur iOS,
-`AppFilePicker` passe donc par les sélecteurs du système pour tout sauf le
-choix d'un dossier : une feuille « Photothèque / Fichiers » s'ouvre
-(PHPicker, sans demande d'autorisation, ou l'app Fichiers). Les photos
+`AppFilePicker` ouvre directement les sélecteurs du système : la photothèque
+(PHPicker, sans demande d'autorisation) ou l'app Fichiers. Les photos
 arrivent en JPEG et les vidéos en H.264 (copie « compatible » de Photos : le
 HEIC n'a pas de miniature dans l'app). L'import dans la bibliothèque copie
 toujours (rien à déplacer depuis Photos). Les copies que file_picker laisse
@@ -143,7 +141,7 @@ qui s'ouvre sur `Documents`.
   file_picker) : elles sont nommées `IMG_aaaammjj_hhmmss.jpg`.
 - Aucun build iOS n'a encore été lancé : le premier passage sur Codemagic
   valide la compilation des plugins natifs (media_kit, super_clipboard,
-  WebView, Firebase).
+  Firebase).
 
 ## Windows release
 

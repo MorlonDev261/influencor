@@ -18,17 +18,28 @@ import '../features/library/presentation/index_screen.dart';
 import '../features/library/presentation/note_screen.dart';
 import '../features/library/presentation/preview_screen.dart';
 import '../features/library/presentation/table_screen.dart';
-import '../features/reseller/presentation/reseller_login_screen.dart';
+import '../features/reseller/application/reseller_providers.dart';
+import '../features/reseller/presentation/reseller_routes.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/trash/presentation/trash_screen.dart';
+import '../shared/enums/enums.dart';
 import 'widgets/app_shell.dart';
 
 /// Application router. Filesystem paths travel as the `path` / `dir` query
 /// parameter (they contain slashes, so they can't be path segments).
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  bool inSpace(Uri uri) =>
+      uri.path == '/space' || uri.path.startsWith('/space/');
+
+  final router = GoRouter(
     initialLocation: '/',
+    redirect: (context, state) {
+      if (ref.read(appModeProvider) == AppMode.reseller) {
+        return state.uri.path == '/' ? '/space' : null;
+      }
+      return inSpace(state.uri) ? '/' : null;
+    },
     routes: [
       ShellRoute(
         builder: (context, state, child) =>
@@ -151,15 +162,21 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/about',
             builder: (context, state) => const AboutScreen(),
           ),
-          if (AppConstants.resellerEnabled)
-            GoRoute(
-              path: '/pro',
-              builder: (context, state) => const ResellerLoginScreen(),
-            ),
         ],
       ),
+      if (AppConstants.resellerEnabled) ...resellerRoutes(),
     ],
   );
+
+  // Going from the clipboard to the reseller space, and back, is a change of
+  // page. A link may already have opened the right one.
+  ref.listen(appModeProvider, (_, mode) {
+    final space = mode == AppMode.reseller;
+    if (inSpace(router.routeInformationProvider.value.uri) == space) return;
+    router.go(space ? '/space' : '/');
+  });
+  ref.onDispose(router.dispose);
+  return router;
 });
 
 CustomTransitionPage<void> _assistantPage(

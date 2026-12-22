@@ -67,9 +67,9 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "APK (split) build failed" }
   flutter build apk --release @defines @apkArgs
   if ($LASTEXITCODE -ne 0) { throw "APK (universal) build failed" }
-  # Google Play build: without the Pôma reseller space (AppConstants.resellerEnabled).
+  # Google Play build: with the Pôma reseller space since build 8 (2026-12-20).
   # INFLUENCOR_CHANNEL=play : version minimale lue dans channels.play (UpdateGate).
-  flutter build appbundle --release @defines --dart-define=INFLUENCOR_RESELLER=false --dart-define=INFLUENCOR_CHANNEL=play
+  flutter build appbundle --release @defines --dart-define=INFLUENCOR_CHANNEL=play
   if ($LASTEXITCODE -ne 0) { throw "AAB build failed" }
 
   if (-not $SkipWeb) {

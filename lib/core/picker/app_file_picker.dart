@@ -1,10 +1,10 @@
 import 'package:file_picker/file_picker.dart' as native;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker_android/image_picker_android.dart';
+import 'package:image_picker_platform_interface/image_picker_platform_interface.dart';
 
 import '../../features/library/domain/library_entry.dart';
-import '../l10n/app_strings.dart';
 import 'pick_mode.dart';
 import 'picked_media_stub.dart' if (dart.library.io) 'picked_media_io.dart'
     as picked;
@@ -19,8 +19,9 @@ import 'browser_launcher_stub.dart'
 ///   confined to that folder.
 /// - **Everything else** (phone storage, gallery, other apps, the computer's
 ///   disks): the system's own pickers, like any other app — the photo picker
-///   / gallery, the Files app or Documents UI, the desktop file dialog. The app
-///   never browses the device itself.
+///   / gallery, the Files app or Documents UI, the desktop file dialog. They
+///   open directly: the app never browses the device itself and shows no screen
+///   of its own in between.
 abstract final class AppFilePicker {
   /// Returns the selected absolute paths (empty if the user cancels). For
   /// [PickMode.directory] the list holds at most one path.
@@ -48,43 +49,45 @@ abstract final class AppFilePicker {
         root: root,
       );
     }
-    return pickFromDevice(
-      context,
-      mode: mode,
-      allowMultiple: allowMultiple,
-      title: title,
-    );
+    return switch (mode) {
+      PickMode.directory => pickFolder(title: title),
+      PickMode.files => _files(native.FileType.any, null, allowMultiple, title),
+      PickMode.imageFiles || PickMode.mediaFiles => _isMobile
+          ? _gallery(mode, allowMultiple)
+          : _media(mode, allowMultiple, title),
+    };
   }
 
-  /// System pickers only (see the class doc). Media picks on a phone first ask
-  /// "gallery or files", as messaging and social apps do.
-  static Future<List<String>> pickFromDevice(
-    BuildContext context, {
-    required PickMode mode,
-    bool allowMultiple = true,
-    String? title,
-  }) async {
-    switch (mode) {
-      case PickMode.directory:
-        return _directory(title);
-      case PickMode.files:
-        return _files(native.FileType.any, null, allowMultiple, title);
-      case PickMode.imageFiles:
-        return _isMobile
-            ? _gallery(mode, allowMultiple)
-            : _media(mode, allowMultiple, title);
-      case PickMode.mediaFiles:
-        if (!_isMobile) return _media(mode, allowMultiple, title);
-        final source = await _askSource(context, title, const [
-          _Source.gallery,
-          _Source.files,
-        ]);
-        return switch (source) {
-          _Source.gallery => _gallery(mode, allowMultiple),
-          _Source.files => _media(mode, allowMultiple, title),
-          _ => const <String>[],
-        };
+  /// Any files, through the system's file picker.
+  static Future<List<String>> pickFiles({String? title}) =>
+      _files(native.FileType.any, null, true, title);
+
+  /// A whole folder, through the system's folder picker (one path at most).
+  static Future<List<String>> pickFolder({String? title}) => _directory(title);
+
+  /// Photos, videos and cleanable documents, through the system's file picker.
+  static Future<List<String>> pickMediaFiles({String? title}) =>
+      _media(PickMode.mediaFiles, true, title);
+
+  /// One picture with its content, or null if the user cancels.
+  static Future<({String name, Uint8List bytes})?> pickPicture() async {
+    if (_isAndroid) {
+      final file =
+          await androidGallery.getImageFromSource(source: ImageSource.gallery);
+      if (file == null) return null;
+      final picture = (name: file.name, bytes: await file.readAsBytes());
+      await picked.deletePickedCopies([file.path]);
+      return picture;
     }
+    final result = await native.FilePicker.pickFiles(
+      type: native.FileType.image,
+      // iOS: gives a JPEG instead of a HEIC.
+      compressionQuality: _isIOS ? 100 : 0,
+      withData: true,
+    );
+    final file = result?.files.firstOrNull;
+    final bytes = file?.bytes;
+    return bytes == null ? null : (name: file!.name, bytes: bytes);
   }
 
   /// Photos and videos straight from the phone's gallery, several at once,
@@ -103,43 +106,30 @@ abstract final class AppFilePicker {
     return _files(native.FileType.custom, extensions, true, title);
   }
 
-  /// Files or a whole folder to import into the library, through the system
-  /// pickers. Always a copy: the system hands over copies on phones, and the
-  /// originals outside the app are never touched. Photos and videos from the
-  /// gallery have their own entry, [pickPhotosAndVideos].
-  static Future<List<String>> pickForImport(
-    BuildContext context, {
-    String? title,
-  }) async {
-    if (kIsWeb) {
-      return _files(native.FileType.any, null, true, title);
-    }
-    final source = await _askSource(context, title, const [
-      _Source.files,
-      _Source.folder,
-    ]);
-    switch (source) {
-      case null:
-        return const [];
-      case _Source.gallery:
-        return _gallery(PickMode.mediaFiles, true);
-      case _Source.files:
-        return _files(native.FileType.any, null, true, title);
-      case _Source.folder:
-        return _directory(title);
-    }
-  }
-
   /// Deletes the temporary copies the system pickers made on Android / iOS.
   /// Best effort; a no-op elsewhere.
   static Future<void> releaseTemporaryFiles() async {
     if (!_isMobile) return;
+    final copies = List.of(_galleryCopies);
+    _galleryCopies.clear();
+    await picked.deletePickedCopies(copies);
     try {
       await native.FilePicker.clearTemporaryFiles();
     } catch (_) {
       // The OS purges its cache anyway.
     }
   }
+
+  /// Android's photo picker. Replaceable in tests.
+  @visibleForTesting
+  static ImagePickerPlatform androidGallery = ImagePickerAndroid()
+    ..useAndroidPhotoPicker = true;
+
+  /// Copies made by [androidGallery], deleted by [releaseTemporaryFiles].
+  static final List<String> _galleryCopies = [];
+
+  static bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   static bool get _isMobile =>
       !kIsWeb &&
@@ -155,6 +145,22 @@ abstract final class AppFilePicker {
     PickMode mode,
     bool allowMultiple,
   ) async {
+    if (_isAndroid) {
+      final images = mode == PickMode.imageFiles;
+      final files = images && allowMultiple
+          ? await androidGallery.getMultiImageWithOptions()
+          : images
+              ? [
+                  await androidGallery.getImageFromSource(
+                      source: ImageSource.gallery)
+                ].nonNulls.toList()
+              : await androidGallery.getMedia(
+                  options: MediaOptions(allowMultiple: allowMultiple));
+      final paths =
+          await picked.nameGalleryPicks([for (final f in files) f.path]);
+      _galleryCopies.addAll(paths);
+      return paths;
+    }
     final result = await native.FilePicker.pickFiles(
       type: mode == PickMode.imageFiles
           ? native.FileType.image
@@ -209,48 +215,4 @@ abstract final class AppFilePicker {
     // Android returns "/" for folders it will not expose.
     return dir == null || dir.isEmpty || dir == '/' ? const [] : [dir];
   }
-
-  static Future<_Source?> _askSource(
-    BuildContext context,
-    String? title,
-    List<_Source> sources,
-  ) {
-    final strings = ProviderScope.containerOf(context).read(appStringsProvider);
-    if (sources.length == 1) return Future.value(sources.single);
-    return showModalBottomSheet<_Source>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text(
-                title ?? strings.addFrom,
-                style: Theme.of(ctx).textTheme.titleMedium,
-              ),
-            ),
-            for (final source in sources)
-              ListTile(
-                leading: Icon(switch (source) {
-                  _Source.gallery => Icons.photo_library_outlined,
-                  _Source.files => Icons.insert_drive_file_outlined,
-                  _Source.folder => Icons.folder_outlined,
-                }),
-                title: Text(switch (source) {
-                  _Source.gallery => strings.sourcePhotos,
-                  _Source.files => strings.sourceFiles,
-                  _Source.folder => strings.sourceFolder,
-                }),
-                onTap: () => Navigator.pop(ctx, source),
-              ),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
-    );
-  }
 }
-
-enum _Source { gallery, files, folder }

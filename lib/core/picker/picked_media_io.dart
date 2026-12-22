@@ -47,3 +47,41 @@ Future<List<String>> relocatePickedMedia(
 
 bool _isPluginCopy(String path) =>
     p.basename(p.dirname(path)) == 'picked_images';
+
+/// Android's photo picker hides the original names and gives a number instead
+/// (`1000012345.jpg`): those copies get a readable name, in place. Other names
+/// are kept.
+Future<List<String>> nameGalleryPicks(List<String> paths) async {
+  final stamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
+  final out = <String>[];
+  for (var i = 0; i < paths.length; i++) {
+    final path = paths[i];
+    final ext = p.extension(path).toLowerCase();
+    if (!RegExp(r'^\d+$').hasMatch(p.basenameWithoutExtension(path))) {
+      out.add(path);
+      continue;
+    }
+    final prefix = videoExtensions.contains(ext) ? 'VID' : 'IMG';
+    final suffix = paths.length > 1 ? '_${i + 1}' : '';
+    final dest = p.join(p.dirname(path), '${prefix}_$stamp$suffix$ext');
+    try {
+      out.add((await File(path).rename(dest)).path);
+    } catch (_) {
+      out.add(path);
+    }
+  }
+  return out;
+}
+
+/// Deletes the photo picker's copies, each alone in its own cache folder.
+Future<void> deletePickedCopies(List<String> paths) async {
+  for (final path in paths) {
+    try {
+      await File(path).delete();
+      // Not recursive: only goes away once empty.
+      await File(path).parent.delete();
+    } catch (_) {
+      // The OS purges its cache anyway.
+    }
+  }
+}

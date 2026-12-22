@@ -6,12 +6,14 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/picker/app_file_picker.dart';
 import '../../../core/picker/pick_mode.dart';
 import '../../../core/providers/workspace_providers.dart';
 import '../../../core/widgets/app_dialog.dart';
+import '../../library/application/library_providers.dart';
 import '../application/assistant_providers.dart';
 import 'assistant_history_screen.dart';
 import 'assistant_settings_screen.dart';
@@ -20,6 +22,12 @@ import 'assistant_transcript.dart';
 void openAssistantSettings(BuildContext context) => Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => const AssistantSettingsScreen()),
     );
+
+/// Where the files attached to a message come from.
+enum _AttachFrom { gallery, files, library }
+
+/// Workspace folder that receives the copies of attached files.
+const _attachFolder = 'Degany';
 
 /// The chat page of the Assistant tab: the conversation with the AI agent.
 class AssistantChatPage extends ConsumerStatefulWidget {
@@ -117,21 +125,51 @@ class _AssistantChatPageState extends ConsumerState<AssistantChatPage> {
     setState(() => _attachments.addAll(fresh));
   }
 
-  Future<void> _pickAttachments(PickMode mode) async {
+  /// Photos and files come from the system's pickers. Degany only works inside
+  /// the workspace, so what comes from elsewhere is first copied into its
+  /// "[_attachFolder]" folder. The library itself is browsed in the app.
+  Future<void> _pickAttachments(_AttachFrom source) async {
     final strings = ref.read(appStringsProvider);
     final root = ref.read(workspaceRootProvider);
     if (root == null) {
       _snack(strings.needWorkspace);
       return;
     }
-    final paths = await AppFilePicker.pick(
-      context,
-      mode: mode,
-      allowMultiple: true,
-      title: strings.attach,
-      root: root,
-    );
-    if (mounted) _addAttachments(paths);
+    if (source == _AttachFrom.library) {
+      final paths = await AppFilePicker.pick(
+        context,
+        mode: PickMode.files,
+        title: strings.attach,
+        root: root,
+      );
+      if (mounted) _addAttachments(paths);
+      return;
+    }
+    try {
+      final paths = source == _AttachFrom.gallery
+          ? await AppFilePicker.pickPhotosAndVideos(title: strings.attachMedia)
+          : await AppFilePicker.pickFiles(title: strings.attachFiles);
+      if (paths.isEmpty || !mounted) return;
+      final inside = paths.where((f) => isInWorkspace(root, f)).toList();
+      final outside = paths.where((f) => !isInWorkspace(root, f)).toList();
+      final copies = outside.isEmpty
+          ? const <String>[]
+          : await ref
+              .read(libraryControllerProvider)
+              .importFiles(p.join(root, _attachFolder), outside);
+      if (!mounted) return;
+      _addAttachments([...inside, ...copies]);
+      if (copies.length < outside.length) {
+        _snack(strings.importReport(
+            copies.length, outside.length - copies.length));
+      } else if (copies.isNotEmpty) {
+        _snack(strings.attachedCopies(copies.length, _attachFolder));
+      }
+    } catch (_) {
+      if (mounted) _snack(strings.genericError);
+    } finally {
+      await AppFilePicker.releaseTemporaryFiles();
+    }
   }
 
   void _snack(String message) {
@@ -555,7 +593,7 @@ class _Composer extends ConsumerWidget {
   final bool busy;
   final String stopLabel;
   final List<String> attachments;
-  final ValueChanged<PickMode> onAttach;
+  final ValueChanged<_AttachFrom> onAttach;
   final ValueChanged<String> onRemoveAttachment;
   final ValueChanged<String?> onSend;
   final VoidCallback onStop;
@@ -597,7 +635,7 @@ class _Composer extends ConsumerWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                PopupMenuButton<PickMode>(
+                PopupMenuButton<_AttachFrom>(
                   key: const ValueKey('assistant-attach'),
                   tooltip: strings.attach,
                   enabled: !busy,
@@ -605,17 +643,24 @@ class _Composer extends ConsumerWidget {
                   onSelected: onAttach,
                   itemBuilder: (_) => [
                     PopupMenuItem(
-                      value: PickMode.mediaFiles,
+                      value: _AttachFrom.gallery,
                       child: ListTile(
                         leading: const Icon(Icons.photo_library_outlined),
                         title: Text(strings.attachMedia),
                       ),
                     ),
                     PopupMenuItem(
-                      value: PickMode.files,
+                      value: _AttachFrom.files,
+                      child: ListTile(
+                        leading: const Icon(Icons.insert_drive_file_outlined),
+                        title: Text(strings.attachFiles),
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: _AttachFrom.library,
                       child: ListTile(
                         leading: const Icon(Icons.folder_open_outlined),
-                        title: Text(strings.attachFiles),
+                        title: Text(strings.attachFromLibrary),
                       ),
                     ),
                   ],

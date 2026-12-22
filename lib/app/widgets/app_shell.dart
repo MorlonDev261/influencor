@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/app_strings.dart';
-import '../../features/reseller/application/reseller_providers.dart';
-import '../../shared/enums/enums.dart';
 import '../constants/app_constants.dart';
 
 /// Top-level responsive navigation shell.
@@ -82,11 +80,6 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // In "reseller" mode the home tab IS the reseller space, full screen: it
-    // brings its own header, badge and back handling.
-    if (location == '/' && ref.watch(appModeProvider) == AppMode.reseller) {
-      return child;
-    }
     final strings = ref.watch(appStringsProvider);
     final labels = [
       strings.home,

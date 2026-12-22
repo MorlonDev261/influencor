@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
@@ -14,6 +15,7 @@ import '../../library/domain/library_entry.dart';
 import '../data/assistant_config_store.dart';
 import '../data/chat_store.dart';
 import '../data/degany_env.dart';
+import '../data/degany_remote.dart';
 import '../data/user_profile_store.dart';
 import '../data/llm_client.dart';
 import '../domain/chat_message.dart';
@@ -65,7 +67,54 @@ final assistantConfigControllerProvider =
         AssistantConfigController.new);
 
 /// The model set at build time in `.env`. Overridden in tests.
-final deganyEnvProvider = Provider<DeganyEnv>((ref) => DeganyEnv.fromBuild());
+final deganyBuildEnvProvider =
+    Provider<DeganyEnv>((ref) => DeganyEnv.fromBuild());
+
+final deganyRemoteServiceProvider =
+    Provider<DeganyRemoteService>((ref) => DeganyRemoteService());
+
+/// The website's settings for Degany: the last ones received at once, then the
+/// current ones, read again each time the app comes back to the front. Stays
+/// null for a build that does not use the website's relay.
+class DeganyRemoteController extends Notifier<DeganyRemote?> {
+  Future<void>? _refreshing;
+
+  @override
+  DeganyRemote? build() {
+    if (ref.watch(deganyBuildEnvProvider).remoteConfigUri == null) return null;
+    final lifecycle = AppLifecycleListener(onResume: () => unawaited(refresh()));
+    ref.onDispose(lifecycle.dispose);
+    unawaited(_start());
+    return null;
+  }
+
+  Future<void> _start() async {
+    final cached = await ref.read(deganyRemoteServiceProvider).cached();
+    if (!ref.mounted) return;
+    if (cached != null && state == null) state = cached;
+    await refresh();
+  }
+
+  /// Reads the website again; keeps the current settings when it fails.
+  Future<void> refresh() =>
+      _refreshing ??= _refresh().whenComplete(() => _refreshing = null);
+
+  Future<void> _refresh() async {
+    final uri = ref.read(deganyBuildEnvProvider).remoteConfigUri;
+    if (uri == null) return;
+    final remote = await ref.read(deganyRemoteServiceProvider).fetch(uri);
+    if (ref.mounted && remote != null) state = remote;
+  }
+}
+
+final deganyRemoteProvider =
+    NotifierProvider<DeganyRemoteController, DeganyRemote?>(
+        DeganyRemoteController.new);
+
+/// The model given to every user: the build's, as adjusted by the website.
+final deganyEnvProvider = Provider<DeganyEnv>((ref) => ref
+    .watch(deganyBuildEnvProvider)
+    .withRemote(ref.watch(deganyRemoteProvider)));
 
 /// The configuration Degany runs with: the user's settings, with the build's
 /// model applied (see [DeganyEnv.apply]). The settings screen edits the
@@ -659,7 +708,13 @@ class AssistantChatController extends Notifier<AssistantChatState> {
         if (isInWorkspace(root, path)) path,
     ];
     if ((message.isEmpty && files.isEmpty) || state.busy) return;
-    final config = ref.read(assistantConfigProvider);
+    var config = ref.read(assistantConfigProvider);
+    if (!config.isReady) {
+      // The website may have been set up since the last look.
+      await ref.read(deganyRemoteProvider.notifier).refresh();
+      if (!ref.mounted || state.busy) return;
+      config = ref.read(assistantConfigProvider);
+    }
     _add(ChatItem(
       kind: ChatItemKind.user,
       text: message,

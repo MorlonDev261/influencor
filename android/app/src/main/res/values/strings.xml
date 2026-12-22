@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification channels, as listed in the phone's settings. -->
+    <string name="channel_order">Nouvelles commandes</string>
+    <string name="channel_sale">Commandes validées</string>
+    <string name="channel_withdrawal">Retraits</string>
+    <string name="channel_cancelled">Annulations et refus</string>
+    <string name="channel_other">Autres messages</string>
+</resources>

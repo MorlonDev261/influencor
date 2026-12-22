@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification channels, as listed in the phone's settings. -->
+    <string name="channel_order">Kaomandy vaovao</string>
+    <string name="channel_sale">Kaomandy voamarina</string>
+    <string name="channel_withdrawal">Fisintonana vola</string>
+    <string name="channel_cancelled">Fanafoanana sy fandavana</string>
+    <string name="channel_other">Hafatra hafa</string>
+</resources>

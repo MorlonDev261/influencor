@@ -59,11 +59,18 @@
                 <data android:scheme="https" android:host="reseller.poma-original.com"/>
             </intent-filter>
         </activity-alias>
-        <!-- Channel of pushes received while the app is closed; created in
-             MainActivity, same id as the server's `channelId`. -->
+        <!-- Pushes received while the app is closed. The server names the
+             channel, hence the sound (NotificationChannels.kt); this one is
+             the fallback. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="poma-notifications" />
+            android:value="influencor_info" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_influencor" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/ic_launcher_background" />
         <!-- Serves the images copied to the clipboard (super_clipboard): without
              it, copying a note's images fails on Android. The authority must
              be <package>.SuperClipboardDataProvider. -->

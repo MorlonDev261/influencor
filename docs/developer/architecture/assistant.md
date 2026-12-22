@@ -160,10 +160,12 @@ honnêtement si l'utilisateur demande ce que Degany retient.
 ## Pièces jointes et questions
 
 Le trombone de la zone de saisie (ou un glisser-déposer sur ordinateur)
-joint des fichiers au message. Seuls les fichiers du dossier de travail sont
-acceptés : le sélecteur (`AppFilePicker.pick(root: …)`, galerie ou navigateur
-de l'app sur toutes les plateformes) s'ouvre dans le dossier de travail et ne
-peut pas en sortir ; un fichier glissé d'ailleurs est ignoré avec un message
+joint des fichiers au message. « Photos et vidéos » et « Fichiers » ouvrent
+les sélecteurs du système ; Degany ne lisant que le dossier de travail, ce qui
+vient d'ailleurs est d'abord copié dans son dossier `Degany`. « Ma
+bibliothèque » (`AppFilePicker.pick(root: …)`, navigateur de l'app) choisit un
+fichier qui y est déjà, sans copie. Un fichier glissé d'ailleurs est ignoré
+avec un message
 (`isInWorkspace`, [workspace_providers.dart](../../../lib/core/providers/workspace_providers.dart)),
 et `send()` refiltre les pièces jointes. Le modèle les reçoit sous
 `[Fichiers joints par l'utilisateur]` avec leur chemin relatif au dossier de
@@ -219,10 +221,22 @@ Les builds web ne reçoivent pas le `.env` : la clé serait lisible par tout
 visiteur. Dans un APK / EXE elle reste extractible : clé dédiée, avec plafond
 de dépenses.
 
-### Relais DeepSeek du site
+### Réglages suivis depuis le site
 
-Pour ne pas embarquer la clé DeepSeek, le nginx d'`influencor-web` relaie
-`https://influencor.mi-kandra.org/api/degany/v1/chat/completions` vers DeepSeek
+Quand `DEGANY_BASE_URL` est le relais du site (`…/api/degany/v1`), c'est
+`influencor-web` qui décide : l'app lit `…/api/degany/config` au démarrage, à chaque
+retour au premier plan et avant un envoi si rien n'est prêt
+([degany_remote.dart](../../../lib/features/assistant/data/degany_remote.dart),
+`deganyRemoteProvider`). `userModels`, `provider` et `model` y remplacent
+`DEGANY_USER_MODELS`, `DEGANY_PROVIDER` et `DEGANY_MODEL` ; les valeurs du build ne
+servent que tant que le site n'a jamais répondu (ensuite, dernière réponse gardée dans
+`degany_remote.json`). L'adresse et le jeton viennent toujours du build. `ready: false`
+= Degany non connecté. Un fournisseur sans protocole OpenAI est ignoré.
+
+### Relais du site
+
+Pour ne pas embarquer la clé, le nginx d'`influencor-web` relaie
+`https://influencor.mi-kandra.org/api/degany/v1/chat/completions` vers le fournisseur choisi
 (`nginx/snippets/degany-proxy.conf`). L'app ne connaît qu'un jeton :
 
 | `.env` de l'app | Valeur |
@@ -232,7 +246,7 @@ Pour ne pas embarquer la clé DeepSeek, le nginx d'`influencor-web` relaie
 | `DEGANY_API_KEY` | `INFLUENCOR_DEGANY_APP_TOKEN` du `.env` d'`influencor-web` |
 
 nginx refuse un mauvais jeton (401), remplace le jeton par
-`INFLUENCOR_DEGANY_DEEPSEEK_KEY`, ne transmet aucun en-tête du client et plafonne
+`INFLUENCOR_DEGANY_API_KEY`, ne transmet aucun en-tête du client et plafonne
 le débit (30 requêtes/min par IP, rafale de 20, 4 connexions simultanées ; 600/min
 au total). Seule cette URL est relayée : la liste des modèles (`/models`) ne
 l'est pas. Le jeton reste extractible de l'app, mais il se change sans toucher à

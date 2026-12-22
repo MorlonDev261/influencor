@@ -1,0 +1,5669 @@
+{
+ "full": {
+  "/api/mobile/auth/session": {
+   "status": 200,
+   "json": {
+    "user": {
+     "id": "cmxieur1a005te9bg75bp5cn7",
+     "name": "Hasina Boutique",
+     "email": "hasina.reseller@poma-demo.mg",
+     "image": null
+    },
+    "expiresAt": "2027-01-18T07:01:20.012Z"
+   }
+  },
+  "/api/reseller": {
+   "status": 200,
+   "json": {
+    "simpleResellerEligible": false,
+    "reseller": {
+     "id": "cmxieur1o005ve9bg9i5vhby7",
+     "userId": "cmxieur1a005te9bg75bp5cn7",
+     "username": "boutique-hasina",
+     "referralCode": "POMA-HASINA19",
+     "tier": "FULL",
+     "status": "ACTIVE",
+     "referralActive": true,
+     "balance": 103668,
+     "totalWithdrawn": 0,
+     "points": 172,
+     "appName": null,
+     "storeName": "Hasina Mobile",
+     "tagline": "Votre boutique mobile de confiance",
+     "logoUrl": null,
+     "bannerUrl": null,
+     "themeConfig": null,
+     "createdAt": "2026-12-11T03:12:47.724Z",
+     "updatedAt": "2026-12-11T03:12:47.724Z",
+     "_count": {
+      "orders": 5,
+      "productPrices": 10
+     },
+     "orderCount": 5,
+     "customizedProductCount": 10,
+     "referralUrl": "http://boutique-hasina.localhost:4400",
+     "shareUrl": "http://localhost:4400",
+     "pendingBalance": 530441,
+     "theme": null,
+     "hasCustomAppName": false,
+     "hasCustomTheme": false,
+     "storeSetupCompleted": false,
+     "canCustomizePrices": false,
+     "onboarding": [
+      {
+       "id": "approved",
+       "label": "Demande validée",
+       "description": "Votre candidature de revendeur a été acceptée.",
+       "state": "done",
+       "href": null
+      },
+      {
+       "id": "name",
+       "label": "Choisir le nom de votre boutique",
+       "description": "Le nom que vos clients verront à la place du nom de la plateforme.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "theme",
+       "label": "Personnaliser votre thème",
+       "description": "Les couleurs de votre boutique.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "prices",
+       "label": "Définir vos prix",
+       "description": "Disponible une fois le nom et le thème enregistrés.",
+       "state": "locked",
+       "href": null
+      },
+      {
+       "id": "share",
+       "label": "Partager votre boutique",
+       "description": "Publiez votre lien sur vos réseaux pour recevoir vos premières commandes.",
+       "state": "todo",
+       "href": "/products"
+      }
+     ],
+     "liteRewardRate": 0.2
+    },
+    "application": null
+   }
+  },
+  "/api/reseller/dashboard": {
+   "status": 200,
+   "json": {
+    "tier": "FULL",
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "kpis": {
+     "salesVolume": 15825270,
+     "orderCount": 5,
+     "customerCount": 5,
+     "platformRewards": 395599,
+     "productMargins": 151989,
+     "totalEarnings": 547588,
+     "pending": 530441,
+     "available": 103668,
+     "paid": 0,
+     "cancelled": 0,
+     "markupCharged": 174270,
+     "customizedProducts": 10
+    },
+    "store": {
+     "username": "boutique-hasina",
+     "storefrontUrl": "http://boutique-hasina.localhost:4400",
+     "shareable": true,
+     "appName": null,
+     "storeName": "Hasina Mobile",
+     "setupCompleted": false,
+     "canCustomizePrices": false,
+     "onboarding": [
+      {
+       "id": "approved",
+       "label": "Demande validée",
+       "description": "Votre candidature de revendeur a été acceptée.",
+       "state": "done",
+       "href": null
+      },
+      {
+       "id": "name",
+       "label": "Choisir le nom de votre boutique",
+       "description": "Le nom que vos clients verront à la place du nom de la plateforme.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "theme",
+       "label": "Personnaliser votre thème",
+       "description": "Les couleurs de votre boutique.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "prices",
+       "label": "Définir vos prix",
+       "description": "Disponible une fois le nom et le thème enregistrés.",
+       "state": "locked",
+       "href": null
+      },
+      {
+       "id": "share",
+       "label": "Partager votre boutique",
+       "description": "Publiez votre lien sur vos réseaux pour recevoir vos premières commandes.",
+       "state": "todo",
+       "href": "/products"
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/orders": {
+   "status": 200,
+   "json": {
+    "orders": [
+     {
+      "id": "cmxieury600dee9bgd2363hku",
+      "reference": "D2363HKU",
+      "createdAt": "2026-12-11T03:12:48.893Z",
+      "status": "PENDING",
+      "total": 7257894,
+      "markupTotal": 57894,
+      "attribution": "subdomain",
+      "payment": {
+       "method": "AIRTEL_MONEY",
+       "status": "PENDING"
+      },
+      "customer": {
+       "id": "u:cmxieuqv1005be9bgy2q28cnq",
+       "displayName": "Mialy",
+       "avatarUrl": null,
+       "isRegistered": true,
+       "phone": null
+      },
+      "items": [
+       {
+        "productId": "cmxieupv40005e9bgpjepwawu",
+        "name": "iPhone 11",
+        "image": "/iPhone/iP-11.jpg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 950000,
+        "storePrice": 961318,
+        "resellerMarkup": 5767,
+        "baseReward": 29650
+       },
+       {
+        "productId": "cmxieuq0w000ze9bgg2jxgzj8",
+        "name": "iPhone 13 Pro",
+        "image": "/iPhone/iP-12pm.jpg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 2650000,
+        "storePrice": 2658858,
+        "resellerMarkup": 8857,
+        "baseReward": 49870
+       }
+      ],
+      "earnings": {
+       "baseReward": 159040,
+       "markup": 29248,
+       "total": 188288,
+       "statuses": [
+        "PENDING"
+       ]
+      }
+     },
+     {
+      "id": "cmxieurub00bwe9bgnen0bgj4",
+      "reference": "NEN0BGJ4",
+      "createdAt": "2026-11-14T03:12:48.753Z",
+      "status": "SHIPPED",
+      "total": 3333854,
+      "markupTotal": 38854,
+      "attribution": "subdomain",
+      "payment": {
+       "method": "MVOLA",
+       "status": "COMPLETED"
+      },
+      "customer": {
+       "id": "u:cmxieuqwx005ne9bghau0jjfu",
+       "displayName": "Voahangy",
+       "avatarUrl": null,
+       "isRegistered": true,
+       "phone": null
+      },
+      "items": [
+       {
+        "productId": "cmxieupv40005e9bgpjepwawu",
+        "name": "iPhone 11",
+        "image": "/iPhone/iP-11.jpg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 950000,
+        "storePrice": 966869,
+        "resellerMarkup": 7048,
+        "baseReward": 29650
+       },
+       {
+        "productId": "cmxieuqk3004de9bgkerwaq6b",
+        "name": "Powerbank 10000mAh",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 1,
+        "officialPrice": 95000,
+        "storePrice": 109280,
+        "resellerMarkup": 13773,
+        "baseReward": 8969
+       },
+       {
+        "productId": "cmxieuqap002ne9bg6lp3ih45",
+        "name": "Galaxy Note 20",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 1,
+        "officialPrice": 1300000,
+        "storePrice": 1305303,
+        "resellerMarkup": 13311,
+        "baseReward": 49026
+       }
+      ],
+      "earnings": {
+       "baseReward": 117295,
+       "markup": 41180,
+       "total": 158475,
+       "statuses": [
+        "PENDING"
+       ]
+      }
+     },
+     {
+      "id": "cmxieurvx00cke9bg5fks7hux",
+      "reference": "5FKS7HUX",
+      "createdAt": "2026-11-05T03:12:48.812Z",
+      "status": "DELIVERED",
+      "total": 103568,
+      "markupTotal": 8568,
+      "attribution": "subdomain",
+      "payment": {
+       "method": "MVOLA",
+       "status": "COMPLETED"
+      },
+      "customer": {
+       "id": "u:cmxieuqtx0055e9bgtz1oxjkl",
+       "displayName": "Rakoto",
+       "avatarUrl": null,
+       "isRegistered": true,
+       "phone": null
+      },
+      "items": [
+       {
+        "productId": "cmxieuqk3004de9bgkerwaq6b",
+        "name": "Powerbank 10000mAh",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 1,
+        "officialPrice": 95000,
+        "storePrice": 103485,
+        "resellerMarkup": 8178,
+        "baseReward": 8969
+       }
+      ],
+      "earnings": {
+       "baseReward": 8969,
+       "markup": 8178,
+       "total": 17147,
+       "statuses": [
+        "VALIDATED"
+       ]
+      }
+     },
+     {
+      "id": "cmxieurqu00age9bgnjmx30oy",
+      "reference": "NJMX30OY",
+      "createdAt": "2026-10-30T03:12:48.629Z",
+      "status": "PAID",
+      "total": 5098326,
+      "markupTotal": 52326,
+      "attribution": "subdomain",
+      "payment": {
+       "method": "CASH_ON_DELIVERY",
+       "status": "COMPLETED"
+      },
+      "customer": {
+       "id": "u:cmxieuqxe005qe9bgy53427ld",
+       "displayName": "Lova",
+       "avatarUrl": null,
+       "isRegistered": true,
+       "phone": null
+      },
+      "items": [
+       {
+        "productId": "cmxieuqk3004de9bgkerwaq6b",
+        "name": "Powerbank 10000mAh",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 95000,
+        "storePrice": 113730,
+        "resellerMarkup": 6311,
+        "baseReward": 8969
+       },
+       {
+        "productId": "cmxieuqlr004pe9bgdggpxlbc",
+        "name": "Adaptateur secteur double USB",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 28000,
+        "storePrice": 46012,
+        "resellerMarkup": 14408,
+        "baseReward": 3916
+       },
+       {
+        "productId": "cmxieuq6s001ze9bgg3kjy30i",
+        "name": "Galaxy S22 Ultra",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 2,
+        "officialPrice": 2400000,
+        "storePrice": 2411001,
+        "resellerMarkup": 11966,
+        "baseReward": 39622
+       }
+      ],
+      "earnings": {
+       "baseReward": 105014,
+       "markup": 65370,
+       "total": 170384,
+       "statuses": [
+        "PENDING"
+       ]
+      }
+     },
+     {
+      "id": "cmxieurz000dqe9bgcm0ulmmc",
+      "reference": "CM0ULMMC",
+      "createdAt": "2026-10-25T03:12:48.922Z",
+      "status": "PENDING",
+      "total": 31628,
+      "markupTotal": 16628,
+      "attribution": "subdomain",
+      "payment": {
+       "method": "BANK_TRANSFER",
+       "status": "PENDING"
+      },
+      "customer": {
+       "id": "u:cmxieuqvh005ee9bg62wfscq6",
+       "displayName": "Tojo",
+       "avatarUrl": null,
+       "isRegistered": true,
+       "phone": null
+      },
+      "items": [
+       {
+        "productId": "cmxieuqkn004he9bgzz4ticxz",
+        "name": "Protection écran verre trempé",
+        "image": "/default-product.svg",
+        "color": null,
+        "storageSize": null,
+        "quantity": 1,
+        "officialPrice": 15000,
+        "storePrice": 24356,
+        "resellerMarkup": 8013,
+        "baseReward": 5281
+       }
+      ],
+      "earnings": {
+       "baseReward": 5281,
+       "markup": 8013,
+       "total": 13294,
+       "statuses": [
+        "PENDING"
+       ]
+      }
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 5,
+     "totalPages": 1
+    },
+    "stats": {
+     "monthLabel": "décembre 2026",
+     "orderCount": 1,
+     "revenue": 7257894,
+     "earnings": 188288,
+     "avgOrderValue": 7257894
+    }
+   }
+  },
+  "/api/reseller/customers": {
+   "status": 200,
+   "json": {
+    "customers": [
+     {
+      "displayName": "Mialy",
+      "avatarUrl": null,
+      "phone": null,
+      "id": "u:cmxieuqv1005be9bgy2q28cnq",
+      "isRegistered": true,
+      "orderCount": 1,
+      "totalSpent": 7257894,
+      "firstOrderAt": "2026-12-11T03:12:48.893Z",
+      "lastOrderAt": "2026-12-11T03:12:48.893Z",
+      "status": "nouveau"
+     },
+     {
+      "displayName": "Voahangy",
+      "avatarUrl": null,
+      "phone": null,
+      "id": "u:cmxieuqwx005ne9bghau0jjfu",
+      "isRegistered": true,
+      "orderCount": 1,
+      "totalSpent": 3333854,
+      "firstOrderAt": "2026-11-14T03:12:48.753Z",
+      "lastOrderAt": "2026-11-14T03:12:48.753Z",
+      "status": "nouveau"
+     },
+     {
+      "displayName": "Rakoto",
+      "avatarUrl": null,
+      "phone": null,
+      "id": "u:cmxieuqtx0055e9bgtz1oxjkl",
+      "isRegistered": true,
+      "orderCount": 1,
+      "totalSpent": 103568,
+      "firstOrderAt": "2026-11-05T03:12:48.812Z",
+      "lastOrderAt": "2026-11-05T03:12:48.812Z",
+      "status": "nouveau"
+     },
+     {
+      "displayName": "Lova",
+      "avatarUrl": null,
+      "phone": null,
+      "id": "u:cmxieuqxe005qe9bgy53427ld",
+      "isRegistered": true,
+      "orderCount": 1,
+      "totalSpent": 5098326,
+      "firstOrderAt": "2026-10-30T03:12:48.629Z",
+      "lastOrderAt": "2026-10-30T03:12:48.629Z",
+      "status": "nouveau"
+     },
+     {
+      "displayName": "Tojo",
+      "avatarUrl": null,
+      "phone": null,
+      "id": "u:cmxieuqvh005ee9bg62wfscq6",
+      "isRegistered": true,
+      "orderCount": 1,
+      "totalSpent": 31628,
+      "firstOrderAt": "2026-10-25T03:12:48.922Z",
+      "lastOrderAt": "2026-10-25T03:12:48.922Z",
+      "status": "nouveau"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 5,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/products": {
+   "status": 200,
+   "json": {
+    "products": [
+     {
+      "id": "cmxieuqnf0051e9bgnjq9bv47",
+      "slug": "batterie-externe-20000mah",
+      "name": "Batterie externe 20000mAh",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 165000,
+      "storePrice": 165000,
+      "markup": 0,
+      "baseReward": 8327,
+      "markupReward": 0,
+      "totalEarnings": 8327,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqmv004xe9bgww0xh972",
+      "slug": "sacoche-de-transport",
+      "name": "Sacoche de transport",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 55000,
+      "storePrice": 55000,
+      "markup": 0,
+      "baseReward": 2110,
+      "markupReward": 0,
+      "totalEarnings": 2110,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqmb004te9bgwiy6nvyv",
+      "slug": "chargeur-sans-fil",
+      "name": "Chargeur sans fil",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 85000,
+      "storePrice": 118460,
+      "markup": 33460,
+      "baseReward": 4040,
+      "markupReward": 33460,
+      "totalEarnings": 37500,
+      "customizedAt": "2026-12-11T03:12:47.853Z",
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqlr004pe9bgdggpxlbc",
+      "slug": "adaptateur-secteur-double-usb",
+      "name": "Adaptateur secteur double USB",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 28000,
+      "storePrice": 69692,
+      "markup": 41692,
+      "baseReward": 3916,
+      "markupReward": 41692,
+      "totalEarnings": 45608,
+      "customizedAt": "2026-12-11T03:12:47.871Z",
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuql7004le9bgmvemdeh5",
+      "slug": "support-voiture-magnetique",
+      "name": "Support voiture magnétique",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 35000,
+      "storePrice": 35000,
+      "markup": 0,
+      "baseReward": 2997,
+      "markupReward": 0,
+      "totalEarnings": 2997,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqkn004he9bgzz4ticxz",
+      "slug": "protection-ecran-verre-trempe",
+      "name": "Protection écran verre trempé",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 15000,
+      "storePrice": 48216,
+      "markup": 33216,
+      "baseReward": 5281,
+      "markupReward": 33216,
+      "totalEarnings": 38497,
+      "customizedAt": "2026-12-11T03:12:47.882Z",
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqk3004de9bgkerwaq6b",
+      "slug": "powerbank-10000mah",
+      "name": "Powerbank 10000mAh",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 95000,
+      "storePrice": 95000,
+      "markup": 0,
+      "baseReward": 8969,
+      "markupReward": 0,
+      "totalEarnings": 8969,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqji0049e9bgssjg2csx",
+      "slug": "ecouteurs-bluetooth",
+      "name": "Écouteurs Bluetooth",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 120000,
+      "storePrice": 120000,
+      "markup": 0,
+      "baseReward": 2376,
+      "markupReward": 0,
+      "totalEarnings": 2376,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqix0045e9bghn0597ay",
+      "slug": "cable-usb-c-renforce",
+      "name": "Câble USB-C renforcé",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 18000,
+      "storePrice": 18000,
+      "markup": 0,
+      "baseReward": 4338,
+      "markupReward": 0,
+      "totalEarnings": 4338,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqib0041e9bg4r4dr7fl",
+      "slug": "chargeur-rapide-20w",
+      "name": "Chargeur rapide 20W",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 45000,
+      "storePrice": 77167,
+      "markup": 32167,
+      "baseReward": 3967,
+      "markupReward": 32167,
+      "totalEarnings": 36134,
+      "customizedAt": "2026-12-11T03:12:47.845Z",
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqhs003xe9bg3a5v29bx",
+      "slug": "coque-transparente-antichoc",
+      "name": "Coque transparente antichoc",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 22000,
+      "storePrice": 22000,
+      "markup": 0,
+      "baseReward": 9347,
+      "markupReward": 0,
+      "totalEarnings": 9347,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqh8003te9bgqi5riwm1",
+      "slug": "coque-silicone",
+      "name": "Coque silicone",
+      "image": "/default-product.svg",
+      "type": "accessoire",
+      "officialPrice": 25000,
+      "storePrice": 25000,
+      "markup": 0,
+      "baseReward": 2519,
+      "markupReward": 0,
+      "totalEarnings": 2519,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": false
+     },
+     {
+      "id": "cmxieuqge003ne9bgcu29wmf8",
+      "slug": "poco-f5",
+      "name": "Poco F5",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 900000,
+      "storePrice": 943059,
+      "markup": 43059,
+      "baseReward": 36621,
+      "markupReward": 43059,
+      "totalEarnings": 79680,
+      "customizedAt": "2026-12-11T03:12:47.862Z",
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqfk003he9bg6g3ecugp",
+      "slug": "poco-x5",
+      "name": "Poco X5",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 550000,
+      "storePrice": 550000,
+      "markup": 0,
+      "baseReward": 56271,
+      "markupReward": 0,
+      "totalEarnings": 56271,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqek003be9bgd3749j3r",
+      "slug": "xiaomi-13",
+      "name": "Xiaomi 13",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 2100000,
+      "storePrice": 2128477,
+      "markup": 28477,
+      "baseReward": 33868,
+      "markupReward": 28477,
+      "totalEarnings": 62345,
+      "customizedAt": "2026-12-11T03:12:47.900Z",
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqdl0035e9bge1tjmc1l",
+      "slug": "xiaomi-12",
+      "name": "Xiaomi 12",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 1450000,
+      "storePrice": 1450000,
+      "markup": 0,
+      "baseReward": 16305,
+      "markupReward": 0,
+      "totalEarnings": 16305,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqco002ze9bgpxsz48t3",
+      "slug": "redmi-note-12-pro",
+      "name": "Redmi Note 12 Pro",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 650000,
+      "storePrice": 650000,
+      "markup": 0,
+      "baseReward": 16159,
+      "markupReward": 0,
+      "totalEarnings": 16159,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqbr002te9bgayajyc0u",
+      "slug": "redmi-note-12",
+      "name": "Redmi Note 12",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 480000,
+      "storePrice": 480000,
+      "markup": 0,
+      "baseReward": 47668,
+      "markupReward": 0,
+      "totalEarnings": 47668,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuqap002ne9bg6lp3ih45",
+      "slug": "galaxy-note-20",
+      "name": "Galaxy Note 20",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 1300000,
+      "storePrice": 1300000,
+      "markup": 0,
+      "baseReward": 49026,
+      "markupReward": 0,
+      "totalEarnings": 49026,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuq9h002he9bgdx9rmn7o",
+      "slug": "galaxy-a34",
+      "name": "Galaxy A34",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 750000,
+      "storePrice": 750000,
+      "markup": 0,
+      "baseReward": 59545,
+      "markupReward": 0,
+      "totalEarnings": 59545,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuq8f002be9bgra2xmwjk",
+      "slug": "galaxy-a54",
+      "name": "Galaxy A54",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 950000,
+      "storePrice": 950000,
+      "markup": 0,
+      "baseReward": 29232,
+      "markupReward": 0,
+      "totalEarnings": 29232,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuq7l0025e9bgng7wyzof",
+      "slug": "galaxy-s23",
+      "name": "Galaxy S23",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 2800000,
+      "storePrice": 2824343,
+      "markup": 24343,
+      "baseReward": 15963,
+      "markupReward": 24343,
+      "totalEarnings": 40306,
+      "customizedAt": "2026-12-11T03:12:47.825Z",
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuq6s001ze9bgg3kjy30i",
+      "slug": "galaxy-s22-ultra",
+      "name": "Galaxy S22 Ultra",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 2400000,
+      "storePrice": 2400000,
+      "markup": 0,
+      "baseReward": 39622,
+      "markupReward": 0,
+      "totalEarnings": 39622,
+      "customizedAt": null,
+      "visible": true,
+      "hasVariants": true
+     },
+     {
+      "id": "cmxieuq5y001te9bg0puh8x1z",
+      "slug": "galaxy-s22",
+      "name": "Galaxy S22",
+      "image": "/default-product.svg",
+      "type": "telephone",
+      "officialPrice": 1600000,
+      "storePrice": 1631144,
+      "markup": 31144,
+      "baseReward": 16826,
+      "markupReward": 31144,
+      "totalEarnings": 47970,
+      "customizedAt": "2026-12-11T03:12:47.909Z",
+      "visible": true,
+      "hasVariants": true
+     }
+    ],
+    "canCustomizePrices": false,
+    "share": {
+     "appUrl": "http://localhost:4400",
+     "storefrontUrl": "http://boutique-hasina.localhost:4400",
+     "referralCode": "POMA-HASINA19"
+    },
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "pagination": {
+     "page": 1,
+     "pageSize": 24,
+     "total": 34,
+     "totalPages": 2
+    }
+   }
+  },
+  "/api/reseller/storefront": {
+   "status": 200,
+   "json": {
+    "storefront": {
+     "username": "boutique-hasina",
+     "storefrontUrl": "http://boutique-hasina.localhost:4400",
+     "appName": null,
+     "storeName": "Hasina Mobile",
+     "tagline": "Votre boutique mobile de confiance",
+     "logoUrl": null,
+     "bannerUrl": null,
+     "seoTitle": null,
+     "seoDescription": null,
+     "ogImageUrl": null,
+     "socialHandle": null,
+     "whatsappNumber": null,
+     "theme": null,
+     "presets": {
+      "ocean": {
+       "primary": "#2356b8",
+       "accent": "#118bea",
+       "label": "Océan"
+      },
+      "sunset": {
+       "primary": "#c2410c",
+       "accent": "#f59e0b",
+       "label": "Coucher de soleil"
+      },
+      "forest": {
+       "primary": "#166534",
+       "accent": "#22c55e",
+       "label": "Forêt"
+      },
+      "grape": {
+       "primary": "#6d28d9",
+       "accent": "#a855f7",
+       "label": "Raisin"
+      },
+      "graphite": {
+       "primary": "#1f2937",
+       "accent": "#64748b",
+       "label": "Graphite"
+      },
+      "custom": {
+       "primary": "#2356b8",
+       "accent": "#118bea",
+       "label": "Sur mesure"
+      }
+     },
+     "hasCustomAppName": false,
+     "hasCustomTheme": false,
+     "storeSetupCompleted": false,
+     "canCustomizePrices": false,
+     "onboarding": [
+      {
+       "id": "approved",
+       "label": "Demande validée",
+       "description": "Votre candidature de revendeur a été acceptée.",
+       "state": "done",
+       "href": null
+      },
+      {
+       "id": "name",
+       "label": "Choisir le nom de votre boutique",
+       "description": "Le nom que vos clients verront à la place du nom de la plateforme.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "theme",
+       "label": "Personnaliser votre thème",
+       "description": "Les couleurs de votre boutique.",
+       "state": "todo",
+       "href": "/storefront"
+      },
+      {
+       "id": "prices",
+       "label": "Définir vos prix",
+       "description": "Disponible une fois le nom et le thème enregistrés.",
+       "state": "locked",
+       "href": null
+      },
+      {
+       "id": "share",
+       "label": "Partager votre boutique",
+       "description": "Publiez votre lien sur vos réseaux pour recevoir vos premières commandes.",
+       "state": "todo",
+       "href": "/products"
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/earnings": {
+   "status": 200,
+   "json": {
+    "tier": "FULL",
+    "liteRewardRate": 0.2,
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "summary": {
+     "platformRewards": 395599,
+     "productMargins": 151989,
+     "levelBonuses": 0,
+     "adjustments": 0,
+     "pending": 530441,
+     "available": 103668,
+     "paid": 0,
+     "cancelled": 0,
+     "totalWithdrawn": 0,
+     "totalEarnings": 547588
+    },
+    "entries": [
+     {
+      "id": "cmxieurza00due9bgwhyiiaj3",
+      "orderId": "cmxieurz000dqe9bgcm0ulmmc",
+      "orderReference": "CM0ULMMC",
+      "orderStatus": "PENDING",
+      "createdAt": "2026-12-11T03:12:48.934Z",
+      "product": {
+       "id": "cmxieuqkn004he9bgzz4ticxz",
+       "name": "Protection écran verre trempé",
+       "image": "/default-product.svg"
+      },
+      "quantity": 1,
+      "officialPrice": 15000,
+      "storePrice": 24356,
+      "unitMarkup": 8013,
+      "baseReward": 5281,
+      "audit": {
+       "baseCommission": 5281,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 8013,
+      "total": 13294,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieuryr00dme9bgq942uotv",
+      "orderId": "cmxieury600dee9bgd2363hku",
+      "orderReference": "D2363HKU",
+      "orderStatus": "PENDING",
+      "createdAt": "2026-12-11T03:12:48.915Z",
+      "product": {
+       "id": "cmxieuq0w000ze9bgg2jxgzj8",
+       "name": "iPhone 13 Pro",
+       "image": "/iPhone/iP-12pm.jpg"
+      },
+      "quantity": 2,
+      "officialPrice": 2650000,
+      "storePrice": 2658858,
+      "unitMarkup": 8857,
+      "baseReward": 99740,
+      "audit": {
+       "baseCommission": 99740,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 17714,
+      "total": 117454,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieuryg00die9bgrbcqpzpo",
+      "orderId": "cmxieury600dee9bgd2363hku",
+      "orderReference": "D2363HKU",
+      "orderStatus": "PENDING",
+      "createdAt": "2026-12-11T03:12:48.905Z",
+      "product": {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg"
+      },
+      "quantity": 2,
+      "officialPrice": 950000,
+      "storePrice": 961318,
+      "unitMarkup": 5767,
+      "baseReward": 59300,
+      "audit": {
+       "baseCommission": 59300,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 11534,
+      "total": 70834,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieurw800coe9bgtroub8yn",
+      "orderId": "cmxieurvx00cke9bg5fks7hux",
+      "orderReference": "5FKS7HUX",
+      "orderStatus": "DELIVERED",
+      "createdAt": "2026-12-11T03:12:48.824Z",
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      },
+      "quantity": 1,
+      "officialPrice": 95000,
+      "storePrice": 103485,
+      "unitMarkup": 8178,
+      "baseReward": 8969,
+      "audit": {
+       "baseCommission": 8969,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 8178,
+      "total": 17147,
+      "status": "VALIDATED",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieurv400c8e9bgcjw1k3nk",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "orderReference": "NEN0BGJ4",
+      "orderStatus": "SHIPPED",
+      "createdAt": "2026-12-11T03:12:48.784Z",
+      "product": {
+       "id": "cmxieuqap002ne9bg6lp3ih45",
+       "name": "Galaxy Note 20",
+       "image": "/default-product.svg"
+      },
+      "quantity": 1,
+      "officialPrice": 1300000,
+      "storePrice": 1305303,
+      "unitMarkup": 13311,
+      "baseReward": 49026,
+      "audit": {
+       "baseCommission": 49026,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 13311,
+      "total": 62337,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieuruv00c4e9bg1o29uil3",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "orderReference": "NEN0BGJ4",
+      "orderStatus": "SHIPPED",
+      "createdAt": "2026-12-11T03:12:48.775Z",
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      },
+      "quantity": 1,
+      "officialPrice": 95000,
+      "storePrice": 109280,
+      "unitMarkup": 13773,
+      "baseReward": 8969,
+      "audit": {
+       "baseCommission": 8969,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 13773,
+      "total": 22742,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieuruk00c0e9bgpyumkkri",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "orderReference": "NEN0BGJ4",
+      "orderStatus": "SHIPPED",
+      "createdAt": "2026-12-11T03:12:48.764Z",
+      "product": {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg"
+      },
+      "quantity": 2,
+      "officialPrice": 950000,
+      "storePrice": 966869,
+      "unitMarkup": 7048,
+      "baseReward": 59300,
+      "audit": {
+       "baseCommission": 59300,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 14096,
+      "total": 73396,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieurrs00ase9bgld2cy6vc",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "orderReference": "NJMX30OY",
+      "orderStatus": "PAID",
+      "createdAt": "2026-12-11T03:12:48.665Z",
+      "product": {
+       "id": "cmxieuq6s001ze9bgg3kjy30i",
+       "name": "Galaxy S22 Ultra",
+       "image": "/default-product.svg"
+      },
+      "quantity": 2,
+      "officialPrice": 2400000,
+      "storePrice": 2411001,
+      "unitMarkup": 11966,
+      "baseReward": 79244,
+      "audit": {
+       "baseCommission": 79244,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 23932,
+      "total": 103176,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieurrk00aoe9bgtlnc61rp",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "orderReference": "NJMX30OY",
+      "orderStatus": "PAID",
+      "createdAt": "2026-12-11T03:12:48.656Z",
+      "product": {
+       "id": "cmxieuqlr004pe9bgdggpxlbc",
+       "name": "Adaptateur secteur double USB",
+       "image": "/default-product.svg"
+      },
+      "quantity": 2,
+      "officialPrice": 28000,
+      "storePrice": 46012,
+      "unitMarkup": 14408,
+      "baseReward": 7832,
+      "audit": {
+       "baseCommission": 7832,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 28816,
+      "total": 36648,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     },
+     {
+      "id": "cmxieurr500ake9bg7l5xuw31",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "orderReference": "NJMX30OY",
+      "orderStatus": "PAID",
+      "createdAt": "2026-12-11T03:12:48.641Z",
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      },
+      "quantity": 2,
+      "officialPrice": 95000,
+      "storePrice": 113730,
+      "unitMarkup": 6311,
+      "baseReward": 17938,
+      "audit": {
+       "baseCommission": 17938,
+       "multiplier": 1,
+       "tierAtSale": "FULL"
+      },
+      "markup": 12622,
+      "total": 30560,
+      "status": "PENDING",
+      "source": "SUBDOMAIN"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 10,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/earnings/trend?days=30": {
+   "status": 200,
+   "json": {
+    "days": 30,
+    "points": [
+     {
+      "date": "2026-11-20",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-21",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-22",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-23",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-24",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-25",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-26",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-27",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-28",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-29",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-30",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-01",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-02",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-03",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-04",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-05",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-06",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-07",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-08",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-09",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-10",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-11",
+      "amount": 547588,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-12",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-13",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-14",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-15",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-16",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-17",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-18",
+      "amount": 0,
+      "cumulative": 547588
+     },
+     {
+      "date": "2026-12-19",
+      "amount": 0,
+      "cumulative": 547588
+     }
+    ]
+   }
+  },
+  "/api/reseller/activity?days=30": {
+   "status": 200,
+   "json": {
+    "days": 30,
+    "points": [
+     {
+      "date": "2026-11-20",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-21",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-22",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-23",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-24",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-25",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-26",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-27",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-28",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-29",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-30",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-01",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-02",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-03",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-04",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-05",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-06",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-07",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-08",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-09",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-10",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-11",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-12",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-13",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-14",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-15",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-16",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-17",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-18",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-19",
+      "visits": 0,
+      "codeUses": 0
+     }
+    ],
+    "totals": {
+     "visits": 0,
+     "codeUses": 0,
+     "orders": 1
+    }
+   }
+  },
+  "/api/reseller/stats?period=30d": {
+   "status": 200,
+   "json": {
+    "period": "30d",
+    "orderCount": 1,
+    "revenue": 7257894,
+    "averageOrder": 7257894,
+    "earnings": 188288,
+    "conversion": {
+     "rate": null,
+     "orders": 1,
+     "people": 0,
+     "since": null
+    },
+    "topProducts": [
+     {
+      "id": "cmxieuq0w000ze9bgg2jxgzj8",
+      "name": "iPhone 13 Pro",
+      "image": "/iPhone/iP-12pm.jpg",
+      "quantity": 2,
+      "revenue": 5317716,
+      "earnings": 117454
+     },
+     {
+      "id": "cmxieupv40005e9bgpjepwawu",
+      "name": "iPhone 11",
+      "image": "/iPhone/iP-11.jpg",
+      "quantity": 2,
+      "revenue": 1922636,
+      "earnings": 70834
+     }
+    ]
+   }
+  },
+  "/api/reseller/level": {
+   "status": 200,
+   "json": {
+    "paidSales": 3,
+    "salesRevenue": 8535748,
+    "level": "BRONZE",
+    "label": "Bronze",
+    "next": {
+     "level": "SILVER",
+     "label": "Silver",
+     "missingSales": 2,
+     "missingRevenue": 1464252,
+     "percent": 85
+    },
+    "bonuses": []
+   }
+  },
+  "/api/reseller/withdrawals": {
+   "status": 200,
+   "json": {
+    "withdrawals": [
+     {
+      "id": "wd-paid-demo",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "amount": 20000,
+      "paidAriary": null,
+      "status": "COMPLETED",
+      "reference": "REF-DEMO-1",
+      "paymentMethod": "MOBILE_MONEY",
+      "paymentProvider": "MVOLA",
+      "recipientNumber": "0341234567",
+      "recipientName": "Hasina Demo",
+      "bankAccountName": null,
+      "bankRib": null,
+      "createdAt": "2026-12-10T07:00:56.492Z",
+      "processedAt": "2026-12-11T07:00:56.492Z",
+      "cancelledAt": null
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 1,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/withdrawals/wd-paid-demo": {
+   "status": 200,
+   "json": {
+    "receipt": {
+     "state": "PAID",
+     "title": "Paiement réussi",
+     "amount": "20 000 ArCoin",
+     "text": "Le montant a été envoyé sur votre compte Mvola. Le montant peut mettre quelques minutes à apparaître.",
+     "rows": [
+      [
+       "Moyen de paiement",
+       "Mvola"
+      ],
+      [
+       "Numéro",
+       "+261 34 12 345 67"
+      ],
+      [
+       "Titulaire",
+       "Hasina Demo"
+      ],
+      [
+       "Référence",
+       "REF-DEMO-1"
+      ],
+      [
+       "Demandé le",
+       "10 déc. 2026, 10:00"
+      ],
+      [
+       "Payé le",
+       "11 déc. 2026, 10:00"
+      ],
+      [
+       "N° de retrait",
+       "wd-paid-demo"
+      ]
+     ],
+     "methodLogo": "/assets/paiements/mvola.jpg",
+     "fileName": "recu-influencor-wd-paid-demo.png"
+    }
+   }
+  },
+  "/api/reseller/payout": {
+   "status": 200,
+   "json": {
+    "payout": null
+   }
+  },
+  "/api/reseller/alerts": {
+   "status": 200,
+   "json": {
+    "alerts": {
+     "push": true,
+     "email": true,
+     "emailAddress": "hasina.reseller@poma-demo.mg"
+    }
+   }
+  },
+  "/api/reseller/notifications": {
+   "status": 200,
+   "json": {
+    "notifications": [
+     {
+      "id": "n1",
+      "type": "ORDER_CREATED",
+      "title": "Nouvelle commande",
+      "message": "Une commande vient de passer par votre boutique.",
+      "createdAt": "2026-12-11T09:00:00.000Z",
+      "readAt": null,
+      "eventKey": "reseller-order:cmx000000abcd1234:created"
+     },
+     {
+      "id": "n2",
+      "type": "WITHDRAWAL_COMPLETED",
+      "title": "Retrait payé",
+      "message": "Votre retrait a été payé.",
+      "createdAt": "2026-12-10T09:00:00.000Z",
+      "readAt": "2026-12-10T10:00:00.000Z",
+      "eventKey": "withdrawal:wd-paid-demo:completed"
+     }
+    ],
+    "unreadCount": 1,
+    "nextCursor": null
+   }
+  },
+  "/api/reseller/commissions": {
+   "status": 200,
+   "json": {
+    "commissions": [
+     {
+      "id": "cmxieurza00due9bgwhyiiaj3",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurz000dqe9bgcm0ulmmc",
+      "productId": "cmxieuqkn004he9bgzz4ticxz",
+      "amount": 13294,
+      "baseAmount": 5281,
+      "baseCommission": 5281,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 8013,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.934Z",
+      "order": {
+       "id": "cmxieurz000dqe9bgcm0ulmmc"
+      },
+      "product": {
+       "id": "cmxieuqkn004he9bgzz4ticxz",
+       "name": "Protection écran verre trempé",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieuryr00dme9bgq942uotv",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieury600dee9bgd2363hku",
+      "productId": "cmxieuq0w000ze9bgg2jxgzj8",
+      "amount": 117454,
+      "baseAmount": 99740,
+      "baseCommission": 99740,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 17714,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.915Z",
+      "order": {
+       "id": "cmxieury600dee9bgd2363hku"
+      },
+      "product": {
+       "id": "cmxieuq0w000ze9bgg2jxgzj8",
+       "name": "iPhone 13 Pro",
+       "image": "/iPhone/iP-12pm.jpg"
+      }
+     },
+     {
+      "id": "cmxieuryg00die9bgrbcqpzpo",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieury600dee9bgd2363hku",
+      "productId": "cmxieupv40005e9bgpjepwawu",
+      "amount": 70834,
+      "baseAmount": 59300,
+      "baseCommission": 59300,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 11534,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.905Z",
+      "order": {
+       "id": "cmxieury600dee9bgd2363hku"
+      },
+      "product": {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg"
+      }
+     },
+     {
+      "id": "cmxieurw800coe9bgtroub8yn",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurvx00cke9bg5fks7hux",
+      "productId": "cmxieuqk3004de9bgkerwaq6b",
+      "amount": 17147,
+      "baseAmount": 8969,
+      "baseCommission": 8969,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 8178,
+      "status": "VALIDATED",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.824Z",
+      "order": {
+       "id": "cmxieurvx00cke9bg5fks7hux"
+      },
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieurv400c8e9bgcjw1k3nk",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "productId": "cmxieuqap002ne9bg6lp3ih45",
+      "amount": 62337,
+      "baseAmount": 49026,
+      "baseCommission": 49026,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 13311,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.784Z",
+      "order": {
+       "id": "cmxieurub00bwe9bgnen0bgj4"
+      },
+      "product": {
+       "id": "cmxieuqap002ne9bg6lp3ih45",
+       "name": "Galaxy Note 20",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieuruv00c4e9bg1o29uil3",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "productId": "cmxieuqk3004de9bgkerwaq6b",
+      "amount": 22742,
+      "baseAmount": 8969,
+      "baseCommission": 8969,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 13773,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.775Z",
+      "order": {
+       "id": "cmxieurub00bwe9bgnen0bgj4"
+      },
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieuruk00c0e9bgpyumkkri",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurub00bwe9bgnen0bgj4",
+      "productId": "cmxieupv40005e9bgpjepwawu",
+      "amount": 73396,
+      "baseAmount": 59300,
+      "baseCommission": 59300,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 14096,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.764Z",
+      "order": {
+       "id": "cmxieurub00bwe9bgnen0bgj4"
+      },
+      "product": {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg"
+      }
+     },
+     {
+      "id": "cmxieurrs00ase9bgld2cy6vc",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "productId": "cmxieuq6s001ze9bgg3kjy30i",
+      "amount": 103176,
+      "baseAmount": 79244,
+      "baseCommission": 79244,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 23932,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.665Z",
+      "order": {
+       "id": "cmxieurqu00age9bgnjmx30oy"
+      },
+      "product": {
+       "id": "cmxieuq6s001ze9bgg3kjy30i",
+       "name": "Galaxy S22 Ultra",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieurrk00aoe9bgtlnc61rp",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "productId": "cmxieuqlr004pe9bgdggpxlbc",
+      "amount": 36648,
+      "baseAmount": 7832,
+      "baseCommission": 7832,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 28816,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.656Z",
+      "order": {
+       "id": "cmxieurqu00age9bgnjmx30oy"
+      },
+      "product": {
+       "id": "cmxieuqlr004pe9bgdggpxlbc",
+       "name": "Adaptateur secteur double USB",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "id": "cmxieurr500ake9bg7l5xuw31",
+      "resellerId": "cmxieur1o005ve9bg9i5vhby7",
+      "orderId": "cmxieurqu00age9bgnjmx30oy",
+      "productId": "cmxieuqk3004de9bgkerwaq6b",
+      "amount": 30560,
+      "baseAmount": 17938,
+      "baseCommission": 17938,
+      "rewardMultiplier": 1,
+      "resellerTierAtSale": "FULL",
+      "markupAmount": 12622,
+      "status": "PENDING",
+      "commissionType": "SUBDOMAIN",
+      "withdrawalId": null,
+      "createdAt": "2026-12-11T03:12:48.641Z",
+      "order": {
+       "id": "cmxieurqu00age9bgnjmx30oy"
+      },
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      }
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 10,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/referral": {
+   "status": 200,
+   "json": {
+    "simpleResellerEligible": false,
+    "referral": {
+     "code": "POMA-HASINA19",
+     "tier": "FULL",
+     "active": true,
+     "shareUrl": "http://localhost:4400",
+     "storefrontUrl": "http://boutique-hasina.localhost:4400",
+     "rewardRate": 1,
+     "rewardLabel": "100 % de la récompense normale",
+     "attributionDays": 30,
+     "arcoin": {
+      "ariaryPerCoin": 1,
+      "minWithdrawal": 1
+     },
+     "rewards": {
+      "pending": 530441,
+      "validated": 17147,
+      "paid": 0,
+      "cancelled": 0,
+      "available": 103668,
+      "totalWithdrawn": 0
+     }
+    }
+   }
+  },
+  "/api/referral/products": {
+   "status": 200,
+   "json": {
+    "tier": "FULL",
+    "rewardRate": 1,
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "products": [
+     {
+      "id": "cmxieuqnf0051e9bgnjq9bv47",
+      "slug": "batterie-externe-20000mah",
+      "name": "Batterie externe 20000mAh",
+      "image": "/default-product.svg",
+      "price": 165000,
+      "baseReward": 8327,
+      "yourReward": 8327,
+      "shareUrl": "http://localhost:4400/details/batterie-externe-20000mah"
+     },
+     {
+      "id": "cmxieuqmv004xe9bgww0xh972",
+      "slug": "sacoche-de-transport",
+      "name": "Sacoche de transport",
+      "image": "/default-product.svg",
+      "price": 55000,
+      "baseReward": 2110,
+      "yourReward": 2110,
+      "shareUrl": "http://localhost:4400/details/sacoche-de-transport"
+     },
+     {
+      "id": "cmxieuqmb004te9bgwiy6nvyv",
+      "slug": "chargeur-sans-fil",
+      "name": "Chargeur sans fil",
+      "image": "/default-product.svg",
+      "price": 85000,
+      "baseReward": 4040,
+      "yourReward": 4040,
+      "shareUrl": "http://localhost:4400/details/chargeur-sans-fil"
+     },
+     {
+      "id": "cmxieuqlr004pe9bgdggpxlbc",
+      "slug": "adaptateur-secteur-double-usb",
+      "name": "Adaptateur secteur double USB",
+      "image": "/default-product.svg",
+      "price": 28000,
+      "baseReward": 3916,
+      "yourReward": 3916,
+      "shareUrl": "http://localhost:4400/details/adaptateur-secteur-double-usb"
+     },
+     {
+      "id": "cmxieuql7004le9bgmvemdeh5",
+      "slug": "support-voiture-magnetique",
+      "name": "Support voiture magnétique",
+      "image": "/default-product.svg",
+      "price": 35000,
+      "baseReward": 2997,
+      "yourReward": 2997,
+      "shareUrl": "http://localhost:4400/details/support-voiture-magnetique"
+     },
+     {
+      "id": "cmxieuqkn004he9bgzz4ticxz",
+      "slug": "protection-ecran-verre-trempe",
+      "name": "Protection écran verre trempé",
+      "image": "/default-product.svg",
+      "price": 15000,
+      "baseReward": 5281,
+      "yourReward": 5281,
+      "shareUrl": "http://localhost:4400/details/protection-ecran-verre-trempe"
+     },
+     {
+      "id": "cmxieuqk3004de9bgkerwaq6b",
+      "slug": "powerbank-10000mah",
+      "name": "Powerbank 10000mAh",
+      "image": "/default-product.svg",
+      "price": 95000,
+      "baseReward": 8969,
+      "yourReward": 8969,
+      "shareUrl": "http://localhost:4400/details/powerbank-10000mah"
+     },
+     {
+      "id": "cmxieuqji0049e9bgssjg2csx",
+      "slug": "ecouteurs-bluetooth",
+      "name": "Écouteurs Bluetooth",
+      "image": "/default-product.svg",
+      "price": 120000,
+      "baseReward": 2376,
+      "yourReward": 2376,
+      "shareUrl": "http://localhost:4400/details/ecouteurs-bluetooth"
+     },
+     {
+      "id": "cmxieuqix0045e9bghn0597ay",
+      "slug": "cable-usb-c-renforce",
+      "name": "Câble USB-C renforcé",
+      "image": "/default-product.svg",
+      "price": 18000,
+      "baseReward": 4338,
+      "yourReward": 4338,
+      "shareUrl": "http://localhost:4400/details/cable-usb-c-renforce"
+     },
+     {
+      "id": "cmxieuqib0041e9bg4r4dr7fl",
+      "slug": "chargeur-rapide-20w",
+      "name": "Chargeur rapide 20W",
+      "image": "/default-product.svg",
+      "price": 45000,
+      "baseReward": 3967,
+      "yourReward": 3967,
+      "shareUrl": "http://localhost:4400/details/chargeur-rapide-20w"
+     },
+     {
+      "id": "cmxieuqhs003xe9bg3a5v29bx",
+      "slug": "coque-transparente-antichoc",
+      "name": "Coque transparente antichoc",
+      "image": "/default-product.svg",
+      "price": 22000,
+      "baseReward": 9347,
+      "yourReward": 9347,
+      "shareUrl": "http://localhost:4400/details/coque-transparente-antichoc"
+     },
+     {
+      "id": "cmxieuqh8003te9bgqi5riwm1",
+      "slug": "coque-silicone",
+      "name": "Coque silicone",
+      "image": "/default-product.svg",
+      "price": 25000,
+      "baseReward": 2519,
+      "yourReward": 2519,
+      "shareUrl": "http://localhost:4400/details/coque-silicone"
+     },
+     {
+      "id": "cmxieuqge003ne9bgcu29wmf8",
+      "slug": "poco-f5",
+      "name": "Poco F5",
+      "image": "/default-product.svg",
+      "price": 900000,
+      "baseReward": 36621,
+      "yourReward": 36621,
+      "shareUrl": "http://localhost:4400/details/poco-f5"
+     },
+     {
+      "id": "cmxieuqfk003he9bg6g3ecugp",
+      "slug": "poco-x5",
+      "name": "Poco X5",
+      "image": "/default-product.svg",
+      "price": 550000,
+      "baseReward": 56271,
+      "yourReward": 56271,
+      "shareUrl": "http://localhost:4400/details/poco-x5"
+     },
+     {
+      "id": "cmxieuqek003be9bgd3749j3r",
+      "slug": "xiaomi-13",
+      "name": "Xiaomi 13",
+      "image": "/default-product.svg",
+      "price": 2100000,
+      "baseReward": 33868,
+      "yourReward": 33868,
+      "shareUrl": "http://localhost:4400/details/xiaomi-13"
+     },
+     {
+      "id": "cmxieuqdl0035e9bge1tjmc1l",
+      "slug": "xiaomi-12",
+      "name": "Xiaomi 12",
+      "image": "/default-product.svg",
+      "price": 1450000,
+      "baseReward": 16305,
+      "yourReward": 16305,
+      "shareUrl": "http://localhost:4400/details/xiaomi-12"
+     },
+     {
+      "id": "cmxieuqco002ze9bgpxsz48t3",
+      "slug": "redmi-note-12-pro",
+      "name": "Redmi Note 12 Pro",
+      "image": "/default-product.svg",
+      "price": 650000,
+      "baseReward": 16159,
+      "yourReward": 16159,
+      "shareUrl": "http://localhost:4400/details/redmi-note-12-pro"
+     },
+     {
+      "id": "cmxieuqbr002te9bgayajyc0u",
+      "slug": "redmi-note-12",
+      "name": "Redmi Note 12",
+      "image": "/default-product.svg",
+      "price": 480000,
+      "baseReward": 47668,
+      "yourReward": 47668,
+      "shareUrl": "http://localhost:4400/details/redmi-note-12"
+     },
+     {
+      "id": "cmxieuqap002ne9bg6lp3ih45",
+      "slug": "galaxy-note-20",
+      "name": "Galaxy Note 20",
+      "image": "/default-product.svg",
+      "price": 1300000,
+      "baseReward": 49026,
+      "yourReward": 49026,
+      "shareUrl": "http://localhost:4400/details/galaxy-note-20"
+     },
+     {
+      "id": "cmxieuq9h002he9bgdx9rmn7o",
+      "slug": "galaxy-a34",
+      "name": "Galaxy A34",
+      "image": "/default-product.svg",
+      "price": 750000,
+      "baseReward": 59545,
+      "yourReward": 59545,
+      "shareUrl": "http://localhost:4400/details/galaxy-a34"
+     },
+     {
+      "id": "cmxieuq8f002be9bgra2xmwjk",
+      "slug": "galaxy-a54",
+      "name": "Galaxy A54",
+      "image": "/default-product.svg",
+      "price": 950000,
+      "baseReward": 29232,
+      "yourReward": 29232,
+      "shareUrl": "http://localhost:4400/details/galaxy-a54"
+     },
+     {
+      "id": "cmxieuq7l0025e9bgng7wyzof",
+      "slug": "galaxy-s23",
+      "name": "Galaxy S23",
+      "image": "/default-product.svg",
+      "price": 2800000,
+      "baseReward": 15963,
+      "yourReward": 15963,
+      "shareUrl": "http://localhost:4400/details/galaxy-s23"
+     },
+     {
+      "id": "cmxieuq6s001ze9bgg3kjy30i",
+      "slug": "galaxy-s22-ultra",
+      "name": "Galaxy S22 Ultra",
+      "image": "/default-product.svg",
+      "price": 2400000,
+      "baseReward": 39622,
+      "yourReward": 39622,
+      "shareUrl": "http://localhost:4400/details/galaxy-s22-ultra"
+     },
+     {
+      "id": "cmxieuq5y001te9bg0puh8x1z",
+      "slug": "galaxy-s22",
+      "name": "Galaxy S22",
+      "image": "/default-product.svg",
+      "price": 1600000,
+      "baseReward": 16826,
+      "yourReward": 16826,
+      "shareUrl": "http://localhost:4400/details/galaxy-s22"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 24,
+     "total": 34,
+     "totalPages": 2
+    }
+   }
+  },
+  "/api/referral/shares": {
+   "status": 200,
+   "json": {
+    "tier": "FULL",
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "shares": [
+     {
+      "productId": "cmxieupv40005e9bgpjepwawu",
+      "orders": 2,
+      "pending": 144230,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 144230,
+      "product": {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg"
+      }
+     },
+     {
+      "productId": "cmxieuq0w000ze9bgg2jxgzj8",
+      "orders": 1,
+      "pending": 117454,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 117454,
+      "product": {
+       "id": "cmxieuq0w000ze9bgg2jxgzj8",
+       "name": "iPhone 13 Pro",
+       "image": "/iPhone/iP-12pm.jpg"
+      }
+     },
+     {
+      "productId": "cmxieuq6s001ze9bgg3kjy30i",
+      "orders": 1,
+      "pending": 103176,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 103176,
+      "product": {
+       "id": "cmxieuq6s001ze9bgg3kjy30i",
+       "name": "Galaxy S22 Ultra",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "productId": "cmxieuqk3004de9bgkerwaq6b",
+      "orders": 3,
+      "pending": 53302,
+      "validated": 17147,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 70449,
+      "product": {
+       "id": "cmxieuqk3004de9bgkerwaq6b",
+       "name": "Powerbank 10000mAh",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "productId": "cmxieuqap002ne9bg6lp3ih45",
+      "orders": 1,
+      "pending": 62337,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 62337,
+      "product": {
+       "id": "cmxieuqap002ne9bg6lp3ih45",
+       "name": "Galaxy Note 20",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "productId": "cmxieuqlr004pe9bgdggpxlbc",
+      "orders": 1,
+      "pending": 36648,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 36648,
+      "product": {
+       "id": "cmxieuqlr004pe9bgdggpxlbc",
+       "name": "Adaptateur secteur double USB",
+       "image": "/default-product.svg"
+      }
+     },
+     {
+      "productId": "cmxieuqkn004he9bgzz4ticxz",
+      "orders": 1,
+      "pending": 13294,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "total": 13294,
+      "product": {
+       "id": "cmxieuqkn004he9bgzz4ticxz",
+       "name": "Protection écran verre trempé",
+       "image": "/default-product.svg"
+      }
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 7,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/program/about": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "store",
+     "title": [
+      "Le programme",
+      "Revendeur"
+     ],
+     "intro": "Votre boutique, votre nom, vos prix — et une récompense sur chaque vente. Voici exactement comment cela fonctionne.",
+     "sections": [
+      {
+       "icon": "arrow",
+       "title": "1. Le parcours, du début à la fin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Tout commence par une candidature au programme revendeur. Notre équipe l'examine, puis rend une décision : la demande est **acceptée** ou **refusée**. Les deux issues mènent quelque part, mais pas au même endroit."
+        },
+        {
+         "type": "cards",
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "badge",
+           "title": "Demande acceptée",
+           "items": [
+            "Un nom d'utilisateur vous est attribué",
+            "Votre boutique vit sur username.poma-original.com",
+            "Vous choisissez son nom et son thème",
+            "Vous définissez ensuite vos propres prix",
+            "Vous recevez la récompense complète, plus votre marge",
+            "Vous suivez vos commandes et vos clients"
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "cross",
+           "title": "Demande refusée",
+           "items": [
+            "Aucun nom d'utilisateur revendeur",
+            "Aucun sous-domaine, aucune boutique",
+            "Aucun prix personnalisé, aucune marge",
+            "Aucun accès aux clients d'une boutique",
+            "Mais un lien personnel « ?ref= » et 20 % de la récompense normale"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "lock",
+       "title": "2. Vos prix se débloquent après la configuration",
+       "blocks": [
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Pour définir vos propres prix, vous devez d'abord personnaliser le nom et le thème de votre boutique."
+        },
+        {
+         "type": "text",
+         "text": "Être accepté ne suffit pas. Tant que votre boutique porte encore le nom de la plateforme et son thème par défaut, les contrôles de prix restent verrouillés. La raison est simple : un client qui achète chez vous doit reconnaître _votre_ boutique, pas une copie de la nôtre à un prix différent."
+        },
+        {
+         "type": "steps",
+         "steps": [
+          {
+           "label": "Demande validée",
+           "state": "done"
+          },
+          {
+           "label": "Choisir le nom de votre boutique",
+           "state": "todo"
+          },
+          {
+           "label": "Personnaliser votre thème",
+           "state": "todo"
+          },
+          {
+           "label": "Définir vos prix",
+           "state": "locked"
+          },
+          {
+           "label": "Partager votre boutique",
+           "state": "todo"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Le déblocage est immédiat : dès l'enregistrement du nom et du thème, les prix deviennent modifiables. Cette règle est appliquée côté serveur — elle ne peut pas être contournée depuis le navigateur."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "3. Prix officiel, votre prix, votre marge",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Vous ne modifiez jamais le prix officiel de la plateforme. Vous ajoutez une marge par-dessus, qui ne s'applique qu'à votre boutique."
+        },
+        {
+         "type": "rows",
+         "rows": [
+          {
+           "label": "Prix officiel",
+           "value": "1 150 000 Ar"
+          },
+          {
+           "label": "Prix de votre boutique",
+           "value": "1 250 000 Ar"
+          },
+          {
+           "label": "Votre marge",
+           "value": "+ 100 000 Ar"
+          },
+          {
+           "label": "Votre marge en ArCoin",
+           "value": "+ 100 000 ArCoin"
+          },
+          {
+           "label": "Récompense normale",
+           "value": "+ 50 000 ArCoin"
+          },
+          {
+           "label": "Gain total pour vous",
+           "value": "150 000 ArCoin",
+           "strong": true
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Le point important : **modifier votre prix ne remplace pas la récompense normale, elle s'y ajoute**. Vous touchez la récompense plateforme _et_ la différence entre le prix officiel et votre prix de vente. Cette marge est facturée en Ariary puis convertie en ArCoin avant d'être ajoutée à la récompense."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Votre prix ne peut pas être inférieur au prix officiel. Les montants sont calculés côté serveur à partir du catalogue, jamais à partir de ce qu'envoie le navigateur. 1 ArCoin = 1 Ariary (MGA)."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "4. Comment une vente vous est attribuée",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "**Depuis votre sous-domaine.** Une commande passée sur `votrenom.poma-original.com` vous est attribuée, et l'attribution est conservée 30 jours.",
+          "**Depuis votre lien de partage.** Un lien `?ref=VOTRECODE` mémorise la même attribution, pour la même durée.",
+          "**Avec votre code saisi au paiement.** Le client entre votre code : la vente vous revient, et il bénéficie de la réduction éventuellement configurée sur le produit."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "box",
+         "text": "**En cas de conflit, le sous-domaine est prioritaire.** Si un visiteur est sur votre boutique et qu'un lien `?ref=` d'un autre revendeur traîne dans l'URL, ce lien est ignoré : la vente reste entièrement à vous. Seul un code _saisi volontairement au paiement_ par l'acheteur partage la récompense à parts égales (50 / 50) entre le propriétaire de la boutique et le porteur du code. Votre marge, elle, n'est jamais partagée : c'est votre boutique qui l'a facturée."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Demande refusée : le Revendeur simple (20 %)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Si votre demande de revendeur n'est pas acceptée, vous pouvez toujours recommander nos produits avec votre lien personnel. Publiez-les sur Facebook, TikTok, Instagram, WhatsApp ou vos autres réseaux, puis partagez le lien fourni par l'application."
+        },
+        {
+         "type": "text",
+         "text": "Ce mode n'est pas activé d'office : depuis votre espace revendeur, un bouton **« Récolter ma petite commission »** vous le propose. Tant que vous ne l'avez pas activé, aucun compte de partage n'est créé."
+        },
+        {
+         "type": "text",
+         "tone": "flow",
+         "text": "partage → ?ref=X7K9P2 → commande → récompense"
+        },
+        {
+         "type": "rows",
+         "title": "20 % de la récompense normale — pas 20 % du prix du produit.",
+         "rows": [
+          {
+           "label": "Prix du produit",
+           "value": "1 150 000 Ar"
+          },
+          {
+           "label": "Récompense normale",
+           "value": "50 000 ArCoin"
+          },
+          {
+           "label": "Votre récompense Revendeur simple",
+           "value": "10 000 ArCoin",
+           "strong": true
+          }
+         ],
+         "note": "Soit 50 000 ArCoin × 0,2 = 10 000 ArCoin."
+        }
+       ]
+      },
+      {
+       "icon": "badge",
+       "title": "6. Revendeur simple ou revendeur validé",
+       "blocks": [
+        {
+         "type": "table",
+         "head": [
+          "Fonction",
+          "Revendeur simple",
+          "Revendeur validé"
+         ],
+         "rows": [
+          [
+           "Partager les produits",
+           "Oui",
+           "Oui"
+          ],
+          [
+           "Lien personnel",
+           "Oui",
+           "Oui"
+          ],
+          [
+           "Récompense",
+           "20 % de la récompense normale",
+           "100 %"
+          ],
+          [
+           "Nom d'utilisateur",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Sous-domaine",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Boutique personnalisée",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Modifier le thème",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Modifier les prix",
+           "Non",
+           "Oui, après configuration"
+          ],
+          [
+           "Gagner une marge",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Voir ses commandes",
+           "Récompenses uniquement",
+           "Oui"
+          ],
+          [
+           "Voir ses clients (anonymisés)",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Tableau de bord complet",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Redevenir candidat",
+           "Oui — même compte conservé",
+           "—"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "shield",
+       "title": "7. Vos clients et leur vie privée",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Le revendeur peut suivre ses commandes et ses clients, mais seules les informations nécessaires à la coordination de livraison lui sont transmises. Les données d'identification civile restent protégées."
+        },
+        {
+         "type": "cards",
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "badge",
+           "title": "Ce que le revendeur voit",
+           "items": [
+            "Un prénom d'usage (premier prénom uniquement)",
+            "Un avatar de profil (comptes inscrits uniquement)",
+            "Le numéro de téléphone — pour coordination de livraison",
+            "Le statut du compte : inscrit ou achat invité",
+            "Le nombre de commandes",
+            "Le montant généré",
+            "La première et la dernière commande",
+            "Les produits achetés"
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Ce qui ne lui est jamais transmis",
+           "items": [
+            "L'adresse e-mail",
+            "L'adresse postale exacte (rue, numéro, code postal)",
+            "La localisation ou les coordonnées GPS",
+            "Toute autre donnée d'identification civile"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Ces données ne sont pas masquées à l'affichage : elles ne sont tout simplement pas lues ni transmises par nos serveurs à l'espace revendeur. Le téléphone et la ville sont fournis uniquement pour permettre la coordination de livraison (CGU § 6). La livraison est assurée par Pôma Original."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "8. Le cycle de vie de vos gains",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "**En attente** — la commande est passée, la récompense est réservée mais pas encore acquise.",
+          "**Disponible** — la commande est payée : le montant rejoint votre solde et devient retirable.",
+          "**Payée** — le montant vous a été versé.",
+          "**Annulée** — la commande a été annulée ou remboursée : la récompense correspondante est annulée, et reprise sur votre solde si elle y avait déjà été créditée."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Une vente non validée ne produit jamais un gain définitif. Les montants d'une commande passée sont figés au moment de la commande : un changement de prix ou de récompense ne réécrit pas rétroactivement ce qui vous était dû."
+        }
+       ]
+      },
+      {
+       "icon": "shield",
+       "title": "9. Ce qui n'est pas permis",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "Modifier un paramètre `ref` dans une URL pour vous attribuer la vente d'un autre : les codes sont vérifiés côté serveur et le sous-domaine reste prioritaire.",
+          "Multiplier les comptes pour cumuler des récompenses sur les mêmes achats."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "box",
+         "text": "**Acheter pour vous-même est permis.** Vous pouvez commander dans votre propre boutique, passer par votre propre lien, ou saisir votre propre code au paiement — y compris sur Pôma Original. Vous touchez alors vos gains habituels : la récompense normale, plus votre marge si la commande passe par votre boutique. Si vous saisissez votre code au paiement, vous bénéficiez _en plus_ de la réduction éventuellement configurée sur le produit, comme n'importe quel client."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Une même commande ne peut jamais produire deux fois la même récompense, y compris en cas de nouvelle tentative de paiement ou de notification répétée de la banque."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/fr": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "CGU du",
+      "Programme Revendeur"
+     ],
+     "intro": "Conditions Générales d'Utilisation, règles d'éthique et de fonctionnement de l'affiliation Pôma Original",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Adhésion & Validation",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "L'accès au Programme Revendeur Pôma Original requiert l'envoi d'une candidature via notre formulaire en ligne. Chaque demande fait l'objet d'un examen approfondi par notre équipe d'administration."
+        },
+        {
+         "type": "text",
+         "text": "Pôma Original se réserve le droit d'approuver ou de rejeter toute candidature sans obligation de justification, notamment si le pseudonyme demandé appartient à la liste des sous-domaines réservés ou porte atteinte à la marque."
+        },
+        {
+         "type": "text",
+         "text": "**Nom d'utilisateur :** il n'est attribué qu'aux candidatures approuvées. Une candidature refusée ne donne droit à aucun nom d'utilisateur revendeur, donc à aucun sous-domaine et à aucune boutique publique. Le pseudonyme indiqué dans une candidature est une demande, pas une réservation définitive : il n'est réellement attribué qu'à l'approbation."
+        },
+        {
+         "type": "text",
+         "text": "**Suspension :** un compte revendeur peut être suspendu à tout moment en cas de manquement (section 6). Sa boutique devient alors indisponible et ses commissions sont gelées."
+        },
+        {
+         "type": "text",
+         "text": "**Candidature refusée :** l'utilisateur reçoit un identifiant de partage personnel (« Revendeur simple ») décrit en section 5, qu'il lui appartient d'activer. Il peut déposer une nouvelle candidature ultérieurement : le cas échéant, son compte est promu, et son identifiant, ses gains et son historique sont conservés."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Attribution des Ventes & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Les ventes et commissions vous sont attribuées par deux mécanismes distincts :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Sous-domaine personnalisé :** Lorsque vos clients accèdent à la boutique via votre sous-domaine dédié (ex: `username.poma-original.com`), un cookie de traçage est déposé. Le cookie a une durée de validité de **30 jours**.",
+          "**Code promo unique :** L'utilisation directe de votre code promotionnel personnel au moment du paiement vous attribue également la vente et applique une réduction au client (si configurée).",
+          "**Lien de partage :** un lien contenant `?ref=VOTRECODE` mémorise la même attribution, pour la même durée de **30 jours**. Les paramètres déjà présents dans l'adresse sont conservés."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Priorité en cas de conflit.** Le sous-domaine l'emporte sur le lien de partage : si un visiteur navigue sur la boutique du Revendeur A avec un `?ref=` du Revendeur B dans l'adresse, ce lien est ignoré et la totalité revient au Revendeur A. Seul un code promo _saisi volontairement au paiement_ par l'acheteur donne lieu à un partage : la récompense plateforme est alors répartie à parts égales (50 / 50) entre le propriétaire de la boutique et le porteur du code. La marge du revendeur, elle, n'est jamais partagée — elle a été facturée par une seule boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Achats personnels.** Le Revendeur peut acheter pour lui-même : dans sa propre boutique, via son propre lien, ou en saisissant son propre code au paiement, y compris sur la boutique principale. Il perçoit alors ses gains habituels — la récompense normale, plus sa marge lorsque la commande passe par sa boutique — et, s'il saisit son code, la réduction éventuellement configurée sur le produit, comme tout client."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Boutique, personnalisation et prix",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Boutique.** Un revendeur approuvé dispose d'une boutique accessible sur son sous-domaine. Il peut en personnaliser le nom, le nom d'application, l'accroche et le thème, dans les limites autorisées par la plateforme : les contenus trompeurs, offensants ou portant atteinte à une marque tierce sont interdits et entraînent le retrait de la personnalisation."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "La personnalisation des prix n'est disponible qu'après configuration du nom et du thème de la boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Prix officiel.** Le revendeur ne modifie pas le prix officiel de la plateforme. Celui-ci reste inchangé pour tous les autres canaux de vente."
+        },
+        {
+         "type": "text",
+         "text": "**Marge.** Le revendeur peut ajouter une marge au prix officiel, dans les limites autorisées par la plateforme. Cette marge ne peut pas être négative : le prix de la boutique est toujours supérieur ou égal au prix officiel. Elle s'applique uniquement aux commandes passées depuis sa boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Revenus.** Le gain du revendeur sur une vente se compose de deux montants distincts, cumulables :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "la **récompense plateforme**, définie par l'administration produit par produit ;",
+          "la **marge** qu'il a lui-même ajoutée, soit la différence entre son prix de vente et le prix officiel."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Modifier son prix ne remplace donc pas la récompense normale : elle s'y ajoute."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Commissions & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Toutes les commissions sont libellées en **ArCoin** (monnaie virtuelle de fidélité). Le barème de commission par appareil est défini par l'administration et visible sur les fiches produits."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Les commissions sont créditées avec le statut **PENDING** (En attente) dès validation de la commande par le client.",
+          "Elles passent au statut **VALIDATED** (Confirmé) dès que la commande est entièrement payée et livrée.",
+          "Toute commande annulée, retournée ou remboursée entraîne l'annulation automatique de la commission associée. Si le montant avait déjà été crédité au portefeuille, il en est retiré. Les gains peuvent ainsi être annulés, suspendus, recalculés ou retirés selon le statut réel de la commande.",
+          "Les montants d'une commande sont figés au moment de la commande. Une modification ultérieure du prix officiel, du prix de la boutique ou du barème de récompense ne change pas ce qui était dû sur une vente déjà réalisée.",
+          "Une même commande ne peut produire qu'une seule fois la récompense correspondante, y compris en cas de nouvelle tentative de paiement ou de notification bancaire répétée."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Revendeur simple (candidature refusée)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Un utilisateur dont la candidature a été refusée peut activer, depuis son espace, un mode **Revendeur simple**. L'activation est un acte volontaire : sans elle, aucun compte de partage n'est créé. Elle lui attribue un **identifiant de partage personnel** aléatoire et public (ex. `X7K9P2`). Cet identifiant ne dérive d'aucune donnée personnelle."
+        },
+        {
+         "type": "text",
+         "text": "Il peut partager les produits avec un lien contenant `?ref=`. Lorsqu'une vente lui est attribuée, il perçoit **20 % de la récompense normale** du produit concerné."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20 % de la **récompense**, et non 20 % du prix du produit."
+        },
+        {
+         "type": "text",
+         "text": "**Éligibilité.** Le Revendeur simple n'ouvre droit à aucun nom d'utilisateur, aucun sous-domaine, aucune boutique, aucun prix personnalisé, aucune marge et aucun accès aux clients d'une boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Attribution et fraude.** L'attribution est conservée 30 jours après le clic et validée côté serveur. Le Revendeur simple peut utiliser son propre lien ou saisir son propre identifiant au paiement pour ses achats : il perçoit alors sa récompense habituelle (20 % de la récompense normale), sans réduction client. Sont refusés ou sanctionnés : la manipulation manuelle du paramètre `ref` dans une adresse, l'usage de comptes multiples pour cumuler des récompenses sur les mêmes achats, et toute tentative de double attribution. Les annulations et remboursements annulent la récompense correspondante dans les mêmes conditions qu'en section 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Clients et confidentialité",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Le revendeur accède aux informations nécessaires au suivi commercial et à la coordination de livraison de ses commandes. Pôma Original distingue deux catégories de données :"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Données transmises au revendeur",
+           "items": [
+            "**Prénom d'usage** — premier prénom uniquement, pour reconnaître un client fidèle ;",
+            "**Numéro de téléphone** — pour la coordination de livraison entre le revendeur et son client (appel ou SMS) ;",
+            "**Ville ou zone de livraison** — pour organiser la remise de commande ;",
+            "informations commerciales : nombre de commandes, montants générés, dates de première et de dernière commande, produits achetés."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Données toujours masquées",
+           "items": [
+            "adresse e-mail ;",
+            "adresse postale complète ;",
+            "localisation GPS ou coordonnées précises."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Obligations du revendeur.** Les données de contact transmises (téléphone, ville) sont strictement réservées à la coordination de livraison. Le revendeur s'engage à ne pas les utiliser à des fins commerciales non sollicitées, à ne pas les partager avec des tiers, et à les traiter conformément à la réglementation applicable en matière de protection des données personnelles. Tout usage abusif entraîne la suspension immédiate du compte (voir section 8)."
+        },
+        {
+         "type": "text",
+         "text": "Voir également notre [politique de confidentialité](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Retraits des Gains",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Les retraits peuvent être demandés depuis votre tableau de bord dès que votre solde de commissions confirmées atteint le seuil minimum de retrait (**1 ArCoin**). Vous choisissez le montant, dans la limite de votre solde disponible. Une demande encore en attente peut être annulée : le montant revient alors dans votre solde."
+        },
+        {
+         "type": "text",
+         "text": "La conversion est fixée à **1 ArCoin = 1 Ariary (MGA)**. Les paiements de retrait s'effectuent par Mobile Money (Mvola, Orange Money, Airtel Money) ou virement bancaire sous un délai maximum de 48 heures ouvrables après validation administrative."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Code d'Éthique & Suspension",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Afin de garantir l'intégrité de notre marque, les pratiques suivantes sont formellement interdites :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "L'envoi de spams ou de messages promotionnels non sollicités.",
+          "L'utilisation de techniques de SEO trompeuses ou d'achats de mots-clés sur la marque \"Pôma Original\".",
+          "L'usurpation d'identité d'un membre officiel de l'équipe Pôma.",
+          "Toute communication mensongère sur les tarifs, l'état des appareils, ou les garanties offertes."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Tout manquement à ces règles entraînera la suspension immédiate du compte revendeur, le gel des commissions acquises et l'interdiction définitive de participer au programme."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/en": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "Terms of the",
+      "Reseller Programme"
+     ],
+     "intro": "General terms of use, code of ethics and operating rules of the Pôma Original affiliate programme",
+     "notice": "This translation is provided for information. If it differs from the French version, the French version prevails.",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Joining & Approval",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Access to the Pôma Original Reseller Programme requires an application sent through our online form. Each application is carefully reviewed by our administration team."
+        },
+        {
+         "type": "text",
+         "text": "Pôma Original reserves the right to approve or reject any application without having to give reasons, in particular if the requested username is on the list of reserved subdomains or harms the brand."
+        },
+        {
+         "type": "text",
+         "text": "**Username:** it is granted only to approved applications. A declined application gives no right to a reseller username, and therefore to no subdomain and no public shop. The username given in an application is a request, not a final reservation: it is actually granted only on approval."
+        },
+        {
+         "type": "text",
+         "text": "**Suspension:** a reseller account may be suspended at any time in case of a breach (section 6). Its shop then becomes unavailable and its commissions are frozen."
+        },
+        {
+         "type": "text",
+         "text": "**Declined application:** the user receives a personal sharing identifier (“Simple reseller”), described in section 5, which it is up to them to activate. They may send a new application later: if it is approved, their account is upgraded, and their identifier, earnings and history are kept."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Attribution of Sales & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Sales and commissions are credited to you through separate mechanisms:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Personal subdomain:** When your customers reach the shop through your own subdomain (e.g. `username.poma-original.com`), a tracking cookie is set. The cookie is valid for **30 days**.",
+          "**Unique promo code:** Using your personal promo code directly at checkout also credits the sale to you and applies a discount for the customer (if one is set).",
+          "**Share link:** a link containing `?ref=VOTRECODE` records the same attribution, for the same period of **30 days**. Parameters already present in the address are kept."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Priority in case of conflict.** The subdomain takes precedence over the share link: if a visitor is browsing Reseller A's shop with a `?ref=` of Reseller B in the address, that link is ignored and everything goes to Reseller A. Only a promo code _entered on purpose at checkout_ by the buyer leads to a split: the platform reward is then divided equally (50 / 50) between the owner of the shop and the holder of the code. The reseller's markup is never shared — it was charged by one shop only."
+        },
+        {
+         "type": "text",
+         "text": "**Personal purchases.** The Reseller may buy for themselves: in their own shop, through their own link, or by entering their own code at checkout, including on the main shop. They then receive their usual earnings — the normal reward, plus their markup when the order goes through their shop — and, if they enter their code, the discount set on the product, if any, like any customer."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Shop, customisation and prices",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Shop.** An approved reseller has a shop available on their subdomain. They may customise its name, app name, tagline and theme, within the limits allowed by the platform: content that is misleading, offensive or that infringes a third-party brand is forbidden and leads to the removal of the customisation."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Prices can be customised only once the name and the theme of the shop have been set."
+        },
+        {
+         "type": "text",
+         "text": "**Official price.** The reseller does not change the platform's official price. It stays the same for all other sales channels."
+        },
+        {
+         "type": "text",
+         "text": "**Markup.** The reseller may add a markup to the official price, within the limits allowed by the platform. This markup cannot be negative: the shop price is always higher than or equal to the official price. It applies only to orders placed from their shop."
+        },
+        {
+         "type": "text",
+         "text": "**Earnings.** What the reseller earns on a sale is made of two separate amounts, which add up:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "the **platform reward**, set by the administration product by product;",
+          "the **markup** they added themselves, that is, the difference between their selling price and the official price."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Changing their price therefore does not replace the normal reward: it comes on top of it."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Commissions & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "All commissions are expressed in **ArCoin** (a virtual loyalty currency). The commission scale for each device is set by the administration and shown on the product pages."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Commissions are recorded with the status **PENDING** as soon as the customer confirms the order.",
+          "They move to the status **VALIDATED** (Confirmed) as soon as the order is fully paid and delivered.",
+          "Any order that is cancelled, returned or refunded automatically cancels its commission. If the amount had already been added to the wallet, it is taken back. Earnings may therefore be cancelled, suspended, recalculated or taken back according to the actual status of the order.",
+          "The amounts of an order are fixed when the order is placed. A later change of the official price, the shop price or the reward scale does not change what was owed on a sale already made.",
+          "One order can give its reward only once, even if the payment is tried again or the bank repeats its notification."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Simple reseller (declined application)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "A user whose application was declined may activate a **Simple reseller** mode from their space. Activation is a voluntary act: without it, no sharing account is created. It gives them a random and public **personal sharing identifier** (e.g. `X7K9P2`). This identifier is not derived from any personal data."
+        },
+        {
+         "type": "text",
+         "text": "They may share the products with a link containing `?ref=`. When a sale is credited to them, they receive **20% of the normal reward** of the product concerned."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20% of the **reward**, not 20% of the product price."
+        },
+        {
+         "type": "text",
+         "text": "**Eligibility.** Simple reseller mode gives no right to a username, a subdomain, a shop, prices of one's own, a markup or access to the customers of a shop."
+        },
+        {
+         "type": "text",
+         "text": "**Attribution and fraud.** Attribution is kept for 30 days after the click and checked by the server. The Simple reseller may use their own link or enter their own identifier at checkout for their purchases: they then receive their usual reward (20% of the normal reward), without a customer discount. The following are refused or penalised: manually tampering with the `ref` parameter in an address, using several accounts to add up rewards on the same purchases, and any attempt at double attribution. Cancellations and refunds cancel the corresponding reward under the same conditions as in section 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Customers and privacy",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "The reseller has access to the information needed to follow their sales and to coordinate the delivery of their orders. Pôma Original distinguishes two categories of data:"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Data given to the reseller",
+           "items": [
+            "**First name** — the first one only, to recognise a loyal customer;",
+            "**Phone number** — to coordinate delivery between the reseller and their customer (call or SMS);",
+            "**City or delivery area** — to organise the handover of the order;",
+            "sales information: number of orders, amounts, dates of the first and last orders, products bought."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Data always hidden",
+           "items": [
+            "email address;",
+            "full postal address;",
+            "GPS location or precise coordinates."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Obligations of the reseller.** The contact data provided (phone, city) is strictly reserved for coordinating delivery. The reseller undertakes not to use it for unsolicited commercial purposes, not to share it with third parties, and to process it in accordance with the applicable personal data protection rules. Any misuse leads to the immediate suspension of the account (see section 8)."
+        },
+        {
+         "type": "text",
+         "text": "See also our [privacy policy](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Withdrawing Earnings",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Withdrawals can be requested from your dashboard as soon as your balance of confirmed commissions reaches the minimum withdrawal threshold (**1 ArCoin**). You choose the amount, within your available balance. A request that is still pending can be cancelled: the amount then returns to your balance."
+        },
+        {
+         "type": "text",
+         "text": "The conversion is set at **1 ArCoin = 1 Ariary (MGA)**. Withdrawals are paid by Mobile Money (Mvola, Orange Money, Airtel Money) or bank transfer within a maximum of 48 working hours after administrative approval."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Code of Ethics & Suspension",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "To protect the integrity of our brand, the following practices are strictly forbidden:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Sending spam or unsolicited promotional messages.",
+          "Using misleading SEO techniques or buying keywords on the \"Pôma Original\" brand.",
+          "Impersonating an official member of the Pôma team.",
+          "Any false statement about prices, the condition of the devices, or the warranties offered."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Any breach of these rules will lead to the immediate suspension of the reseller account, the freezing of commissions earned and a permanent ban from the programme."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/mg": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "Fepetran’ny",
+      "Fandaharana Mpivarotra"
+     ],
+     "intro": "Fepetra ankapobeny momba ny fampiasana, fitsipi-pitondran-tena sy fomba fiasan’ny fiaraha-miasa amin’ny Pôma Original",
+     "notice": "Fandikan-teny natao hampahafantarana ity. Raha misy tsy fitoviana amin’ny dikan-teny frantsay, dia ny teny frantsay no manan-kery.",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Fidirana & Fankatoavana",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mila mandefa fangatahana amin’ny alalan’ny taratasy fenoina ao amin’ny aterineto izay te hiditra amin’ny Fandaharana Mpivarotra Pôma Original. Dinihin’ny ekipan’ny fitantananay tsara ny fangatahana tsirairay."
+        },
+        {
+         "type": "text",
+         "text": "Manan-jo hankatoa na handà ny fangatahana rehetra ny Pôma Original ary tsy voatery hilaza ny antony, indrindra raha ao amin’ny lisitry ny zana-tsehatra voatokana ny solonanarana nangatahina na manimba ny marika."
+        },
+        {
+         "type": "text",
+         "text": "**Solonanarana:** ny fangatahana nankatoavina ihany no omena azy. Ny fangatahana nolavina dia tsy manome zo hahazo solonanarana mpivarotra, ka tsy misy zana-tsehatra na fivarotana ho an’ny besinimaro. Fangatahana ihany ny solonanarana voasoratra ao, fa tsy famandrihana raikitra: rehefa nankatoavina vao tena omena."
+        },
+        {
+         "type": "text",
+         "text": "**Fampiatoana:** azo ahato na oviana na oviana ny kaonty mpivarotra raha misy fandikana fepetra (fizarana 6). Tsy azo idirana intsony ny fivarotany amin’izay ary tazonina ny komisionany."
+        },
+        {
+         "type": "text",
+         "text": "**Fangatahana nolavina:** mahazo famantarana manokana hizarana (“Mpivarotra tsotra”) ny mpampiasa, araka ny hazavaina ao amin’ny fizarana 5, ka izy no mampandeha azy. Afaka mametraka fangatahana vaovao izy any aoriana: raha ekena izany, dia asandratra ny kaontiny, ary voatahiry ny famantarana azy, ny volany azo ary ny tantarany."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Fanisana ny Varotra & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Amin’ny fomba samihafa no anisana ny varotra sy ny komisiona ho anao:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Zana-tsehatra manokana:** Rehefa miditra ao amin’ny fivarotana amin’ny alalan’ny zana-tsehatrao ny mpanjifanao (oh. `username.poma-original.com`), dia misy cookie fanarahana apetraka. Manan-kery mandritra ny **30 andro** io cookie io.",
+          "**Kaody promo tokana:** Ny fampiasana mivantana ny kaody promo-nao rehefa mandoa dia manisa ny varotra ho anao koa ary manome fihenam-bidy ho an’ny mpanjifa (raha misy napetraka).",
+          "**Rohy fizarana:** ny rohy misy `?ref=VOTRECODE` dia mitadidy izany koa, mandritra ny fotoana mitovy, dia **30 andro**. Tazonina ny zavatra hafa efa ao amin’ny adiresy."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Laharam-pahamehana raha misy fifandirana.** Ny zana-tsehatra no mialoha ny rohy fizarana: raha ao amin’ny fivarotan’ny Mpivarotra A ny mpitsidika ary misy `?ref=` an’ny Mpivarotra B ao amin’ny adiresy, dia tsy raharahaina io rohy io ka an’ny Mpivarotra A daholo. Ny kaody promo _ampidirin’ny mpividy an-tsitrapo rehefa mandoa_ ihany no mitarika fizarana: zaraina mitovy (50 / 50) amin’izay ny valisoan’ny sehatra eo amin’ny tompon’ny fivarotana sy ny tompon’ny kaody. Tsy zaraina mihitsy kosa ny tombon’ny mpivarotra — fivarotana iray ihany no nampandoa azy."
+        },
+        {
+         "type": "text",
+         "text": "**Fividianana ho an’ny tena.** Afaka mividy ho an’ny tenany ny Mpivarotra: ao amin’ny fivarotany, amin’ny alalan’ny rohiny, na amin’ny fampidirana ny kaodiny rehefa mandoa, na ao amin’ny fivarotana fototra aza. Mahazo ny volany mahazatra izy amin’izay — ny valisoa mahazatra, miampy ny tombony raha ao amin’ny fivarotany ny kaomandy — ary raha ampidiriny ny kaodiny, dia mahazo ny fihenam-bidy napetraka amin’ilay entana izy, raha misy, toy ny mpanjifa rehetra."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Fivarotana, fanamboarana ary vidiny",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Fivarotana.** Manana fivarotana ao amin’ny zana-tsehatrany ny mpivarotra nankatoavina. Azony ovaina ny anarany, ny anaran’ny app, ny teny fohy ary ny loko, ao anatin’ny fetra avelan’ny sehatra: voarara ny votoaty mamitaka, manevateva na manitsakitsaka marikan’ny hafa, ary mitarika ny fanesorana ny fanamboarana izany."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Tsy azo ovaina ny vidiny raha tsy efa voapetraka ny anarana sy ny lokon’ny fivarotana."
+        },
+        {
+         "type": "text",
+         "text": "**Vidiny ofisialy.** Tsy manova ny vidiny ofisialin’ny sehatra ny mpivarotra. Tsy miova izany ho an’ny fomba fivarotana hafa rehetra."
+        },
+        {
+         "type": "text",
+         "text": "**Tombony.** Afaka manampy tombony amin’ny vidiny ofisialy ny mpivarotra, ao anatin’ny fetra avelan’ny sehatra. Tsy azo atao latsaky ny aotra io tombony io: ny vidiny ao amin’ny fivarotana dia mitovy na ambony noho ny vidiny ofisialy foana. Ny kaomandy natao tao amin’ny fivarotany ihany no iharany."
+        },
+        {
+         "type": "text",
+         "text": "**Vola azo.** Vola roa samihafa, azo atambatra, no mandrafitra ny azon’ny mpivarotra amin’ny varotra iray:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "ny **valisoan’ny sehatra**, ferin’ny fitantanana isaky ny entana;",
+          "ny **tombony** nampiany, izany hoe ny elanelana misy eo amin’ny vidy amidiny sy ny vidiny ofisialy."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Tsy manolo ny valisoa mahazatra àry ny fanovana ny vidiny: miampy eo amboniny izany."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Komisiona & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Amin’ny **ArCoin** (vola virtoaly ho an’ny mpanjifa mahatoky) no anisana ny komisiona rehetra. Ny fitantanana no mametraka ny tahan’ny komisiona isaky ny fitaovana ary hita ao amin’ny pejin’ny entana izany."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Voasoratra miaraka amin’ny sata **PENDING** (Miandry) ny komisiona raha vao manamarina ny kaomandy ny mpanjifa.",
+          "Lasa **VALIDATED** (Voamarina) izy ireo rehefa voaloa sy tonga tanteraka ny kaomandy.",
+          "Ny kaomandy rehetra nofoanana, naverina na naverina vola dia manafoana ho azy ny komisiona momba azy. Raha efa niditra tao amin’ny poketra ny vola, dia esorina ao. Azo foanana, ahato, kajiana indray na esorina àry ny vola azo, araka ny tena satan’ny kaomandy.",
+          "Raikitra amin’ny fotoana anaovana azy ny volan’ny kaomandy. Ny fanovana any aoriana ny vidiny ofisialy, ny vidin’ny fivarotana na ny tahan’ny valisoa dia tsy manova izay tokony ho azo tamin’ny varotra efa vita.",
+          "Indray mandeha ihany no ahazoana ny valisoa amin’ny kaomandy iray, na averina aza ny fandoavana na averimberina aza ny fampilazan’ny banky."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Mpivarotra tsotra (fangatahana nolavina)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Ny mpampiasa nolavina ny fangatahany dia afaka mampandeha, ao amin’ny toerany, ny fomba **Mpivarotra tsotra**. An-tsitrapo ny fampandehanana azy: raha tsy izany dia tsy misy kaonty fizarana foronina. Manome azy **famantarana manokana hizarana** kisendrasendra sy ho hitan’ny besinimaro izany (oh. `X7K9P2`). Tsy avy amin’ny angona manokana io famantarana io."
+        },
+        {
+         "type": "text",
+         "text": "Afaka mizara ny entana amin’ny rohy misy `?ref=` izy. Rehefa misy varotra isaina ho azy, dia mahazo **20 % amin’ny valisoa mahazatra** amin’ilay entana izy."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20 % amin’ny **valisoa**, fa tsy 20 % amin’ny vidin’ny entana."
+        },
+        {
+         "type": "text",
+         "text": "**Zo azo.** Tsy manome solonanarana, zana-tsehatra, fivarotana, vidiny manokana, tombony na fijerena ny mpanjifan’ny fivarotana ny fomba Mpivarotra tsotra."
+        },
+        {
+         "type": "text",
+         "text": "**Fanisana sy hosoka.** Voatazona 30 andro aorian’ny fanokafana ny rohy ny fanisana ary hamarinin’ny mpizara. Afaka mampiasa ny rohiny na mampiditra ny famantarana azy rehefa mandoa ny fividianany ny Mpivarotra tsotra: mahazo ny valisoany mahazatra izy amin’izay (20 % amin’ny valisoa mahazatra), tsy misy fihenam-bidy ho an’ny mpanjifa. Lavina na saziana: ny fanodikodinana ny `ref` ao amin’ny adiresy, ny fampiasana kaonty maro hanangonana valisoa amin’ny fividianana mitovy, ary izay rehetra fikasana hisaina indroa. Ny fanafoanana sy ny famerenam-bola dia manafoana ny valisoa momba azy, araka ny fepetra ao amin’ny fizarana 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Mpanjifa sy tsiambaratelo",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mahita ny fampahalalana ilaina hanarahana ny varotra sy handrindrana ny fanaterana ny kaomandiny ny mpivarotra. Karazana angona roa no avahan’ny Pôma Original:"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Angona omena ny mpivarotra",
+           "items": [
+            "**Fanampin’anarana** — ny voalohany ihany, hahafantarana ny mpanjifa mahatoky;",
+            "**Laharan-telefaonina** — handrindrana ny fanaterana eo amin’ny mpivarotra sy ny mpanjifany (antso na SMS);",
+            "**Tanàna na faritra fanaterana** — handaminana ny fanolorana ny kaomandy;",
+            "fampahalalana momba ny varotra: isan’ny kaomandy, vola, datin’ny kaomandy voalohany sy farany, entana novidina."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Angona afenina foana",
+           "items": [
+            "adiresy e-mail;",
+            "adiresy paositra feno;",
+            "toerana GPS na mari-toerana marina."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Adidin’ny mpivarotra.** Ho an’ny fandrindrana ny fanaterana ihany ny angona omena (telefaonina, tanàna). Manome toky ny mpivarotra fa tsy hampiasa azy ireo amin’ny varotra tsy nangatahina, tsy hizara azy ireo amin’ny hafa, ary hikarakara azy ireo araka ny lalàna manan-kery momba ny fiarovana ny angona manokana. Ny fampiasana tsy ara-dalàna rehetra dia mitarika ny fampiatoana avy hatrany ny kaonty (jereo ny fizarana 8)."
+        },
+        {
+         "type": "text",
+         "text": "Jereo koa ny [politikan’ny tsiambaratelo](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Fakana ny Vola azo",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Azo angatahina ao amin’ny solaitrao ny fakana vola raha vao tratran’ny komisiona voamarina ny fetra farany ambany (**1 ArCoin**). Ianao no misafidy ny habetsany, ao anatin’ny vola azonao alaina. Azo foanana ny fangatahana mbola miandry: miverina ao amin’ny volanao ny sandany amin’izay."
+        },
+        {
+         "type": "text",
+         "text": "**1 ArCoin = 1 Ariary (MGA)** no taha raikitra. Aloa amin’ny Mobile Money (Mvola, Orange Money, Airtel Money) na famindram-bola amin’ny banky ny fakana vola, ao anatin’ny 48 ora fiasana farafahatarany aorian’ny fankatoavan’ny fitantanana."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Fitsipi-pitondran-tena & Fampiatoana",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mba hiarovana ny hasin’ny marikay, dia voarara tanteraka ireto fanao ireto:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Ny fandefasana spam na hafatra fampiroboroboana tsy nangatahina.",
+          "Ny fampiasana teknika SEO mamitaka na ny fividianana teny fikarohana momba ny marika \"Pôma Original\".",
+          "Ny fisandohana ho mpikambana ofisialy ao amin’ny ekipan’ny Pôma.",
+          "Ny filazana lainga rehetra momba ny vidiny, ny toetran’ny fitaovana, na ny antoka omena."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Ny fandikana rehetra ireo fitsipika ireo dia hitarika ny fampiatoana avy hatrany ny kaonty mpivarotra, ny fitazonana ny komisiona azo ary ny fandrarana tanteraka tsy hiditra amin’ny fandaharana intsony."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/support": {
+   "status": 200,
+   "json": {
+    "support": {
+     "hours": "Lun – Sam · 9h30 – 17h00",
+     "phoneUrl": "tel:+261374036389",
+     "whatsappUrl": "https://wa.me/261374036389?text=Bonjour%2C%20je%20suis%20revendeur%20sur%20influencor.mg%20et%20j'ai%20une%20question.",
+     "email": "support@poma-original.com"
+    }
+   }
+  },
+  "/api/arcoin": {
+   "status": 200,
+   "json": {
+    "settings": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    }
+   }
+  },
+  "order": {
+   "status": 200,
+   "json": {
+    "order": {
+     "id": "cmxieury600dee9bgd2363hku",
+     "reference": "D2363HKU",
+     "createdAt": "2026-12-11T03:12:48.893Z",
+     "updatedAt": "2026-12-11T03:12:48.895Z",
+     "status": "PENDING",
+     "total": 7257894,
+     "subtotal": 7200000,
+     "discountTotal": 0,
+     "promoCode": null,
+     "markupTotal": 57894,
+     "attribution": "subdomain",
+     "payment": {
+      "method": "AIRTEL_MONEY",
+      "status": "PENDING",
+      "amount": 7257894,
+      "confirmedAt": "2026-12-11T03:12:48.920Z"
+     },
+     "customer": {
+      "id": "u:cmxieuqv1005be9bgy2q28cnq",
+      "displayName": "Mialy",
+      "avatarUrl": null,
+      "isRegistered": true,
+      "phone": null
+     },
+     "items": [
+      {
+       "productId": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg",
+       "color": null,
+       "storageSize": null,
+       "quantity": 2,
+       "officialPrice": 950000,
+       "storePrice": 961318,
+       "resellerMarkup": 5767,
+       "baseReward": 29650
+      },
+      {
+       "productId": "cmxieuq0w000ze9bgg2jxgzj8",
+       "name": "iPhone 13 Pro",
+       "image": "/iPhone/iP-12pm.jpg",
+       "color": null,
+       "storageSize": null,
+       "quantity": 2,
+       "officialPrice": 2650000,
+       "storePrice": 2658858,
+       "resellerMarkup": 8857,
+       "baseReward": 49870
+      }
+     ],
+     "earnings": {
+      "baseReward": 159040,
+      "markup": 29248,
+      "total": 188288,
+      "commissions": [
+       {
+        "type": "SUBDOMAIN",
+        "status": "PENDING",
+        "amount": 70834,
+        "baseAmount": 59300,
+        "markupAmount": 11534,
+        "createdAt": "2026-12-11T03:12:48.905Z"
+       },
+       {
+        "type": "SUBDOMAIN",
+        "status": "PENDING",
+        "amount": 117454,
+        "baseAmount": 99740,
+        "markupAmount": 17714,
+        "createdAt": "2026-12-11T03:12:48.915Z"
+       }
+      ],
+      "statuses": [
+       "PENDING"
+      ]
+     }
+    }
+   }
+  },
+  "customer": {
+   "status": 200,
+   "json": {
+    "customer": {
+     "id": "u:cmxieuqv1005be9bgy2q28cnq",
+     "displayName": "Mialy",
+     "avatarUrl": null,
+     "isRegistered": true,
+     "orderCount": 1,
+     "totalSpent": 7257894,
+     "firstOrderAt": "2026-12-11T03:12:48.893Z",
+     "lastOrderAt": "2026-12-11T03:12:48.893Z",
+     "phone": null,
+     "status": "nouveau",
+     "averageDaysBetweenOrders": null,
+     "products": [
+      {
+       "id": "cmxieupv40005e9bgpjepwawu",
+       "name": "iPhone 11",
+       "image": "/iPhone/iP-11.jpg",
+       "quantity": 2
+      },
+      {
+       "id": "cmxieuq0w000ze9bgg2jxgzj8",
+       "name": "iPhone 13 Pro",
+       "image": "/iPhone/iP-12pm.jpg",
+       "quantity": 2
+      }
+     ],
+     "orders": [
+      {
+       "id": "cmxieury600dee9bgd2363hku",
+       "reference": "D2363HKU",
+       "total": 7257894,
+       "status": "PENDING",
+       "createdAt": "2026-12-11T03:12:48.893Z",
+       "items": [
+        {
+         "name": "iPhone 11",
+         "image": "/iPhone/iP-11.jpg",
+         "quantity": 2,
+         "color": null,
+         "storageSize": null,
+         "price": 961318,
+         "officialPrice": 950000,
+         "resellerMarkup": 5767
+        },
+        {
+         "name": "iPhone 13 Pro",
+         "image": "/iPhone/iP-12pm.jpg",
+         "quantity": 2,
+         "color": null,
+         "storageSize": null,
+         "price": 2658858,
+         "officialPrice": 2650000,
+         "resellerMarkup": 8857
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "lite": {
+  "/api/mobile/auth/session": {
+   "status": 200,
+   "json": {
+    "user": {
+     "id": "cmxieur39005ze9bg1qinnksy",
+     "name": "Zo Randria",
+     "email": "zo.reseller@poma-demo.mg",
+     "image": null
+    },
+    "expiresAt": "2027-01-18T07:01:20.193Z"
+   }
+  },
+  "/api/reseller": {
+   "status": 200,
+   "json": {
+    "simpleResellerEligible": false,
+    "reseller": {
+     "id": "cmxieur3m0061e9bgtne3ublw",
+     "userId": "cmxieur39005ze9bg1qinnksy",
+     "username": null,
+     "referralCode": "POMA-ZO-RAN21",
+     "tier": "LITE",
+     "status": "ACTIVE",
+     "referralActive": true,
+     "balance": 54691,
+     "totalWithdrawn": 0,
+     "points": 267,
+     "appName": null,
+     "storeName": null,
+     "tagline": null,
+     "logoUrl": null,
+     "bannerUrl": null,
+     "themeConfig": null,
+     "createdAt": "2026-12-11T03:12:47.795Z",
+     "updatedAt": "2026-12-11T03:12:47.795Z",
+     "_count": {
+      "orders": 0,
+      "productPrices": 0
+     },
+     "orderCount": 0,
+     "customizedProductCount": 0,
+     "referralUrl": "http://localhost:4400",
+     "shareUrl": "http://localhost:4400",
+     "pendingBalance": 0,
+     "theme": null,
+     "hasCustomAppName": false,
+     "hasCustomTheme": false,
+     "storeSetupCompleted": false,
+     "canCustomizePrices": false,
+     "onboarding": null,
+     "liteRewardRate": 0.2
+    },
+    "application": null
+   }
+  },
+  "/api/reseller/dashboard": {
+   "status": 200,
+   "json": {
+    "tier": "LITE",
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "kpis": {
+     "salesVolume": 0,
+     "orderCount": 0,
+     "customerCount": 0,
+     "platformRewards": 0,
+     "productMargins": 0,
+     "totalEarnings": 0,
+     "pending": 0,
+     "available": 54691,
+     "paid": 0,
+     "cancelled": 0,
+     "markupCharged": 0,
+     "customizedProducts": 0
+    },
+    "store": {
+     "username": null,
+     "storefrontUrl": "http://localhost:4400",
+     "shareable": false,
+     "appName": null,
+     "storeName": null,
+     "setupCompleted": false,
+     "canCustomizePrices": false,
+     "onboarding": null
+    }
+   }
+  },
+  "/api/reseller/orders": {
+   "status": 403,
+   "json": {
+    "error": "Cette fonctionnalité est réservée aux revendeurs validés.",
+    "code": "RESELLER_FULL_TIER_REQUIRED"
+   }
+  },
+  "/api/reseller/customers": {
+   "status": 403,
+   "json": {
+    "error": "Cette fonctionnalité est réservée aux revendeurs validés.",
+    "code": "RESELLER_FULL_TIER_REQUIRED"
+   }
+  },
+  "/api/reseller/products": {
+   "status": 403,
+   "json": {
+    "error": "Cette fonctionnalité est réservée aux revendeurs validés.",
+    "code": "RESELLER_FULL_TIER_REQUIRED"
+   }
+  },
+  "/api/reseller/storefront": {
+   "status": 403,
+   "json": {
+    "error": "Cette fonctionnalité est réservée aux revendeurs validés.",
+    "code": "RESELLER_FULL_TIER_REQUIRED"
+   }
+  },
+  "/api/reseller/earnings": {
+   "status": 200,
+   "json": {
+    "tier": "LITE",
+    "liteRewardRate": 0.2,
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "summary": {
+     "platformRewards": 0,
+     "productMargins": 0,
+     "levelBonuses": 0,
+     "adjustments": 0,
+     "pending": 0,
+     "available": 54691,
+     "paid": 0,
+     "cancelled": 0,
+     "totalWithdrawn": 0,
+     "totalEarnings": 0
+    },
+    "entries": [],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 0,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/earnings/trend?days=30": {
+   "status": 200,
+   "json": {
+    "days": 30,
+    "points": [
+     {
+      "date": "2026-11-20",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-21",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-22",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-23",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-24",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-25",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-26",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-27",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-28",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-29",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-11-30",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-01",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-02",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-03",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-04",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-05",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-06",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-07",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-08",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-09",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-10",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-11",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-12",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-13",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-14",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-15",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-16",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-17",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-18",
+      "amount": 0,
+      "cumulative": 0
+     },
+     {
+      "date": "2026-12-19",
+      "amount": 0,
+      "cumulative": 0
+     }
+    ]
+   }
+  },
+  "/api/reseller/activity?days=30": {
+   "status": 200,
+   "json": {
+    "days": 30,
+    "points": [
+     {
+      "date": "2026-11-20",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-21",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-22",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-23",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-24",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-25",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-26",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-27",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-28",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-29",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-11-30",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-01",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-02",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-03",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-04",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-05",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-06",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-07",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-08",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-09",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-10",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-11",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-12",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-13",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-14",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-15",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-16",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-17",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-18",
+      "visits": 0,
+      "codeUses": 0
+     },
+     {
+      "date": "2026-12-19",
+      "visits": 0,
+      "codeUses": 0
+     }
+    ],
+    "totals": {
+     "visits": 0,
+     "codeUses": 0,
+     "orders": 0
+    }
+   }
+  },
+  "/api/reseller/stats?period=30d": {
+   "status": 403,
+   "json": {
+    "error": "Cette fonctionnalité est réservée aux revendeurs validés.",
+    "code": "RESELLER_FULL_TIER_REQUIRED"
+   }
+  },
+  "/api/reseller/level": {
+   "status": 200,
+   "json": {
+    "paidSales": 0,
+    "salesRevenue": 0,
+    "level": "NEW",
+    "label": "Nouveau",
+    "next": {
+     "level": "BRONZE",
+     "label": "Bronze",
+     "missingSales": 1,
+     "missingRevenue": null,
+     "percent": 0
+    },
+    "bonuses": []
+   }
+  },
+  "/api/reseller/withdrawals": {
+   "status": 200,
+   "json": {
+    "withdrawals": [],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 0,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/withdrawals/wd-paid-demo": {
+   "status": 404,
+   "json": {
+    "error": "Retrait introuvable."
+   }
+  },
+  "/api/reseller/payout": {
+   "status": 200,
+   "json": {
+    "payout": null
+   }
+  },
+  "/api/reseller/alerts": {
+   "status": 200,
+   "json": {
+    "alerts": {
+     "push": true,
+     "email": true,
+     "emailAddress": "zo.reseller@poma-demo.mg"
+    }
+   }
+  },
+  "/api/reseller/notifications": {
+   "status": 200,
+   "json": {
+    "notifications": [],
+    "unreadCount": 0,
+    "unseenCount": 0
+   }
+  },
+  "/api/reseller/commissions": {
+   "status": 200,
+   "json": {
+    "commissions": [],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 0,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/referral": {
+   "status": 200,
+   "json": {
+    "simpleResellerEligible": false,
+    "referral": {
+     "code": "POMA-ZO-RAN21",
+     "tier": "LITE",
+     "active": true,
+     "shareUrl": "http://localhost:4400",
+     "storefrontUrl": null,
+     "rewardRate": 0.2,
+     "rewardLabel": "20 % de la récompense normale",
+     "attributionDays": 30,
+     "arcoin": {
+      "ariaryPerCoin": 1,
+      "minWithdrawal": 1
+     },
+     "rewards": {
+      "pending": 0,
+      "validated": 0,
+      "paid": 0,
+      "cancelled": 0,
+      "available": 54691,
+      "totalWithdrawn": 0
+     }
+    }
+   }
+  },
+  "/api/referral/products": {
+   "status": 200,
+   "json": {
+    "tier": "LITE",
+    "rewardRate": 0.2,
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "products": [
+     {
+      "id": "cmxieuqnf0051e9bgnjq9bv47",
+      "slug": "batterie-externe-20000mah",
+      "name": "Batterie externe 20000mAh",
+      "image": "/default-product.svg",
+      "price": 165000,
+      "baseReward": 8327,
+      "yourReward": 1665.4,
+      "shareUrl": "http://localhost:4400/details/batterie-externe-20000mah"
+     },
+     {
+      "id": "cmxieuqmv004xe9bgww0xh972",
+      "slug": "sacoche-de-transport",
+      "name": "Sacoche de transport",
+      "image": "/default-product.svg",
+      "price": 55000,
+      "baseReward": 2110,
+      "yourReward": 422,
+      "shareUrl": "http://localhost:4400/details/sacoche-de-transport"
+     },
+     {
+      "id": "cmxieuqmb004te9bgwiy6nvyv",
+      "slug": "chargeur-sans-fil",
+      "name": "Chargeur sans fil",
+      "image": "/default-product.svg",
+      "price": 85000,
+      "baseReward": 4040,
+      "yourReward": 808,
+      "shareUrl": "http://localhost:4400/details/chargeur-sans-fil"
+     },
+     {
+      "id": "cmxieuqlr004pe9bgdggpxlbc",
+      "slug": "adaptateur-secteur-double-usb",
+      "name": "Adaptateur secteur double USB",
+      "image": "/default-product.svg",
+      "price": 28000,
+      "baseReward": 3916,
+      "yourReward": 783.2,
+      "shareUrl": "http://localhost:4400/details/adaptateur-secteur-double-usb"
+     },
+     {
+      "id": "cmxieuql7004le9bgmvemdeh5",
+      "slug": "support-voiture-magnetique",
+      "name": "Support voiture magnétique",
+      "image": "/default-product.svg",
+      "price": 35000,
+      "baseReward": 2997,
+      "yourReward": 599.4,
+      "shareUrl": "http://localhost:4400/details/support-voiture-magnetique"
+     },
+     {
+      "id": "cmxieuqkn004he9bgzz4ticxz",
+      "slug": "protection-ecran-verre-trempe",
+      "name": "Protection écran verre trempé",
+      "image": "/default-product.svg",
+      "price": 15000,
+      "baseReward": 5281,
+      "yourReward": 1056.2,
+      "shareUrl": "http://localhost:4400/details/protection-ecran-verre-trempe"
+     },
+     {
+      "id": "cmxieuqk3004de9bgkerwaq6b",
+      "slug": "powerbank-10000mah",
+      "name": "Powerbank 10000mAh",
+      "image": "/default-product.svg",
+      "price": 95000,
+      "baseReward": 8969,
+      "yourReward": 1793.8000000000002,
+      "shareUrl": "http://localhost:4400/details/powerbank-10000mah"
+     },
+     {
+      "id": "cmxieuqji0049e9bgssjg2csx",
+      "slug": "ecouteurs-bluetooth",
+      "name": "Écouteurs Bluetooth",
+      "image": "/default-product.svg",
+      "price": 120000,
+      "baseReward": 2376,
+      "yourReward": 475.20000000000005,
+      "shareUrl": "http://localhost:4400/details/ecouteurs-bluetooth"
+     },
+     {
+      "id": "cmxieuqix0045e9bghn0597ay",
+      "slug": "cable-usb-c-renforce",
+      "name": "Câble USB-C renforcé",
+      "image": "/default-product.svg",
+      "price": 18000,
+      "baseReward": 4338,
+      "yourReward": 867.6,
+      "shareUrl": "http://localhost:4400/details/cable-usb-c-renforce"
+     },
+     {
+      "id": "cmxieuqib0041e9bg4r4dr7fl",
+      "slug": "chargeur-rapide-20w",
+      "name": "Chargeur rapide 20W",
+      "image": "/default-product.svg",
+      "price": 45000,
+      "baseReward": 3967,
+      "yourReward": 793.4000000000001,
+      "shareUrl": "http://localhost:4400/details/chargeur-rapide-20w"
+     },
+     {
+      "id": "cmxieuqhs003xe9bg3a5v29bx",
+      "slug": "coque-transparente-antichoc",
+      "name": "Coque transparente antichoc",
+      "image": "/default-product.svg",
+      "price": 22000,
+      "baseReward": 9347,
+      "yourReward": 1869.4,
+      "shareUrl": "http://localhost:4400/details/coque-transparente-antichoc"
+     },
+     {
+      "id": "cmxieuqh8003te9bgqi5riwm1",
+      "slug": "coque-silicone",
+      "name": "Coque silicone",
+      "image": "/default-product.svg",
+      "price": 25000,
+      "baseReward": 2519,
+      "yourReward": 503.8,
+      "shareUrl": "http://localhost:4400/details/coque-silicone"
+     },
+     {
+      "id": "cmxieuqge003ne9bgcu29wmf8",
+      "slug": "poco-f5",
+      "name": "Poco F5",
+      "image": "/default-product.svg",
+      "price": 900000,
+      "baseReward": 36621,
+      "yourReward": 7324.200000000001,
+      "shareUrl": "http://localhost:4400/details/poco-f5"
+     },
+     {
+      "id": "cmxieuqfk003he9bg6g3ecugp",
+      "slug": "poco-x5",
+      "name": "Poco X5",
+      "image": "/default-product.svg",
+      "price": 550000,
+      "baseReward": 56271,
+      "yourReward": 11254.2,
+      "shareUrl": "http://localhost:4400/details/poco-x5"
+     },
+     {
+      "id": "cmxieuqek003be9bgd3749j3r",
+      "slug": "xiaomi-13",
+      "name": "Xiaomi 13",
+      "image": "/default-product.svg",
+      "price": 2100000,
+      "baseReward": 33868,
+      "yourReward": 6773.6,
+      "shareUrl": "http://localhost:4400/details/xiaomi-13"
+     },
+     {
+      "id": "cmxieuqdl0035e9bge1tjmc1l",
+      "slug": "xiaomi-12",
+      "name": "Xiaomi 12",
+      "image": "/default-product.svg",
+      "price": 1450000,
+      "baseReward": 16305,
+      "yourReward": 3261,
+      "shareUrl": "http://localhost:4400/details/xiaomi-12"
+     },
+     {
+      "id": "cmxieuqco002ze9bgpxsz48t3",
+      "slug": "redmi-note-12-pro",
+      "name": "Redmi Note 12 Pro",
+      "image": "/default-product.svg",
+      "price": 650000,
+      "baseReward": 16159,
+      "yourReward": 3231.8,
+      "shareUrl": "http://localhost:4400/details/redmi-note-12-pro"
+     },
+     {
+      "id": "cmxieuqbr002te9bgayajyc0u",
+      "slug": "redmi-note-12",
+      "name": "Redmi Note 12",
+      "image": "/default-product.svg",
+      "price": 480000,
+      "baseReward": 47668,
+      "yourReward": 9533.6,
+      "shareUrl": "http://localhost:4400/details/redmi-note-12"
+     },
+     {
+      "id": "cmxieuqap002ne9bg6lp3ih45",
+      "slug": "galaxy-note-20",
+      "name": "Galaxy Note 20",
+      "image": "/default-product.svg",
+      "price": 1300000,
+      "baseReward": 49026,
+      "yourReward": 9805.2,
+      "shareUrl": "http://localhost:4400/details/galaxy-note-20"
+     },
+     {
+      "id": "cmxieuq9h002he9bgdx9rmn7o",
+      "slug": "galaxy-a34",
+      "name": "Galaxy A34",
+      "image": "/default-product.svg",
+      "price": 750000,
+      "baseReward": 59545,
+      "yourReward": 11909,
+      "shareUrl": "http://localhost:4400/details/galaxy-a34"
+     },
+     {
+      "id": "cmxieuq8f002be9bgra2xmwjk",
+      "slug": "galaxy-a54",
+      "name": "Galaxy A54",
+      "image": "/default-product.svg",
+      "price": 950000,
+      "baseReward": 29232,
+      "yourReward": 5846.400000000001,
+      "shareUrl": "http://localhost:4400/details/galaxy-a54"
+     },
+     {
+      "id": "cmxieuq7l0025e9bgng7wyzof",
+      "slug": "galaxy-s23",
+      "name": "Galaxy S23",
+      "image": "/default-product.svg",
+      "price": 2800000,
+      "baseReward": 15963,
+      "yourReward": 3192.6000000000004,
+      "shareUrl": "http://localhost:4400/details/galaxy-s23"
+     },
+     {
+      "id": "cmxieuq6s001ze9bgg3kjy30i",
+      "slug": "galaxy-s22-ultra",
+      "name": "Galaxy S22 Ultra",
+      "image": "/default-product.svg",
+      "price": 2400000,
+      "baseReward": 39622,
+      "yourReward": 7924.400000000001,
+      "shareUrl": "http://localhost:4400/details/galaxy-s22-ultra"
+     },
+     {
+      "id": "cmxieuq5y001te9bg0puh8x1z",
+      "slug": "galaxy-s22",
+      "name": "Galaxy S22",
+      "image": "/default-product.svg",
+      "price": 1600000,
+      "baseReward": 16826,
+      "yourReward": 3365.2000000000003,
+      "shareUrl": "http://localhost:4400/details/galaxy-s22"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "pageSize": 24,
+     "total": 34,
+     "totalPages": 2
+    }
+   }
+  },
+  "/api/referral/shares": {
+   "status": 200,
+   "json": {
+    "tier": "LITE",
+    "arcoin": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    },
+    "shares": [],
+    "pagination": {
+     "page": 1,
+     "pageSize": 20,
+     "total": 0,
+     "totalPages": 1
+    }
+   }
+  },
+  "/api/reseller/program/about": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "store",
+     "title": [
+      "Le programme",
+      "Revendeur"
+     ],
+     "intro": "Votre boutique, votre nom, vos prix — et une récompense sur chaque vente. Voici exactement comment cela fonctionne.",
+     "sections": [
+      {
+       "icon": "arrow",
+       "title": "1. Le parcours, du début à la fin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Tout commence par une candidature au programme revendeur. Notre équipe l'examine, puis rend une décision : la demande est **acceptée** ou **refusée**. Les deux issues mènent quelque part, mais pas au même endroit."
+        },
+        {
+         "type": "cards",
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "badge",
+           "title": "Demande acceptée",
+           "items": [
+            "Un nom d'utilisateur vous est attribué",
+            "Votre boutique vit sur username.poma-original.com",
+            "Vous choisissez son nom et son thème",
+            "Vous définissez ensuite vos propres prix",
+            "Vous recevez la récompense complète, plus votre marge",
+            "Vous suivez vos commandes et vos clients"
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "cross",
+           "title": "Demande refusée",
+           "items": [
+            "Aucun nom d'utilisateur revendeur",
+            "Aucun sous-domaine, aucune boutique",
+            "Aucun prix personnalisé, aucune marge",
+            "Aucun accès aux clients d'une boutique",
+            "Mais un lien personnel « ?ref= » et 20 % de la récompense normale"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "lock",
+       "title": "2. Vos prix se débloquent après la configuration",
+       "blocks": [
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Pour définir vos propres prix, vous devez d'abord personnaliser le nom et le thème de votre boutique."
+        },
+        {
+         "type": "text",
+         "text": "Être accepté ne suffit pas. Tant que votre boutique porte encore le nom de la plateforme et son thème par défaut, les contrôles de prix restent verrouillés. La raison est simple : un client qui achète chez vous doit reconnaître _votre_ boutique, pas une copie de la nôtre à un prix différent."
+        },
+        {
+         "type": "steps",
+         "steps": [
+          {
+           "label": "Demande validée",
+           "state": "done"
+          },
+          {
+           "label": "Choisir le nom de votre boutique",
+           "state": "todo"
+          },
+          {
+           "label": "Personnaliser votre thème",
+           "state": "todo"
+          },
+          {
+           "label": "Définir vos prix",
+           "state": "locked"
+          },
+          {
+           "label": "Partager votre boutique",
+           "state": "todo"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Le déblocage est immédiat : dès l'enregistrement du nom et du thème, les prix deviennent modifiables. Cette règle est appliquée côté serveur — elle ne peut pas être contournée depuis le navigateur."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "3. Prix officiel, votre prix, votre marge",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Vous ne modifiez jamais le prix officiel de la plateforme. Vous ajoutez une marge par-dessus, qui ne s'applique qu'à votre boutique."
+        },
+        {
+         "type": "rows",
+         "rows": [
+          {
+           "label": "Prix officiel",
+           "value": "1 150 000 Ar"
+          },
+          {
+           "label": "Prix de votre boutique",
+           "value": "1 250 000 Ar"
+          },
+          {
+           "label": "Votre marge",
+           "value": "+ 100 000 Ar"
+          },
+          {
+           "label": "Votre marge en ArCoin",
+           "value": "+ 100 000 ArCoin"
+          },
+          {
+           "label": "Récompense normale",
+           "value": "+ 50 000 ArCoin"
+          },
+          {
+           "label": "Gain total pour vous",
+           "value": "150 000 ArCoin",
+           "strong": true
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Le point important : **modifier votre prix ne remplace pas la récompense normale, elle s'y ajoute**. Vous touchez la récompense plateforme _et_ la différence entre le prix officiel et votre prix de vente. Cette marge est facturée en Ariary puis convertie en ArCoin avant d'être ajoutée à la récompense."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Votre prix ne peut pas être inférieur au prix officiel. Les montants sont calculés côté serveur à partir du catalogue, jamais à partir de ce qu'envoie le navigateur. 1 ArCoin = 1 Ariary (MGA)."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "4. Comment une vente vous est attribuée",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "**Depuis votre sous-domaine.** Une commande passée sur `votrenom.poma-original.com` vous est attribuée, et l'attribution est conservée 30 jours.",
+          "**Depuis votre lien de partage.** Un lien `?ref=VOTRECODE` mémorise la même attribution, pour la même durée.",
+          "**Avec votre code saisi au paiement.** Le client entre votre code : la vente vous revient, et il bénéficie de la réduction éventuellement configurée sur le produit."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "box",
+         "text": "**En cas de conflit, le sous-domaine est prioritaire.** Si un visiteur est sur votre boutique et qu'un lien `?ref=` d'un autre revendeur traîne dans l'URL, ce lien est ignoré : la vente reste entièrement à vous. Seul un code _saisi volontairement au paiement_ par l'acheteur partage la récompense à parts égales (50 / 50) entre le propriétaire de la boutique et le porteur du code. Votre marge, elle, n'est jamais partagée : c'est votre boutique qui l'a facturée."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Demande refusée : le Revendeur simple (20 %)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Si votre demande de revendeur n'est pas acceptée, vous pouvez toujours recommander nos produits avec votre lien personnel. Publiez-les sur Facebook, TikTok, Instagram, WhatsApp ou vos autres réseaux, puis partagez le lien fourni par l'application."
+        },
+        {
+         "type": "text",
+         "text": "Ce mode n'est pas activé d'office : depuis votre espace revendeur, un bouton **« Récolter ma petite commission »** vous le propose. Tant que vous ne l'avez pas activé, aucun compte de partage n'est créé."
+        },
+        {
+         "type": "text",
+         "tone": "flow",
+         "text": "partage → ?ref=X7K9P2 → commande → récompense"
+        },
+        {
+         "type": "rows",
+         "title": "20 % de la récompense normale — pas 20 % du prix du produit.",
+         "rows": [
+          {
+           "label": "Prix du produit",
+           "value": "1 150 000 Ar"
+          },
+          {
+           "label": "Récompense normale",
+           "value": "50 000 ArCoin"
+          },
+          {
+           "label": "Votre récompense Revendeur simple",
+           "value": "10 000 ArCoin",
+           "strong": true
+          }
+         ],
+         "note": "Soit 50 000 ArCoin × 0,2 = 10 000 ArCoin."
+        }
+       ]
+      },
+      {
+       "icon": "badge",
+       "title": "6. Revendeur simple ou revendeur validé",
+       "blocks": [
+        {
+         "type": "table",
+         "head": [
+          "Fonction",
+          "Revendeur simple",
+          "Revendeur validé"
+         ],
+         "rows": [
+          [
+           "Partager les produits",
+           "Oui",
+           "Oui"
+          ],
+          [
+           "Lien personnel",
+           "Oui",
+           "Oui"
+          ],
+          [
+           "Récompense",
+           "20 % de la récompense normale",
+           "100 %"
+          ],
+          [
+           "Nom d'utilisateur",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Sous-domaine",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Boutique personnalisée",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Modifier le thème",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Modifier les prix",
+           "Non",
+           "Oui, après configuration"
+          ],
+          [
+           "Gagner une marge",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Voir ses commandes",
+           "Récompenses uniquement",
+           "Oui"
+          ],
+          [
+           "Voir ses clients (anonymisés)",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Tableau de bord complet",
+           "Non",
+           "Oui"
+          ],
+          [
+           "Redevenir candidat",
+           "Oui — même compte conservé",
+           "—"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "shield",
+       "title": "7. Vos clients et leur vie privée",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Le revendeur peut suivre ses commandes et ses clients, mais seules les informations nécessaires à la coordination de livraison lui sont transmises. Les données d'identification civile restent protégées."
+        },
+        {
+         "type": "cards",
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "badge",
+           "title": "Ce que le revendeur voit",
+           "items": [
+            "Un prénom d'usage (premier prénom uniquement)",
+            "Un avatar de profil (comptes inscrits uniquement)",
+            "Le numéro de téléphone — pour coordination de livraison",
+            "Le statut du compte : inscrit ou achat invité",
+            "Le nombre de commandes",
+            "Le montant généré",
+            "La première et la dernière commande",
+            "Les produits achetés"
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Ce qui ne lui est jamais transmis",
+           "items": [
+            "L'adresse e-mail",
+            "L'adresse postale exacte (rue, numéro, code postal)",
+            "La localisation ou les coordonnées GPS",
+            "Toute autre donnée d'identification civile"
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Ces données ne sont pas masquées à l'affichage : elles ne sont tout simplement pas lues ni transmises par nos serveurs à l'espace revendeur. Le téléphone et la ville sont fournis uniquement pour permettre la coordination de livraison (CGU § 6). La livraison est assurée par Pôma Original."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "8. Le cycle de vie de vos gains",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "**En attente** — la commande est passée, la récompense est réservée mais pas encore acquise.",
+          "**Disponible** — la commande est payée : le montant rejoint votre solde et devient retirable.",
+          "**Payée** — le montant vous a été versé.",
+          "**Annulée** — la commande a été annulée ou remboursée : la récompense correspondante est annulée, et reprise sur votre solde si elle y avait déjà été créditée."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Une vente non validée ne produit jamais un gain définitif. Les montants d'une commande passée sont figés au moment de la commande : un changement de prix ou de récompense ne réécrit pas rétroactivement ce qui vous était dû."
+        }
+       ]
+      },
+      {
+       "icon": "shield",
+       "title": "9. Ce qui n'est pas permis",
+       "blocks": [
+        {
+         "type": "list",
+         "items": [
+          "Modifier un paramètre `ref` dans une URL pour vous attribuer la vente d'un autre : les codes sont vérifiés côté serveur et le sous-domaine reste prioritaire.",
+          "Multiplier les comptes pour cumuler des récompenses sur les mêmes achats."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "box",
+         "text": "**Acheter pour vous-même est permis.** Vous pouvez commander dans votre propre boutique, passer par votre propre lien, ou saisir votre propre code au paiement — y compris sur Pôma Original. Vous touchez alors vos gains habituels : la récompense normale, plus votre marge si la commande passe par votre boutique. Si vous saisissez votre code au paiement, vous bénéficiez _en plus_ de la réduction éventuellement configurée sur le produit, comme n'importe quel client."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "Une même commande ne peut jamais produire deux fois la même récompense, y compris en cas de nouvelle tentative de paiement ou de notification répétée de la banque."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/fr": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "CGU du",
+      "Programme Revendeur"
+     ],
+     "intro": "Conditions Générales d'Utilisation, règles d'éthique et de fonctionnement de l'affiliation Pôma Original",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Adhésion & Validation",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "L'accès au Programme Revendeur Pôma Original requiert l'envoi d'une candidature via notre formulaire en ligne. Chaque demande fait l'objet d'un examen approfondi par notre équipe d'administration."
+        },
+        {
+         "type": "text",
+         "text": "Pôma Original se réserve le droit d'approuver ou de rejeter toute candidature sans obligation de justification, notamment si le pseudonyme demandé appartient à la liste des sous-domaines réservés ou porte atteinte à la marque."
+        },
+        {
+         "type": "text",
+         "text": "**Nom d'utilisateur :** il n'est attribué qu'aux candidatures approuvées. Une candidature refusée ne donne droit à aucun nom d'utilisateur revendeur, donc à aucun sous-domaine et à aucune boutique publique. Le pseudonyme indiqué dans une candidature est une demande, pas une réservation définitive : il n'est réellement attribué qu'à l'approbation."
+        },
+        {
+         "type": "text",
+         "text": "**Suspension :** un compte revendeur peut être suspendu à tout moment en cas de manquement (section 6). Sa boutique devient alors indisponible et ses commissions sont gelées."
+        },
+        {
+         "type": "text",
+         "text": "**Candidature refusée :** l'utilisateur reçoit un identifiant de partage personnel (« Revendeur simple ») décrit en section 5, qu'il lui appartient d'activer. Il peut déposer une nouvelle candidature ultérieurement : le cas échéant, son compte est promu, et son identifiant, ses gains et son historique sont conservés."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Attribution des Ventes & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Les ventes et commissions vous sont attribuées par deux mécanismes distincts :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Sous-domaine personnalisé :** Lorsque vos clients accèdent à la boutique via votre sous-domaine dédié (ex: `username.poma-original.com`), un cookie de traçage est déposé. Le cookie a une durée de validité de **30 jours**.",
+          "**Code promo unique :** L'utilisation directe de votre code promotionnel personnel au moment du paiement vous attribue également la vente et applique une réduction au client (si configurée).",
+          "**Lien de partage :** un lien contenant `?ref=VOTRECODE` mémorise la même attribution, pour la même durée de **30 jours**. Les paramètres déjà présents dans l'adresse sont conservés."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Priorité en cas de conflit.** Le sous-domaine l'emporte sur le lien de partage : si un visiteur navigue sur la boutique du Revendeur A avec un `?ref=` du Revendeur B dans l'adresse, ce lien est ignoré et la totalité revient au Revendeur A. Seul un code promo _saisi volontairement au paiement_ par l'acheteur donne lieu à un partage : la récompense plateforme est alors répartie à parts égales (50 / 50) entre le propriétaire de la boutique et le porteur du code. La marge du revendeur, elle, n'est jamais partagée — elle a été facturée par une seule boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Achats personnels.** Le Revendeur peut acheter pour lui-même : dans sa propre boutique, via son propre lien, ou en saisissant son propre code au paiement, y compris sur la boutique principale. Il perçoit alors ses gains habituels — la récompense normale, plus sa marge lorsque la commande passe par sa boutique — et, s'il saisit son code, la réduction éventuellement configurée sur le produit, comme tout client."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Boutique, personnalisation et prix",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Boutique.** Un revendeur approuvé dispose d'une boutique accessible sur son sous-domaine. Il peut en personnaliser le nom, le nom d'application, l'accroche et le thème, dans les limites autorisées par la plateforme : les contenus trompeurs, offensants ou portant atteinte à une marque tierce sont interdits et entraînent le retrait de la personnalisation."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "La personnalisation des prix n'est disponible qu'après configuration du nom et du thème de la boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Prix officiel.** Le revendeur ne modifie pas le prix officiel de la plateforme. Celui-ci reste inchangé pour tous les autres canaux de vente."
+        },
+        {
+         "type": "text",
+         "text": "**Marge.** Le revendeur peut ajouter une marge au prix officiel, dans les limites autorisées par la plateforme. Cette marge ne peut pas être négative : le prix de la boutique est toujours supérieur ou égal au prix officiel. Elle s'applique uniquement aux commandes passées depuis sa boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Revenus.** Le gain du revendeur sur une vente se compose de deux montants distincts, cumulables :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "la **récompense plateforme**, définie par l'administration produit par produit ;",
+          "la **marge** qu'il a lui-même ajoutée, soit la différence entre son prix de vente et le prix officiel."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Modifier son prix ne remplace donc pas la récompense normale : elle s'y ajoute."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Commissions & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Toutes les commissions sont libellées en **ArCoin** (monnaie virtuelle de fidélité). Le barème de commission par appareil est défini par l'administration et visible sur les fiches produits."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Les commissions sont créditées avec le statut **PENDING** (En attente) dès validation de la commande par le client.",
+          "Elles passent au statut **VALIDATED** (Confirmé) dès que la commande est entièrement payée et livrée.",
+          "Toute commande annulée, retournée ou remboursée entraîne l'annulation automatique de la commission associée. Si le montant avait déjà été crédité au portefeuille, il en est retiré. Les gains peuvent ainsi être annulés, suspendus, recalculés ou retirés selon le statut réel de la commande.",
+          "Les montants d'une commande sont figés au moment de la commande. Une modification ultérieure du prix officiel, du prix de la boutique ou du barème de récompense ne change pas ce qui était dû sur une vente déjà réalisée.",
+          "Une même commande ne peut produire qu'une seule fois la récompense correspondante, y compris en cas de nouvelle tentative de paiement ou de notification bancaire répétée."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Revendeur simple (candidature refusée)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Un utilisateur dont la candidature a été refusée peut activer, depuis son espace, un mode **Revendeur simple**. L'activation est un acte volontaire : sans elle, aucun compte de partage n'est créé. Elle lui attribue un **identifiant de partage personnel** aléatoire et public (ex. `X7K9P2`). Cet identifiant ne dérive d'aucune donnée personnelle."
+        },
+        {
+         "type": "text",
+         "text": "Il peut partager les produits avec un lien contenant `?ref=`. Lorsqu'une vente lui est attribuée, il perçoit **20 % de la récompense normale** du produit concerné."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20 % de la **récompense**, et non 20 % du prix du produit."
+        },
+        {
+         "type": "text",
+         "text": "**Éligibilité.** Le Revendeur simple n'ouvre droit à aucun nom d'utilisateur, aucun sous-domaine, aucune boutique, aucun prix personnalisé, aucune marge et aucun accès aux clients d'une boutique."
+        },
+        {
+         "type": "text",
+         "text": "**Attribution et fraude.** L'attribution est conservée 30 jours après le clic et validée côté serveur. Le Revendeur simple peut utiliser son propre lien ou saisir son propre identifiant au paiement pour ses achats : il perçoit alors sa récompense habituelle (20 % de la récompense normale), sans réduction client. Sont refusés ou sanctionnés : la manipulation manuelle du paramètre `ref` dans une adresse, l'usage de comptes multiples pour cumuler des récompenses sur les mêmes achats, et toute tentative de double attribution. Les annulations et remboursements annulent la récompense correspondante dans les mêmes conditions qu'en section 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Clients et confidentialité",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Le revendeur accède aux informations nécessaires au suivi commercial et à la coordination de livraison de ses commandes. Pôma Original distingue deux catégories de données :"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Données transmises au revendeur",
+           "items": [
+            "**Prénom d'usage** — premier prénom uniquement, pour reconnaître un client fidèle ;",
+            "**Numéro de téléphone** — pour la coordination de livraison entre le revendeur et son client (appel ou SMS) ;",
+            "**Ville ou zone de livraison** — pour organiser la remise de commande ;",
+            "informations commerciales : nombre de commandes, montants générés, dates de première et de dernière commande, produits achetés."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Données toujours masquées",
+           "items": [
+            "adresse e-mail ;",
+            "adresse postale complète ;",
+            "localisation GPS ou coordonnées précises."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Obligations du revendeur.** Les données de contact transmises (téléphone, ville) sont strictement réservées à la coordination de livraison. Le revendeur s'engage à ne pas les utiliser à des fins commerciales non sollicitées, à ne pas les partager avec des tiers, et à les traiter conformément à la réglementation applicable en matière de protection des données personnelles. Tout usage abusif entraîne la suspension immédiate du compte (voir section 8)."
+        },
+        {
+         "type": "text",
+         "text": "Voir également notre [politique de confidentialité](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Retraits des Gains",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Les retraits peuvent être demandés depuis votre tableau de bord dès que votre solde de commissions confirmées atteint le seuil minimum de retrait (**1 ArCoin**). Vous choisissez le montant, dans la limite de votre solde disponible. Une demande encore en attente peut être annulée : le montant revient alors dans votre solde."
+        },
+        {
+         "type": "text",
+         "text": "La conversion est fixée à **1 ArCoin = 1 Ariary (MGA)**. Les paiements de retrait s'effectuent par Mobile Money (Mvola, Orange Money, Airtel Money) ou virement bancaire sous un délai maximum de 48 heures ouvrables après validation administrative."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Code d'Éthique & Suspension",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Afin de garantir l'intégrité de notre marque, les pratiques suivantes sont formellement interdites :"
+        },
+        {
+         "type": "list",
+         "items": [
+          "L'envoi de spams ou de messages promotionnels non sollicités.",
+          "L'utilisation de techniques de SEO trompeuses ou d'achats de mots-clés sur la marque \"Pôma Original\".",
+          "L'usurpation d'identité d'un membre officiel de l'équipe Pôma.",
+          "Toute communication mensongère sur les tarifs, l'état des appareils, ou les garanties offertes."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Tout manquement à ces règles entraînera la suspension immédiate du compte revendeur, le gel des commissions acquises et l'interdiction définitive de participer au programme."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/en": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "Terms of the",
+      "Reseller Programme"
+     ],
+     "intro": "General terms of use, code of ethics and operating rules of the Pôma Original affiliate programme",
+     "notice": "This translation is provided for information. If it differs from the French version, the French version prevails.",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Joining & Approval",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Access to the Pôma Original Reseller Programme requires an application sent through our online form. Each application is carefully reviewed by our administration team."
+        },
+        {
+         "type": "text",
+         "text": "Pôma Original reserves the right to approve or reject any application without having to give reasons, in particular if the requested username is on the list of reserved subdomains or harms the brand."
+        },
+        {
+         "type": "text",
+         "text": "**Username:** it is granted only to approved applications. A declined application gives no right to a reseller username, and therefore to no subdomain and no public shop. The username given in an application is a request, not a final reservation: it is actually granted only on approval."
+        },
+        {
+         "type": "text",
+         "text": "**Suspension:** a reseller account may be suspended at any time in case of a breach (section 6). Its shop then becomes unavailable and its commissions are frozen."
+        },
+        {
+         "type": "text",
+         "text": "**Declined application:** the user receives a personal sharing identifier (“Simple reseller”), described in section 5, which it is up to them to activate. They may send a new application later: if it is approved, their account is upgraded, and their identifier, earnings and history are kept."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Attribution of Sales & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Sales and commissions are credited to you through separate mechanisms:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Personal subdomain:** When your customers reach the shop through your own subdomain (e.g. `username.poma-original.com`), a tracking cookie is set. The cookie is valid for **30 days**.",
+          "**Unique promo code:** Using your personal promo code directly at checkout also credits the sale to you and applies a discount for the customer (if one is set).",
+          "**Share link:** a link containing `?ref=VOTRECODE` records the same attribution, for the same period of **30 days**. Parameters already present in the address are kept."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Priority in case of conflict.** The subdomain takes precedence over the share link: if a visitor is browsing Reseller A's shop with a `?ref=` of Reseller B in the address, that link is ignored and everything goes to Reseller A. Only a promo code _entered on purpose at checkout_ by the buyer leads to a split: the platform reward is then divided equally (50 / 50) between the owner of the shop and the holder of the code. The reseller's markup is never shared — it was charged by one shop only."
+        },
+        {
+         "type": "text",
+         "text": "**Personal purchases.** The Reseller may buy for themselves: in their own shop, through their own link, or by entering their own code at checkout, including on the main shop. They then receive their usual earnings — the normal reward, plus their markup when the order goes through their shop — and, if they enter their code, the discount set on the product, if any, like any customer."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Shop, customisation and prices",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Shop.** An approved reseller has a shop available on their subdomain. They may customise its name, app name, tagline and theme, within the limits allowed by the platform: content that is misleading, offensive or that infringes a third-party brand is forbidden and leads to the removal of the customisation."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Prices can be customised only once the name and the theme of the shop have been set."
+        },
+        {
+         "type": "text",
+         "text": "**Official price.** The reseller does not change the platform's official price. It stays the same for all other sales channels."
+        },
+        {
+         "type": "text",
+         "text": "**Markup.** The reseller may add a markup to the official price, within the limits allowed by the platform. This markup cannot be negative: the shop price is always higher than or equal to the official price. It applies only to orders placed from their shop."
+        },
+        {
+         "type": "text",
+         "text": "**Earnings.** What the reseller earns on a sale is made of two separate amounts, which add up:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "the **platform reward**, set by the administration product by product;",
+          "the **markup** they added themselves, that is, the difference between their selling price and the official price."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Changing their price therefore does not replace the normal reward: it comes on top of it."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Commissions & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "All commissions are expressed in **ArCoin** (a virtual loyalty currency). The commission scale for each device is set by the administration and shown on the product pages."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Commissions are recorded with the status **PENDING** as soon as the customer confirms the order.",
+          "They move to the status **VALIDATED** (Confirmed) as soon as the order is fully paid and delivered.",
+          "Any order that is cancelled, returned or refunded automatically cancels its commission. If the amount had already been added to the wallet, it is taken back. Earnings may therefore be cancelled, suspended, recalculated or taken back according to the actual status of the order.",
+          "The amounts of an order are fixed when the order is placed. A later change of the official price, the shop price or the reward scale does not change what was owed on a sale already made.",
+          "One order can give its reward only once, even if the payment is tried again or the bank repeats its notification."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Simple reseller (declined application)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "A user whose application was declined may activate a **Simple reseller** mode from their space. Activation is a voluntary act: without it, no sharing account is created. It gives them a random and public **personal sharing identifier** (e.g. `X7K9P2`). This identifier is not derived from any personal data."
+        },
+        {
+         "type": "text",
+         "text": "They may share the products with a link containing `?ref=`. When a sale is credited to them, they receive **20% of the normal reward** of the product concerned."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20% of the **reward**, not 20% of the product price."
+        },
+        {
+         "type": "text",
+         "text": "**Eligibility.** Simple reseller mode gives no right to a username, a subdomain, a shop, prices of one's own, a markup or access to the customers of a shop."
+        },
+        {
+         "type": "text",
+         "text": "**Attribution and fraud.** Attribution is kept for 30 days after the click and checked by the server. The Simple reseller may use their own link or enter their own identifier at checkout for their purchases: they then receive their usual reward (20% of the normal reward), without a customer discount. The following are refused or penalised: manually tampering with the `ref` parameter in an address, using several accounts to add up rewards on the same purchases, and any attempt at double attribution. Cancellations and refunds cancel the corresponding reward under the same conditions as in section 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Customers and privacy",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "The reseller has access to the information needed to follow their sales and to coordinate the delivery of their orders. Pôma Original distinguishes two categories of data:"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Data given to the reseller",
+           "items": [
+            "**First name** — the first one only, to recognise a loyal customer;",
+            "**Phone number** — to coordinate delivery between the reseller and their customer (call or SMS);",
+            "**City or delivery area** — to organise the handover of the order;",
+            "sales information: number of orders, amounts, dates of the first and last orders, products bought."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Data always hidden",
+           "items": [
+            "email address;",
+            "full postal address;",
+            "GPS location or precise coordinates."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Obligations of the reseller.** The contact data provided (phone, city) is strictly reserved for coordinating delivery. The reseller undertakes not to use it for unsolicited commercial purposes, not to share it with third parties, and to process it in accordance with the applicable personal data protection rules. Any misuse leads to the immediate suspension of the account (see section 8)."
+        },
+        {
+         "type": "text",
+         "text": "See also our [privacy policy](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Withdrawing Earnings",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Withdrawals can be requested from your dashboard as soon as your balance of confirmed commissions reaches the minimum withdrawal threshold (**1 ArCoin**). You choose the amount, within your available balance. A request that is still pending can be cancelled: the amount then returns to your balance."
+        },
+        {
+         "type": "text",
+         "text": "The conversion is set at **1 ArCoin = 1 Ariary (MGA)**. Withdrawals are paid by Mobile Money (Mvola, Orange Money, Airtel Money) or bank transfer within a maximum of 48 working hours after administrative approval."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Code of Ethics & Suspension",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "To protect the integrity of our brand, the following practices are strictly forbidden:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Sending spam or unsolicited promotional messages.",
+          "Using misleading SEO techniques or buying keywords on the \"Pôma Original\" brand.",
+          "Impersonating an official member of the Pôma team.",
+          "Any false statement about prices, the condition of the devices, or the warranties offered."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Any breach of these rules will lead to the immediate suspension of the reseller account, the freezing of commissions earned and a permanent ban from the programme."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/program/terms/mg": {
+   "status": 200,
+   "json": {
+    "document": {
+     "icon": "shield",
+     "title": [
+      "Fepetran’ny",
+      "Fandaharana Mpivarotra"
+     ],
+     "intro": "Fepetra ankapobeny momba ny fampiasana, fitsipi-pitondran-tena sy fomba fiasan’ny fiaraha-miasa amin’ny Pôma Original",
+     "notice": "Fandikan-teny natao hampahafantarana ity. Raha misy tsy fitoviana amin’ny dikan-teny frantsay, dia ny teny frantsay no manan-kery.",
+     "sections": [
+      {
+       "icon": "clipboard",
+       "title": "1. Fidirana & Fankatoavana",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mila mandefa fangatahana amin’ny alalan’ny taratasy fenoina ao amin’ny aterineto izay te hiditra amin’ny Fandaharana Mpivarotra Pôma Original. Dinihin’ny ekipan’ny fitantananay tsara ny fangatahana tsirairay."
+        },
+        {
+         "type": "text",
+         "text": "Manan-jo hankatoa na handà ny fangatahana rehetra ny Pôma Original ary tsy voatery hilaza ny antony, indrindra raha ao amin’ny lisitry ny zana-tsehatra voatokana ny solonanarana nangatahina na manimba ny marika."
+        },
+        {
+         "type": "text",
+         "text": "**Solonanarana:** ny fangatahana nankatoavina ihany no omena azy. Ny fangatahana nolavina dia tsy manome zo hahazo solonanarana mpivarotra, ka tsy misy zana-tsehatra na fivarotana ho an’ny besinimaro. Fangatahana ihany ny solonanarana voasoratra ao, fa tsy famandrihana raikitra: rehefa nankatoavina vao tena omena."
+        },
+        {
+         "type": "text",
+         "text": "**Fampiatoana:** azo ahato na oviana na oviana ny kaonty mpivarotra raha misy fandikana fepetra (fizarana 6). Tsy azo idirana intsony ny fivarotany amin’izay ary tazonina ny komisionany."
+        },
+        {
+         "type": "text",
+         "text": "**Fangatahana nolavina:** mahazo famantarana manokana hizarana (“Mpivarotra tsotra”) ny mpampiasa, araka ny hazavaina ao amin’ny fizarana 5, ka izy no mampandeha azy. Afaka mametraka fangatahana vaovao izy any aoriana: raha ekena izany, dia asandratra ny kaontiny, ary voatahiry ny famantarana azy, ny volany azo ary ny tantarany."
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "2. Fanisana ny Varotra & Cookies",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Amin’ny fomba samihafa no anisana ny varotra sy ny komisiona ho anao:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Zana-tsehatra manokana:** Rehefa miditra ao amin’ny fivarotana amin’ny alalan’ny zana-tsehatrao ny mpanjifanao (oh. `username.poma-original.com`), dia misy cookie fanarahana apetraka. Manan-kery mandritra ny **30 andro** io cookie io.",
+          "**Kaody promo tokana:** Ny fampiasana mivantana ny kaody promo-nao rehefa mandoa dia manisa ny varotra ho anao koa ary manome fihenam-bidy ho an’ny mpanjifa (raha misy napetraka).",
+          "**Rohy fizarana:** ny rohy misy `?ref=VOTRECODE` dia mitadidy izany koa, mandritra ny fotoana mitovy, dia **30 andro**. Tazonina ny zavatra hafa efa ao amin’ny adiresy."
+         ]
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "**Laharam-pahamehana raha misy fifandirana.** Ny zana-tsehatra no mialoha ny rohy fizarana: raha ao amin’ny fivarotan’ny Mpivarotra A ny mpitsidika ary misy `?ref=` an’ny Mpivarotra B ao amin’ny adiresy, dia tsy raharahaina io rohy io ka an’ny Mpivarotra A daholo. Ny kaody promo _ampidirin’ny mpividy an-tsitrapo rehefa mandoa_ ihany no mitarika fizarana: zaraina mitovy (50 / 50) amin’izay ny valisoan’ny sehatra eo amin’ny tompon’ny fivarotana sy ny tompon’ny kaody. Tsy zaraina mihitsy kosa ny tombon’ny mpivarotra — fivarotana iray ihany no nampandoa azy."
+        },
+        {
+         "type": "text",
+         "text": "**Fividianana ho an’ny tena.** Afaka mividy ho an’ny tenany ny Mpivarotra: ao amin’ny fivarotany, amin’ny alalan’ny rohiny, na amin’ny fampidirana ny kaodiny rehefa mandoa, na ao amin’ny fivarotana fototra aza. Mahazo ny volany mahazatra izy amin’izay — ny valisoa mahazatra, miampy ny tombony raha ao amin’ny fivarotany ny kaomandy — ary raha ampidiriny ny kaodiny, dia mahazo ny fihenam-bidy napetraka amin’ilay entana izy, raha misy, toy ny mpanjifa rehetra."
+        }
+       ]
+      },
+      {
+       "icon": "store",
+       "title": "3. Fivarotana, fanamboarana ary vidiny",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "**Fivarotana.** Manana fivarotana ao amin’ny zana-tsehatrany ny mpivarotra nankatoavina. Azony ovaina ny anarany, ny anaran’ny app, ny teny fohy ary ny loko, ao anatin’ny fetra avelan’ny sehatra: voarara ny votoaty mamitaka, manevateva na manitsakitsaka marikan’ny hafa, ary mitarika ny fanesorana ny fanamboarana izany."
+        },
+        {
+         "type": "text",
+         "tone": "warning",
+         "text": "Tsy azo ovaina ny vidiny raha tsy efa voapetraka ny anarana sy ny lokon’ny fivarotana."
+        },
+        {
+         "type": "text",
+         "text": "**Vidiny ofisialy.** Tsy manova ny vidiny ofisialin’ny sehatra ny mpivarotra. Tsy miova izany ho an’ny fomba fivarotana hafa rehetra."
+        },
+        {
+         "type": "text",
+         "text": "**Tombony.** Afaka manampy tombony amin’ny vidiny ofisialy ny mpivarotra, ao anatin’ny fetra avelan’ny sehatra. Tsy azo atao latsaky ny aotra io tombony io: ny vidiny ao amin’ny fivarotana dia mitovy na ambony noho ny vidiny ofisialy foana. Ny kaomandy natao tao amin’ny fivarotany ihany no iharany."
+        },
+        {
+         "type": "text",
+         "text": "**Vola azo.** Vola roa samihafa, azo atambatra, no mandrafitra ny azon’ny mpivarotra amin’ny varotra iray:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "ny **valisoan’ny sehatra**, ferin’ny fitantanana isaky ny entana;",
+          "ny **tombony** nampiany, izany hoe ny elanelana misy eo amin’ny vidy amidiny sy ny vidiny ofisialy."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Tsy manolo ny valisoa mahazatra àry ny fanovana ny vidiny: miampy eo amboniny izany."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "4. Komisiona & ArCoin",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Amin’ny **ArCoin** (vola virtoaly ho an’ny mpanjifa mahatoky) no anisana ny komisiona rehetra. Ny fitantanana no mametraka ny tahan’ny komisiona isaky ny fitaovana ary hita ao amin’ny pejin’ny entana izany."
+        },
+        {
+         "type": "list",
+         "items": [
+          "Voasoratra miaraka amin’ny sata **PENDING** (Miandry) ny komisiona raha vao manamarina ny kaomandy ny mpanjifa.",
+          "Lasa **VALIDATED** (Voamarina) izy ireo rehefa voaloa sy tonga tanteraka ny kaomandy.",
+          "Ny kaomandy rehetra nofoanana, naverina na naverina vola dia manafoana ho azy ny komisiona momba azy. Raha efa niditra tao amin’ny poketra ny vola, dia esorina ao. Azo foanana, ahato, kajiana indray na esorina àry ny vola azo, araka ny tena satan’ny kaomandy.",
+          "Raikitra amin’ny fotoana anaovana azy ny volan’ny kaomandy. Ny fanovana any aoriana ny vidiny ofisialy, ny vidin’ny fivarotana na ny tahan’ny valisoa dia tsy manova izay tokony ho azo tamin’ny varotra efa vita.",
+          "Indray mandeha ihany no ahazoana ny valisoa amin’ny kaomandy iray, na averina aza ny fandoavana na averimberina aza ny fampilazan’ny banky."
+         ]
+        }
+       ]
+      },
+      {
+       "icon": "share",
+       "title": "5. Mpivarotra tsotra (fangatahana nolavina)",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Ny mpampiasa nolavina ny fangatahany dia afaka mampandeha, ao amin’ny toerany, ny fomba **Mpivarotra tsotra**. An-tsitrapo ny fampandehanana azy: raha tsy izany dia tsy misy kaonty fizarana foronina. Manome azy **famantarana manokana hizarana** kisendrasendra sy ho hitan’ny besinimaro izany (oh. `X7K9P2`). Tsy avy amin’ny angona manokana io famantarana io."
+        },
+        {
+         "type": "text",
+         "text": "Afaka mizara ny entana amin’ny rohy misy `?ref=` izy. Rehefa misy varotra isaina ho azy, dia mahazo **20 % amin’ny valisoa mahazatra** amin’ilay entana izy."
+        },
+        {
+         "type": "text",
+         "tone": "note",
+         "text": "20 % amin’ny **valisoa**, fa tsy 20 % amin’ny vidin’ny entana."
+        },
+        {
+         "type": "text",
+         "text": "**Zo azo.** Tsy manome solonanarana, zana-tsehatra, fivarotana, vidiny manokana, tombony na fijerena ny mpanjifan’ny fivarotana ny fomba Mpivarotra tsotra."
+        },
+        {
+         "type": "text",
+         "text": "**Fanisana sy hosoka.** Voatazona 30 andro aorian’ny fanokafana ny rohy ny fanisana ary hamarinin’ny mpizara. Afaka mampiasa ny rohiny na mampiditra ny famantarana azy rehefa mandoa ny fividianany ny Mpivarotra tsotra: mahazo ny valisoany mahazatra izy amin’izay (20 % amin’ny valisoa mahazatra), tsy misy fihenam-bidy ho an’ny mpanjifa. Lavina na saziana: ny fanodikodinana ny `ref` ao amin’ny adiresy, ny fampiasana kaonty maro hanangonana valisoa amin’ny fividianana mitovy, ary izay rehetra fikasana hisaina indroa. Ny fanafoanana sy ny famerenam-bola dia manafoana ny valisoa momba azy, araka ny fepetra ao amin’ny fizarana 4."
+        }
+       ]
+      },
+      {
+       "icon": "user",
+       "title": "6. Mpanjifa sy tsiambaratelo",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mahita ny fampahalalana ilaina hanarahana ny varotra sy handrindrana ny fanaterana ny kaomandiny ny mpivarotra. Karazana angona roa no avahan’ny Pôma Original:"
+        },
+        {
+         "type": "cards",
+         "stacked": true,
+         "cards": [
+          {
+           "tone": "accent",
+           "icon": "check",
+           "title": "Angona omena ny mpivarotra",
+           "items": [
+            "**Fanampin’anarana** — ny voalohany ihany, hahafantarana ny mpanjifa mahatoky;",
+            "**Laharan-telefaonina** — handrindrana ny fanaterana eo amin’ny mpivarotra sy ny mpanjifany (antso na SMS);",
+            "**Tanàna na faritra fanaterana** — handaminana ny fanolorana ny kaomandy;",
+            "fampahalalana momba ny varotra: isan’ny kaomandy, vola, datin’ny kaomandy voalohany sy farany, entana novidina."
+           ]
+          },
+          {
+           "tone": "muted",
+           "icon": "lock",
+           "title": "Angona afenina foana",
+           "items": [
+            "adiresy e-mail;",
+            "adiresy paositra feno;",
+            "toerana GPS na mari-toerana marina."
+           ]
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "**Adidin’ny mpivarotra.** Ho an’ny fandrindrana ny fanaterana ihany ny angona omena (telefaonina, tanàna). Manome toky ny mpivarotra fa tsy hampiasa azy ireo amin’ny varotra tsy nangatahina, tsy hizara azy ireo amin’ny hafa, ary hikarakara azy ireo araka ny lalàna manan-kery momba ny fiarovana ny angona manokana. Ny fampiasana tsy ara-dalàna rehetra dia mitarika ny fampiatoana avy hatrany ny kaonty (jereo ny fizarana 8)."
+        },
+        {
+         "type": "text",
+         "text": "Jereo koa ny [politikan’ny tsiambaratelo](/privacy)."
+        }
+       ]
+      },
+      {
+       "icon": "coins",
+       "title": "7. Fakana ny Vola azo",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Azo angatahina ao amin’ny solaitrao ny fakana vola raha vao tratran’ny komisiona voamarina ny fetra farany ambany (**1 ArCoin**). Ianao no misafidy ny habetsany, ao anatin’ny vola azonao alaina. Azo foanana ny fangatahana mbola miandry: miverina ao amin’ny volanao ny sandany amin’izay."
+        },
+        {
+         "type": "text",
+         "text": "**1 ArCoin = 1 Ariary (MGA)** no taha raikitra. Aloa amin’ny Mobile Money (Mvola, Orange Money, Airtel Money) na famindram-bola amin’ny banky ny fakana vola, ao anatin’ny 48 ora fiasana farafahatarany aorian’ny fankatoavan’ny fitantanana."
+        }
+       ]
+      },
+      {
+       "icon": "ban",
+       "title": "8. Fitsipi-pitondran-tena & Fampiatoana",
+       "blocks": [
+        {
+         "type": "text",
+         "text": "Mba hiarovana ny hasin’ny marikay, dia voarara tanteraka ireto fanao ireto:"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Ny fandefasana spam na hafatra fampiroboroboana tsy nangatahina.",
+          "Ny fampiasana teknika SEO mamitaka na ny fividianana teny fikarohana momba ny marika \"Pôma Original\".",
+          "Ny fisandohana ho mpikambana ofisialy ao amin’ny ekipan’ny Pôma.",
+          "Ny filazana lainga rehetra momba ny vidiny, ny toetran’ny fitaovana, na ny antoka omena."
+         ]
+        },
+        {
+         "type": "text",
+         "text": "Ny fandikana rehetra ireo fitsipika ireo dia hitarika ny fampiatoana avy hatrany ny kaonty mpivarotra, ny fitazonana ny komisiona azo ary ny fandrarana tanteraka tsy hiditra amin’ny fandaharana intsony."
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "/api/reseller/support": {
+   "status": 200,
+   "json": {
+    "support": {
+     "hours": "Lun – Sam · 9h30 – 17h00",
+     "phoneUrl": "tel:+261374036389",
+     "whatsappUrl": "https://wa.me/261374036389?text=Bonjour%2C%20je%20suis%20revendeur%20sur%20influencor.mg%20et%20j'ai%20une%20question.",
+     "email": "support@poma-original.com"
+    }
+   }
+  },
+  "/api/arcoin": {
+   "status": 200,
+   "json": {
+    "settings": {
+     "ariaryPerCoin": 1,
+     "minWithdrawal": 1
+    }
+   }
+  }
+ }
+}

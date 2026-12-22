@@ -10,10 +10,10 @@ import '../../../app/constants/app_constants.dart';
 import '../../../core/providers/settings_providers.dart';
 import '../../../shared/enums/enums.dart';
 import '../application/reseller_providers.dart';
-import '../data/reseller_config.dart';
+import '../domain/space_links.dart';
 
 /// Opens `https://reseller.poma-original.com/*` links (WhatsApp, SMS, e-mail…)
-/// inside the reseller space of this app. Android App Links route these here
+/// on the matching native page of this app. Android App Links route these here
 /// first (see the manifest); the poma-original app is the fallback.
 class ResellerLinkHandler extends ConsumerStatefulWidget {
   const ResellerLinkHandler({
@@ -66,7 +66,8 @@ class _ResellerLinkHandlerState extends ConsumerState<ResellerLinkHandler> {
   }
 
   Future<void> _handle(Uri uri) async {
-    if (!ResellerConfig.isResellerLink(uri)) return;
+    final route = spaceRouteFor(uri);
+    if (route == null) return;
     // The initial link can be delivered both ways: ignore the echo.
     final now = DateTime.now();
     if (_last == uri.toString() &&
@@ -76,11 +77,15 @@ class _ResellerLinkHandlerState extends ConsumerState<ResellerLinkHandler> {
     _last = uri.toString();
     _lastAt = now;
 
-    ref.read(pendingResellerUrlProvider.notifier).set(uri);
-    await ref
-        .read(settingsControllerProvider.notifier)
-        .setAppMode(AppMode.reseller);
-    widget.router.go('/');
+    // A link that starts the app must not be handled with default settings.
+    await ref.read(settingsControllerProvider.future);
+    if (!mounted) return;
+    if (route.startsWith('/space')) {
+      await ref
+          .read(settingsControllerProvider.notifier)
+          .setAppMode(AppMode.reseller);
+    }
+    if (mounted) widget.router.go(route);
   }
 
   @override

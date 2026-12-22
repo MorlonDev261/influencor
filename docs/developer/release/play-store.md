@@ -126,19 +126,20 @@ Chaque rubrique doit être au statut « Terminé » avant toute publication.
 URL : <https://influencor.mi-kandra.org/confidentialite/>
 
 ### F2. Accès à l'application
-**L'AAB Play ne contient pas l'espace revendeur** (décision du 08/11/2026) : il
-est construit avec `--dart-define=INFLUENCOR_RESELLER=false`
-(`tools/build_full_release.ps1`), ce qui retire l'entrée « Accès
-professionnel », l'accueil revendeur, les liens `reseller.poma-original.com`
-(alias `.ResellerLinks` désactivé dans le manifeste) et les notifications
-revendeur. Seul l'APK du site le garde.
+**L'AAB Play contient l'espace revendeur depuis la version 8** (décision du
+20/12/2026, qui remplace celle du 08/11/2026). Les versions 2 à 7 ne l'ont pas.
 
-Réponse : « Toutes les fonctionnalités sont disponibles sans restriction ».
-Degany demande la clé API de l'utilisateur ; il est facultatif (à préciser si
-la console le demande).
+Réponse : « Une partie ou la totalité des fonctionnalités est limitée ».
+Ajouter une instruction :
 
-> Un téléphone qui a l'APK du site et reçoit la mise à jour Play perd l'espace
-> revendeur (même identifiant d'app, build plus élevé).
+| Champ | Valeur |
+|---|---|
+| Nom | Espace revendeur Pôma Original |
+| Identifiant et mot de passe | Compte de démonstration revendeur (étape A), saisis dans la console, jamais écrits ici |
+| Autres informations | « Le presse-papiers fonctionne sans compte. Pour l'espace revendeur : Menu → Réglages → Influencor (À propos) → Accès professionnel → Se connecter. » |
+
+Le compte de démonstration doit être un revendeur validé, sans double
+authentification. Degany demande la clé API de l'utilisateur ; il est facultatif.
 
 ### F3. Annonces
 « Non, mon application ne contient pas d'annonces. »
@@ -162,17 +163,20 @@ Questionnaire à remplir ainsi (cohérent avec la politique de confidentialité)
 | L'app collecte-t-elle ou partage-t-elle des données ? | Oui |
 | Données chiffrées en transit ? | Oui |
 | Création de compte | Mon appli ne permet pas aux utilisateurs de créer un compte |
+| Connexion avec un compte créé hors de l'appli ? | Oui : compte Pôma Original, créé sur le site |
+| Adresse de suppression du compte | <https://influencor.mi-kandra.org/confidentialite/#suppression> |
 
-Version Play (sans espace revendeur, voir F2) : un seul type de données, déclaré
-comme **collecté** (pas « partagé ») :
+Données **collectées** (aucune « partagée »), toutes facultatives : l'app
+s'utilise sans compte.
 
-| Type | Facultatif ? | Éphémère ? | Finalité | Pourquoi |
-|---|---|---|---|---|
-| Activité dans les applis → Autre contenu généré par l'utilisateur | Oui | Oui | Fonctionnement de l'appli | Demandes envoyées au fournisseur d'IA choisi (Degany), traitées à la volée |
-
-Le nom, l'e-mail, le téléphone (compte revendeur) et le jeton de notification
-(push revendeur) ne concernent que l'APK du site : **ne pas** les déclarer tant
-que la version Play n'a pas l'espace revendeur.
+| Type | Éphémère ? | Finalité | Pourquoi |
+|---|---|---|---|
+| Nom, adresse e-mail, numéro de téléphone | Non | Fonctionnement de l'appli, gestion du compte | Compte revendeur |
+| ID utilisateur | Non | Fonctionnement de l'appli, gestion du compte | Nom d'utilisateur revendeur |
+| Infos de paiement de l'utilisateur | Non | Fonctionnement de l'appli | Numéro Mobile Money ou RIB pour les retraits |
+| Photos | Non | Fonctionnement de l'appli | Logo et bannière de la boutique |
+| Autre contenu généré par l'utilisateur | Non | Fonctionnement de l'appli | Textes de la boutique, candidature ; demandes à Degany |
+| ID de l'appareil ou autres ID | Non | Fonctionnement de l'appli | Jeton de notification |
 
 Les fichiers de la bibliothèque, les tâches et la comptabilité restent sur
 l'appareil : **ne pas** les déclarer.

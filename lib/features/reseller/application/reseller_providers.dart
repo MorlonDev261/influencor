@@ -22,17 +22,6 @@ final appModeProvider = Provider<AppMode>(
       : AppMode.clipboard,
 );
 
-/// A reseller deep link waiting to be shown by the reseller WebView.
-class PendingResellerUrl extends Notifier<Uri?> {
-  @override
-  Uri? build() => null;
-
-  void set(Uri? uri) => state = uri;
-}
-
-final pendingResellerUrlProvider =
-    NotifierProvider<PendingResellerUrl, Uri?>(PendingResellerUrl.new);
-
 /// One push service for the whole app (Firebase is initialised once).
 final resellerPushProvider = Provider<ResellerPush>((ref) {
   final push = ResellerPush();

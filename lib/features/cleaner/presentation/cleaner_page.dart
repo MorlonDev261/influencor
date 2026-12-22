@@ -3,13 +3,13 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:desktop_drop/desktop_drop.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/app_strings.dart';
 import '../../../core/picker/app_file_picker.dart';
-import '../../../core/picker/pick_mode.dart';
 import '../../../core/providers/workspace_providers.dart';
 import '../../library/application/library_providers.dart';
 import '../../library/domain/library_entry.dart';
@@ -79,19 +79,18 @@ class _CleanerPageState extends ConsumerState<CleanerPage> {
     super.dispose();
   }
 
-  Future<void> _pick() async {
+  /// [gallery]: the phone's photo picker; otherwise the system's file picker.
+  Future<void> _pick({bool gallery = false}) async {
     final strings = ref.read(appStringsProvider);
     final root = ref.read(workspaceRootProvider);
     if (root == null) {
       _snack(strings.needWorkspace);
       return;
     }
-    final paths = await AppFilePicker.pickFromDevice(
-      context,
-      mode: PickMode.mediaFiles,
-      title: strings.selectMediaTitle,
-      allowMultiple: true,
-    );
+    final paths = gallery
+        ? await AppFilePicker.pickPhotosAndVideos(
+            title: strings.selectMediaTitle)
+        : await AppFilePicker.pickMediaFiles(title: strings.selectMediaTitle);
     if (paths.isNotEmpty && mounted) _addPaths(paths);
   }
 
@@ -360,13 +359,25 @@ class _CleanerPageState extends ConsumerState<CleanerPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (_jobs.isEmpty)
-                      _UploadPanel(onPick: _pick)
+                      _UploadPanel(
+                        onGallery:
+                            _hasGallery ? () => _pick(gallery: true) : null,
+                        onFiles: _pick,
+                      )
                     else ...[
                       Wrap(
                         alignment: WrapAlignment.center,
                         spacing: 12,
                         runSpacing: 12,
                         children: [
+                          if (_hasGallery)
+                            OutlinedButton.icon(
+                              onPressed: _jobs.length >= CleanerPage.maxFiles
+                                  ? null
+                                  : () => _pick(gallery: true),
+                              icon: const Icon(Icons.photo_library_outlined),
+                              label: Text(strings.photosAndVideos),
+                            ),
                           OutlinedButton.icon(
                             onPressed: _jobs.length >= CleanerPage.maxFiles
                                 ? null
@@ -633,10 +644,18 @@ class _WatermarkNotice extends StatelessWidget {
   }
 }
 
-class _UploadPanel extends ConsumerWidget {
-  const _UploadPanel({required this.onPick});
+/// Phones have a photo picker besides the file picker.
+bool get _hasGallery =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS);
 
-  final VoidCallback onPick;
+class _UploadPanel extends ConsumerWidget {
+  const _UploadPanel({required this.onGallery, required this.onFiles});
+
+  /// Null on a computer, where the file dialog covers photos too.
+  final VoidCallback? onGallery;
+  final VoidCallback onFiles;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -644,7 +663,7 @@ class _UploadPanel extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: onPick,
+      onTap: onGallery ?? onFiles,
       child: Container(
         constraints: const BoxConstraints(minHeight: 260),
         decoration: BoxDecoration(
@@ -663,7 +682,26 @@ class _UploadPanel extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            Text(strings.dropToImport),
+            if (onGallery == null)
+              Text(strings.dropToImport)
+            else
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 12,
+                runSpacing: 8,
+                children: [
+                  FilledButton.icon(
+                    onPressed: onGallery,
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(strings.photosAndVideos),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: onFiles,
+                    icon: const Icon(Icons.insert_drive_file_outlined),
+                    label: Text(strings.attachFiles),
+                  ),
+                ],
+              ),
           ],
         ),
       ),

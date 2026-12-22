@@ -94,6 +94,14 @@ class AppStrings {
   String get attachMedia =>
       _t('Photos et vidéos', 'Photos and videos', mg: 'Sary sy horonan-tsary');
   String get attachFiles => _t('Fichiers', 'Files', mg: 'Rakitra');
+  String get attachFromLibrary =>
+      _t('Ma bibliothèque', 'My library', mg: 'Ny tranombokiko');
+  String attachedCopies(int n, String folder) => _t(
+        '$n fichier(s) copié(s) dans le dossier « $folder » de la bibliothèque.',
+        '$n file(s) copied into the “$folder” folder of the library.',
+        mg: 'Rakitra $n nadika tao amin’ny dossier « $folder » ao amin’ny '
+            'tranomboky.',
+      );
   String get answerHint =>
       _t('Votre réponse…', 'Your answer…', mg: 'Ny valinao…');
   String get attachedFiles =>
@@ -762,18 +770,6 @@ class AppStrings {
       );
   String get accessPro =>
       _t('Accès professionnel', 'Professional access', mg: 'Fidirana pro');
-  String get resellerSessionCreated => _t(
-        'Session créée : espace reseller activé.',
-        'Session created: reseller space enabled.',
-        mg: 'Voaforona ny session: mandeha ny toerana reseller.',
-      );
-  String get resellerOfflineTitle =>
-      _t('Connexion impossible', 'Cannot connect', mg: 'Tsy afaka mifandray');
-  String get resellerOfflineBody => _t(
-        'Vérifiez votre connexion internet puis réessayez.',
-        'Check your internet connection and try again.',
-        mg: 'Jereo ny fifandraisanao amin’ny internet dia andramo indray.',
-      );
   String get resellerSignOut => _t('Se déconnecter', 'Sign out', mg: 'Hiala');
   String get resellerSignOutTitle => _t(
         'Quitter l’espace reseller ?',
@@ -788,14 +784,15 @@ class AppStrings {
         mg: 'Hosarahina ny session amin’ity fitaovana ity ary hiverina any '
             'amin’ny clipboard ianao.',
       );
-  String get retry => _t('Réessayer', 'Retry', mg: 'Avereno');
   String get resellerUnsupportedBody => _t(
-        'L’espace professionnel s’affiche dans l’application sur Android '
-            'et iOS. Sur cet appareil, il s’ouvre dans votre navigateur.',
-        'The professional space is shown inside the app on Android and iOS. '
-            'On this device it opens in your browser.',
-        mg: 'Aseho ao anatin’ny app ny toerana pro amin’ny Android sy iOS. '
-            'Amin’ity fitaovana ity dia misokatra ao amin’ny navigateur.',
+        'L’espace professionnel s’affiche dans l’application installée sur '
+            'votre téléphone ou votre ordinateur. Dans la version web, il '
+            's’ouvre dans un onglet.',
+        'The professional space is shown inside the app installed on your '
+            'phone or computer. In the web version it opens in a tab.',
+        mg: 'Aseho ao anatin’ny app napetraka amin’ny finday na ny solosaina '
+            'ny toerana pro. Amin’ny dika web dia misokatra amin’ny tabilao '
+            'vaovao.',
       );
   String get resellerOpenInBrowser =>
       _t('Ouvrir dans le navigateur', 'Open in browser',
@@ -1000,6 +997,8 @@ class AppStrings {
   String get newNote => _t('Nouvelle note', 'New note', mg: 'Naoty vaovao');
   String get importFiles =>
       _t('Importer des fichiers', 'Import files', mg: 'Hampiditra rakitra');
+  String get importFolder =>
+      _t('Importer un dossier', 'Import a folder', mg: 'Hampiditra dossier');
   String get photosAndVideos =>
       _t('Photos et vidéos', 'Photos and videos', mg: 'Sary sy horonantsary');
   String get moveFilesIn =>
@@ -1467,13 +1466,6 @@ class AppStrings {
   String get locationDownloads =>
       _t('Téléchargements', 'Downloads', mg: 'Fisintonana');
 
-  // Source choice before opening the phone's own pickers
-  String get addFrom =>
-      _t('Ajouter depuis', 'Add from', mg: 'Hanampy avy amin\'ny');
-  String get sourcePhotos => _t('Galerie', 'Gallery', mg: 'Tahirin-tsary');
-  String get sourceFiles => _t('Fichiers', 'Files', mg: 'Rakitra');
-  String get sourceFolder =>
-      _t('Un dossier', 'A folder', mg: 'Lahatahiry iray');
   String nSelected(int n) =>
       _t('$n sélectionné(s)', '$n selected', mg: '$n voafantina');
   String get selectAll =>

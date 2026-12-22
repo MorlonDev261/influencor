@@ -1,10 +1,10 @@
 name: influencor
 description: "Influencor — a personal content library for social media managers and creators."
 publish_to: "none"
-version: 1.0.0+6
+version: 1.0.0+12
 # Version des APK du site (/download), distincte de `version` (AAB Play Store,
 # Windows). Lue par tools/apk_version.ps1 et par influencor-web (sync-downloads).
-apk_version: 0.5.0+5
+apk_version: 0.5.0+11
 
 environment:
   sdk: ">=3.5.0 <4.0.0"
@@ -37,6 +37,10 @@ dependencies:
   # for everything outside the workspace; the in-app browser only serves the
   # workspace itself (see AppFilePicker).
   file_picker: ^11.0.3
+  # Android's own photo picker (file_picker opens the Files app for photos).
+  # Android implementation only: no plugin is added to the other platforms.
+  image_picker_android: ^0.8.13
+  image_picker_platform_interface: ^2.11.0
   desktop_drop: ^0.8.4
   # Native share sheet (caption + attached images) from the note screen.
   # Pinned to 12.x: share_plus 13+ requires win32 ^6, which conflicts with
@@ -60,7 +64,6 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.7
   flutter_svg: ^2.0.17
-  webview_flutter: ^4.14.1
   app_links: ^7.2.1
   firebase_core: ^4.15.0
   firebase_messaging: ^16.7.0
@@ -70,6 +73,7 @@ dependencies:
   package_info_plus: ^9.0.1
   # Degany's API keys: Android Keystore, Apple Keychain, Windows DPAPI.
   flutter_secure_storage: ^10.3.4
+  qr: ^4.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
